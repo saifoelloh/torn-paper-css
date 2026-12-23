@@ -10,6 +10,8 @@
     --tp-height: var(--tp-control-height);
     --tp-pad: var(--tp-control-pad);
     --tp-mark: var(--tp-none), var(--tp-none); /* the holes while it is busy */
+    --tp-ear: var(--tp-none); /* the folded corner of the chosen one */
+    --tp-ear-cut: var(--tp-none);
     --tp-calm: var(--tp-none);
 
     position: relative;
@@ -67,25 +69,28 @@
     &:is(input) {
       background-color: var(--tp-paper);
       background-image:
-        var(--tp-scrap-lips), var(--tp-mark), var(--tp-calm),
+        var(--tp-ear), var(--tp-scrap-lips), var(--tp-mark), var(--tp-calm),
         linear-gradient(color-mix(in srgb, var(--tp-paper) calc(100% - var(--tp-crumple)), transparent) 0 0),
         var(--tp-image-crumple);
-      background-repeat: var(--tp-edge-repeat), no-repeat, repeat-x, repeat, repeat, repeat;
+      background-repeat: no-repeat, var(--tp-edge-repeat), no-repeat, repeat-x, repeat, repeat, repeat;
       background-position:
+        100% 0,
         var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift),
         var(--tp-run) calc(100% - 7px), 0 calc(100% - 7px),
         0 0, 0 0, var(--tp-shift) var(--tp-shift);
       background-size:
+        calc(var(--tp-depth) * 1.25) calc(var(--tp-depth) * 1.25),
         auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto,
         200% 6px, 10px 6px,
         auto, auto, 380px;
-      background-blend-mode: normal, normal, normal, normal, normal, normal, normal, normal, multiply;
-      mask-image: var(--tp-scrap-mask);
-      mask-repeat: repeat, var(--tp-edge-repeat);
-      mask-position: 0 0, var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift);
+      background-blend-mode: normal, normal, normal, normal, normal, normal, normal, normal, normal, multiply;
+      mask-image: var(--tp-scrap-mask), var(--tp-ear-cut);
+      mask-repeat: repeat, var(--tp-edge-repeat), no-repeat;
+      mask-position: 0 0, var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift), 100% 0;
       mask-size:
-        auto, auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto;
-      mask-composite: subtract, add, add, add;
+        auto, auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto,
+        calc(var(--tp-depth) * 1.25) calc(var(--tp-depth) * 1.25);
+      mask-composite: subtract, add, add, add, add;
       clip-path: inset(calc(var(--tp-depth) * 0.095));
     }
 
@@ -148,6 +153,14 @@
       --tp-crumple: var(--tp-crumple-pressed);
     }
 
+    /* Chosen, or where you are: it stays pressed, and a corner is folded over to mark the place. */
+    &&:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+      --tp-lift: 0.2;
+      --tp-crumple: var(--tp-crumple-pressed);
+      --tp-ear: linear-gradient(to top right, currentColor 50%, #0000 0);
+      --tp-ear-cut: linear-gradient(to top right, #0000 50%, #000 0);
+    }
+
     /* The holes of tp-spinner, punched along the bottom edge. */
     &&[aria-busy="true"] {
       --tp-lift: 0.2;
@@ -178,14 +191,19 @@
       }
     }
 
-    /* Firefox drops gradients here, and with them the holes. Borders stay. */
+    /* Firefox drops gradients here, and with them the holes and the folded corner. Borders stay. */
     @media (forced-colors: active) {
       && {
         --tp-mark: var(--tp-none), var(--tp-none);
+        --tp-ear: var(--tp-none);
       }
 
       &&[aria-busy="true"] {
         border-style: dotted;
+      }
+
+      &&:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+        border-bottom-width: 8px;
       }
     }
   }
@@ -235,43 +253,57 @@
   }
 }
 
-/* No paper of its own: ink on the sheet, underlined with one stroke. */
+/* No paper of its own: ink on the sheet, underlined with one stroke. Only the chosen one gets a scrap. */
 @utility tp-btn-ghost {
   @layer tp {
     --tp-ink-off: var(--tp-muted, var(--tp-color-muted)); /* it has no paper, so it must be readable on the sheet */
     padding-inline: 8px;
 
-    --tp-ink: var(--tp-link, var(--tp-color-action-ink));
-    text-decoration: underline 2px; /* straight: a wavy line means an error */
-    text-underline-offset: 0.35em;
-
-    &::before,
-    &::after {
-      content: none;
-    }
-
-    &:is(input) {
-      background: none;
-      mask-image: none;
-      clip-path: none;
-    }
-
-    &:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
-      text-decoration-thickness: 4px;
-    }
-
-    /* the holes take the place of the line */
-    &[aria-busy="true"] {
-      text-decoration-color: transparent;
-
+    /* the scrap is wider than the text needs, without moving its neighbours */
+    @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+      &::before,
       &::after {
-        content: "";
-        inset: auto 8px 7px;
-        margin-inline: 0;
-        height: 6px;
-        background: radial-gradient(circle, currentColor 2px, #0000 2.6px) 0 0 / 10px 6px repeat-x;
-        mask: linear-gradient(90deg, #000 50%, rgb(0 0 0 / 0.25) 0) var(--tp-run) 0 / 200% 100%;
+        margin-inline: -8px;
+      }
+    }
+
+    &:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+      --tp-depth: 12px; /* the folded corner must fit beside the text */
+    }
+
+    &:not([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+      --tp-ink: var(--tp-link, var(--tp-color-action-ink));
+      text-decoration: underline 2px; /* straight: a wavy line means an error */
+      text-underline-offset: 0.35em;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+
+      &:is(input) {
+        background: none;
+        mask-image: none;
         clip-path: none;
+      }
+
+      &:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
+        text-decoration-thickness: 4px;
+      }
+
+      /* the holes take the place of the line */
+      &[aria-busy="true"] {
+        text-decoration-color: transparent;
+
+        &::after {
+          content: "";
+          inset: auto 8px 7px;
+          margin-inline: 0;
+          height: 6px;
+          background: radial-gradient(circle, currentColor 2px, #0000 2.6px) 0 0 / 10px 6px repeat-x;
+          mask: linear-gradient(90deg, #000 50%, rgb(0 0 0 / 0.25) 0) var(--tp-run) 0 / 200% 100%;
+          clip-path: none;
+        }
       }
     }
   }

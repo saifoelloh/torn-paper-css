@@ -90,6 +90,24 @@ test('three sizes, and a square one for an icon', async ({ page }) => {
   for (const [width, height] of [boxes[1], boxes[3], boxes[5]]) expect(width).toBe(height)
 })
 
+test('chosen and busy are visible without colour, also with forced colours', async ({ page }) => {
+  for (const variant of ['', 'tp-btn-primary', 'tp-btn-ghost']) {
+    const states = ['', 'aria-pressed="false"', 'aria-current="false"', 'aria-pressed="true"', 'aria-current="page"', 'aria-busy="true"']
+    await show(page, states.map((state) => `<button class="tp-btn ${variant}" ${state}>Nota</button>`).join(''))
+    const looks = (pseudo, property) => page.$$eval('.tp-btn', (all, [pseudo, property]) => all.map((one) => getComputedStyle(one, pseudo)[property]), [pseudo, property])
+    const drawn = await looks('::after', 'backgroundImage')
+    expect(new Set(drawn.slice(0, 3)).size).toBe(1)
+    for (const image of drawn.slice(3)) expect(image).not.toBe(drawn[0])
+    await page.emulateMedia({ forcedColors: 'active' })
+    const borders = [await looks(null, 'borderBottomWidth'), await looks(null, 'borderBottomStyle')]
+    expect(borders).toEqual([
+      ['2px', '2px', '2px', '8px', '8px', '2px'],
+      ['solid', 'solid', 'solid', 'solid', 'solid', 'dotted'],
+    ])
+    await page.emulateMedia({ forcedColors: null })
+  }
+})
+
 test('in dark mode a button on coloured paper is light, and one on a dark strip inside it is not', async ({ page }) => {
   await show(page, '<div class="tp-paper tp-stock-pink"><button id="on" class="tp-btn">a</button><div class="tp-alert"><button id="in" class="tp-btn">a</button></div></div>', 'dark')
   expect(await style(page, '#on', 'backgroundColor', '::after')).toBe('rgb(255, 255, 255)')

@@ -60,6 +60,7 @@ States are not classes. They come from HTML, so what people see and what a scree
 | Invalid | `aria-invalid="true"`, or let the browser's own validation set it |
 | Disabled | `disabled`; on a link `aria-disabled="true"`, without `href` |
 | Busy | `aria-busy="true"` on the button |
+| Chosen button | `aria-pressed="true"` on a toggle, `aria-current="page"` on a link |
 | Read-only | `readonly` |
 | Chosen row | `aria-selected="true"` on the `<tr>` |
 | Open accordion | `open` on the `<details>` |

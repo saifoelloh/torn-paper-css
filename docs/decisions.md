@@ -80,6 +80,10 @@ Danger has the same set of names and the same calculation. A danger button no lo
 
 A ring looks like any other website, and a crumpling ball needs room that a small button does not have. Holes punched one after another along the edge fit every size, leave the label readable and need no extra width. They fill in place, so with reduced motion they are only slower. Firefox drops gradients with forced colours, so there the border is dotted.
 
+## Chosen is a folded corner
+
+A second colour would mean something else on every paper and nothing without colour. A chosen button stays pressed flat, and a corner is folded over, as one marks a page. A ghost button has no corner to fold, so the chosen one gets a scrap.
+
 ## Buttons on bright paper stay white
 
 In dark mode the dark scrap looked switched off on pink, blue and yellow. These papers keep their colour in dark mode, so the buttons on them do too.
