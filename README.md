@@ -80,7 +80,7 @@ States are not classes. They come from HTML, so what people see and what a scree
 
 | State | Write |
 | --- | --- |
-| Invalid | `aria-invalid="true"`, or let the browser's own validation set it |
+| Invalid | `aria-invalid="true"`, or let the browser's own validation set it, which does not happen in a form with `novalidate` |
 | Disabled | `disabled`; on a link `aria-disabled="true"`, without `href` |
 | Busy | `aria-busy="true"` on the button |
 | Chosen button | `aria-pressed="true"` on a toggle, `aria-current="page"` on a link, `checked` on the radio button inside a label |
@@ -176,7 +176,7 @@ A button opens a dialog without JavaScript with `command="show-modal"` and `comm
 
 ## The optional script
 
-Everything above works without JavaScript, except the toasts. For what HTML cannot do there is one script, at most 3 KB after gzip and without dependencies:
+Everything above works without JavaScript, except the toasts. For what HTML cannot do there is one script, about 3 KB after gzip and without dependencies:
 
 ```js
 import 'thorn-paper-css/script'
@@ -186,7 +186,7 @@ An element takes part with one attribute. The script never needs or sets a class
 
 | Attribute | What it adds | Without the script |
 | --- | --- | --- |
-| `data-tp="tabs"` on the `tp-tabs` | Shows one panel at a time, arrow keys, Home, End, and all the roles. Each tab names its panel with `href="#id"`. | All panels are visible and the tabs are links to them |
+| `data-tp="tabs"` on the `tp-tabs` | Shows one panel at a time, arrow keys, Home, End, and all the roles. Each tab names its panel with `href="#id"`, and sends `tp:select` when people choose it. | All panels are visible and the tabs are links to them |
 | `data-tp="menu"` on the element with `popover` | Arrow keys, Home, End and first letter. Closes after a choice and gives the focus back to the button. | Tab moves through it, Esc closes it |
 | `data-tp="tooltip"` on the `tp-tooltip` | Esc hides it until the pointer or the focus leaves | It shows, but Esc does not hide it |
 | `data-tp="slider"` on an `<input type="range">` | Keeps `--tp-value` up to date, also after a form reset and when code sets `value` | The slider works; you set `--tp-value` |

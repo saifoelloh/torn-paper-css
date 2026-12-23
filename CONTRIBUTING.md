@@ -4,7 +4,7 @@ Bug reports, fixes and new components are welcome. For a new component or a new 
 
 ## What fits
 
-A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. The library is CSS. A script is only for what HTML and CSS cannot do. There is one, in `script/`; it stays optional, below 3 KB after gzip, and without a framework or a build step.
+A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. The library is CSS. A script is only for what HTML and CSS cannot do. There is one, in `script/`; it stays optional, about 3 KB after gzip, and without a framework or a build step.
 
 Out of scope:
 
