@@ -162,6 +162,7 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | `tp-tabs`, `tp-tab` | Right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. As links to other pages they need no script. |
 | `tp-breadcrumb` | On the `<ol>`, with a `tp-link` in every step and `aria-current="page"` on the last. |
 | `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small. |
+| `tp-steps` | On the `<ol>` of a task in several steps, with `aria-current="step"` on the `<li>` where people are. The steps before it get a tick. |
 
 | Above the page | |
 | --- | --- |

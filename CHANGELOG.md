@@ -15,7 +15,7 @@ Nothing has been released yet. This is what the first version will have.
 - Forms: fields with labels, hints and messages, inputs in three sizes, input groups, one-time codes, checkboxes, radio buttons, switches, sliders.
 - Messages: badges, alerts, toasts, progress bars, a spinner, skeletons.
 - Content: headings, tables that scroll, stack or sort, lists, accordions, avatars, keyboard keys, text from an editor, a calendar, a carousel.
-- Navigation: a navigation bar, tabs, breadcrumbs, pagination.
+- Navigation: a navigation bar, tabs, breadcrumbs, pagination, steps.
 - Above the page: popovers, menus, tooltips, dialogs, drawers.
 - States come from HTML: invalid, disabled, busy, chosen, read-only, open.
 

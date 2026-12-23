@@ -245,10 +245,12 @@
             </div>
           </div>
           <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div class="tp-field" data-example="Checked by the browser">
-              <label class="tp-label" for="company">Company</label>
-              <input class="peer tp-input" id="company" required aria-describedby="company-error" />
-              <p class="tp-error peer-not-user-invalid:hidden" id="company-error">Write the name of the company.</p>
+            <div data-example="Checked by the browser">
+              <div class="tp-field">
+                <label class="tp-label" for="company">Company</label>
+                <input class="peer tp-input" id="company" required aria-describedby="company-error" />
+                <p class="tp-error peer-not-user-invalid:hidden" id="company-error">Write the name of the company.</p>
+              </div>
             </div>
             <p class="tp-prose">With <code>required</code>, the browser itself marks the field when people leave it or send the form. With <code>peer</code>, your message shows at the same moment. Try it: write something, remove it and leave the field.</p>
           </div>
@@ -982,6 +984,20 @@
                 </ul>
               </nav>
             </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="steps">
+          <div>
+            <h2 class="tp-heading text-2xl">Steps</h2>
+            <p class="tp-prose mt-2">Where people are in a task of several steps. Put <code>aria-current="step"</code> on one of them; those before it get a tick. It only shows the place: the buttons to go on or back are yours.</p>
+          </div>
+          <div data-example="Steps">
+            <ol class="tp-steps">
+              <li>Choose the customer</li>
+              <li aria-current="step">Add the items <p class="text-sm font-normal text-tp-muted">At least one, with its price.</p></li>
+              <li>Send the invoice</li>
+            </ol>
           </div>
         </section>
 

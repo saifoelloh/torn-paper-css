@@ -1,0 +1,83 @@
+/* Where people are in a task of several steps: a numbered scrap per step, a perforation from one to the next. On an <ol>. */
+@utility tp-steps {
+  @layer tp.base {
+    --tp-size: min(2.5rem, 48px); /* with text at 200% the words need the room */
+    list-style: none;
+
+    > li {
+      position: relative;
+      min-height: calc(var(--tp-size) + 1.25rem);
+      padding-block: calc((var(--tp-size) - 1.5em) / 2) 1rem;
+      padding-inline-start: calc(var(--tp-size) + 14px);
+
+      &::before {
+        --tp-paper: var(--tp-color-tray);
+
+        content: counter(list-item);
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        display: grid;
+        place-items: center;
+        width: var(--tp-size);
+        height: var(--tp-size);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: var(--tp-color-ink);
+        background-color: var(--tp-paper);
+        background-image: var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-paper) 65%, transparent) 0 0), var(--tp-image-crumple);
+        background-repeat: var(--tp-edge-repeat), repeat, repeat;
+        background-position: 0 0, 0 100%, 0 40px, 100% 40px, 0 0, 0 0;
+        background-size: auto 12px, auto 12px, 12px auto, 12px auto, auto, 260px;
+        background-blend-mode: normal, normal, normal, normal, normal, multiply;
+        mask-image: var(--tp-scrap-mask);
+        mask-repeat: repeat, var(--tp-edge-repeat);
+        mask-position: 0 0, 0 0, 0 100%, 0 40px, 100% 40px;
+        mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto;
+        mask-composite: subtract, add, add, add;
+        clip-path: inset(1.4px);
+      }
+
+      &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        inset-block: calc(var(--tp-size) + 4px) 2px;
+        inset-inline-start: calc(var(--tp-size) / 2 - 2px);
+        border-inline-start: 4px dotted var(--tp-color-line);
+      }
+
+      &[aria-current="step"] {
+        font-weight: 700;
+
+        &::before {
+          --tp-paper: var(--tp-color-action);
+          color: var(--tp-color-on-action);
+        }
+      }
+
+      /* done: the number is gone, the torn tick of tp-success is there */
+      &:has(~ [aria-current="step"])::before {
+        content: "";
+        background: currentColor;
+        mask: var(--tp-image-sign-success) center / 55% no-repeat;
+        clip-path: none;
+        print-color-adjust: exact;
+        forced-color-adjust: none; /* keeps the colour of the words, which is a system colour there */
+      }
+
+      @media (forced-colors: active), (prefers-contrast: more), print {
+        &:not(:has(~ [aria-current="step"]))::before {
+          color: inherit;
+          background: none;
+          border: 1px solid;
+          mask: none;
+          clip-path: none;
+        }
+
+        &[aria-current="step"]::before {
+          border-width: 4px;
+        }
+      }
+    }
+  }
+}

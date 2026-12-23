@@ -73,6 +73,8 @@ test('states do not depend on colour alone', async ({ page }) => {
   const style = (selector, property) => page.$eval(selector, (element, property) => getComputedStyle(element).getPropertyValue(property) || getComputedStyle(element)[property], property)
   expect(await style('#readonly', 'maskImage')).toBe('none') // printed text, not a hole to fill in
   expect(await style('.tp-check[aria-invalid]', '--tp-rim')).not.toBe(await style('.tp-check:not([aria-invalid])', '--tp-rim')) // torn wider
+  const marks = await page.$$eval('.tp-steps > li', (steps) => steps.map((step) => getComputedStyle(step, '::before').content))
+  expect(marks).toEqual(['""', 'counter(list-item)', 'counter(list-item)']) // a tick takes the place of the first number
   await page.emulateMedia({ forcedColors: 'active' })
   expect(await style('.tp-check[aria-invalid]', 'outlineStyle')).toBe('double')
   expect(await style('.tp-input[aria-invalid]', 'borderBottomWidth')).toBe('6px')
