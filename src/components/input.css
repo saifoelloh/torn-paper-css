@@ -117,7 +117,7 @@
       font-weight: 700;
       color: var(--tp-color-ink);
       cursor: pointer;
-      background-color: var(--tp-color-info-tint);
+      background-color: var(--tp-color-action-tint);
       background-image: var(--tp-scrap-lips);
       background-repeat: var(--tp-edge-repeat);
       background-position: 0 0, 0 100%, 0 0, 100% 0;

@@ -4,7 +4,7 @@
  */
 @utility tp-avatar {
   @layer tp.base {
-    --tp-paper: var(--tp-color-info-tint);
+    --tp-paper: var(--tp-color-action-tint);
     --tp-ink: var(--tp-color-ink);
     --tp-shift: 0px;
 
