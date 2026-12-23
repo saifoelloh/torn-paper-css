@@ -150,8 +150,8 @@
       }
 
       &:focus-visible {
-        outline: 4px solid;
-        outline-offset: -10px; /* on the dark scrap, inside its torn edge */
+        outline: 3px solid;
+        outline-offset: -13px; /* on the dark scrap, inside its torn edge */
       }
     }
 
