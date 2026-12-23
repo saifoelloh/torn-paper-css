@@ -44,11 +44,13 @@
 
     :where(th, td) {
       padding: 0;
+      font-size: min(1rem, 20px); /* seven stand side by side, also with large text on a phone */
+      white-space: nowrap;
     }
 
     :where(th) {
       padding-block: 8px;
-      font-size: min(0.875rem, 20px); /* seven names stand side by side, also with large text on a phone */
+      font-size: min(0.875rem, 16px);
     }
 
     :where(td) {
@@ -86,10 +88,6 @@
       color: inherit;
       cursor: pointer;
 
-      &:hover {
-        background: color-mix(in srgb, var(--tp-color-line) 24%, transparent);
-      }
-
       &:focus-visible {
         z-index: 1;
         outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
@@ -118,7 +116,27 @@
         color: var(--tp-muted, var(--tp-color-muted));
         text-decoration: line-through 2px;
         cursor: not-allowed;
-        background: none;
+      }
+    }
+
+    /* under the pointer: pressed into the sheet, as in tp-menu-item. The chosen one has the same shape. */
+    :where(tbody button:hover:not(:disabled, [aria-disabled="true"]), td:not([data-range="middle"])[aria-selected="true"] > button, td:not([data-range="middle"]) > button[aria-pressed="true"]) {
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--tp-color-tray);
+        background-image: var(--tp-hole-lips), linear-gradient(rgb(var(--tp-shadow) / 0.34), rgb(var(--tp-shadow) / 0) 14px);
+        background-repeat: var(--tp-edge-repeat), no-repeat;
+        background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0;
+        background-size: auto 12px, auto 12px, 12px auto, 12px auto, auto;
+        mask-image: var(--tp-scrap-mask);
+        mask-repeat: repeat, var(--tp-edge-repeat);
+        mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
+        mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto;
+        mask-composite: subtract, add, add, add;
+        clip-path: inset(1.4px);
       }
     }
 
@@ -126,13 +144,8 @@
     :where(td:not([data-range="middle"])[aria-selected="true"] > button, td:not([data-range="middle"]) > button[aria-pressed="true"]) {
       font-weight: 700;
       color: var(--tp-color-on-action);
-      background: none;
 
       &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
         background-color: var(--tp-color-action);
         background-image:
           var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-color-action) 50%, transparent) 0 0), var(--tp-image-crumple);
@@ -140,12 +153,6 @@
         background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0;
         background-size: auto 12px, auto 12px, 12px auto, 12px auto, auto, 260px;
         background-blend-mode: normal, normal, normal, normal, normal, multiply;
-        mask-image: var(--tp-scrap-mask);
-        mask-repeat: repeat, var(--tp-edge-repeat);
-        mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
-        mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto;
-        mask-composite: subtract, add, add, add;
-        clip-path: inset(1.4px);
       }
     }
 
