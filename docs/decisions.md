@@ -76,6 +76,10 @@ White is used as long as it reaches 4.5:1, so some bright pinks and oranges get 
 
 Danger has the same set of names and the same calculation. A danger button no longer borrows the text colour of the primary one.
 
+## Busy is a row of holes
+
+A ring looks like any other website, and a crumpling ball needs room that a small button does not have. Holes punched one after another along the edge fit every size, leave the label readable and need no extra width. They fill in place, so with reduced motion they are only slower. Firefox drops gradients with forced colours, so there the border is dotted.
+
 ## Buttons on bright paper stay white
 
 In dark mode the dark scrap looked switched off on pink, blue and yellow. These papers keep their colour in dark mode, so the buttons on them do too.

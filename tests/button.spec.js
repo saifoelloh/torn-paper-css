@@ -70,6 +70,19 @@ test('an input is a scrap too, and shows its focus inside the mask', async ({ pa
   expect(await style(page, 'input', 'boxShadow')).toContain('inset')
 })
 
+test('a busy button keeps its width and colour, and is not faded even if it is also disabled', async ({ page }) => {
+  await show(page, `<style>* { transition: none !important }</style>${['', 'aria-busy="true"', 'aria-busy="true" disabled'].map((state) => `<button class="tp-btn tp-btn-primary" ${state}>Simpan</button>`).join('')}`)
+  const looks = await page.$$eval('.tp-btn', (buttons) =>
+    buttons.map((button) => [button.offsetWidth, getComputedStyle(button).color, getComputedStyle(button).opacity, getComputedStyle(button, '::after').backgroundColor].join()),
+  )
+  expect(new Set(looks).size).toBe(1)
+  expect(await style(page, '[aria-busy]', 'animationName', '::after')).toBe('tp-punch')
+  const duration = () => style(page, '[aria-busy]', 'animationDuration', '::after').then(parseFloat)
+  const normal = await duration()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  expect(await duration()).toBeGreaterThan(normal * 3)
+})
+
 test('three sizes, and a square one for an icon', async ({ page }) => {
   await show(page, ['tp-btn-sm', '', 'tp-btn-lg'].map((size) => `<button class="tp-btn ${size}">Simpan</button><button class="tp-btn tp-btn-icon ${size}">x</button>`).join(''))
   const boxes = await page.$$eval('.tp-btn', (buttons) => buttons.map((button) => [button.offsetWidth, button.offsetHeight]))

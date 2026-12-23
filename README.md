@@ -59,6 +59,7 @@ States are not classes. They come from HTML, so what people see and what a scree
 | --- | --- |
 | Invalid | `aria-invalid="true"`, or let the browser's own validation set it |
 | Disabled | `disabled`; on a link `aria-disabled="true"`, without `href` |
+| Busy | `aria-busy="true"` on the button |
 | Read-only | `readonly` |
 | Chosen row | `aria-selected="true"` on the `<tr>` |
 | Open accordion | `open` on the `<details>` |
@@ -90,6 +91,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`. A background woul
 | `tp-btn` | Variants: `-primary`, `-danger`, `-ghost`. Works on `<button>`, `<a>` and `<input type="submit">`. |
 | `tp-btn-sm`, `tp-btn-lg` | 44px and 60px high instead of 52px. |
 | `tp-btn-icon` | A square button for one icon, in every size. Give it an `aria-label`. |
+| `tp-spinner` | Something is being worked on. Grows with the font size. |
 | `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
 | `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
 | `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
@@ -99,6 +101,13 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`. A background woul
 | `tp-fold` | On `<details>`, with one element after the `<summary>`. |
 | `tp-dialog`, `tp-dialog-body` | See below. |
 | `tp-crease`, `tp-perforation` | Dividers for `<hr>`. A perforation comes before a part that can be detached, such as a total. |
+
+A button that is working keeps its width and colour, and holes are punched along its edge. CSS cannot stop a second press, so ignore it in your code. Prefer that to `disabled`, which takes the focus away; with both, the button still looks busy:
+
+```html
+<button class="tp-btn tp-btn-primary" aria-busy="true">Saving</button>
+<p role="status"><span class="tp-spinner"></span> Loading invoices</p>
+```
 
 A field with an error. Put `tp-error` directly after the control, so that the tear continues from it:
 
@@ -172,7 +181,7 @@ What the library takes care of, tested in light and dark:
 - Focus is visible on every control in Chromium, Firefox and WebKit.
 - The page does not scroll sideways at 320px, with text at 200%, or with a long email address in it.
 - With forced colours, increased contrast or print, the paper becomes plain with a simple border.
-- With reduced motion, buttons do not move.
+- With reduced motion, buttons do not move and the holes of a busy button fill slowly.
 
 What is up to you:
 

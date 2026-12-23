@@ -1,0 +1,60 @@
+/*
+ * Something is being worked on: holes are punched into a strip of paper, one after the other. A busy button punches them
+ * along its own edge. With reduced motion the same holes fill slowly; nothing moves in either case.
+ */
+@utility tp-spinner {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-tray);
+
+    display: inline-block;
+    width: 4em;
+    height: 1.5em;
+    vertical-align: middle;
+    color: var(--tp-color-ink);
+    background-color: var(--tp-paper);
+    background-image:
+      var(--tp-scrap-lips),
+      linear-gradient(90deg, #0000 50%, color-mix(in srgb, var(--tp-paper) 75%, transparent) 0),
+      radial-gradient(circle, currentColor 2px, #0000 2.6px),
+      linear-gradient(color-mix(in srgb, var(--tp-paper) 55%, transparent) 0 0), var(--tp-image-crumple);
+    background-repeat: var(--tp-edge-repeat), no-repeat, repeat-x, repeat, repeat;
+    background-position: 0 0, 0 100%, 0 40px, 100% 40px, var(--tp-run) 50%, 0 50%, 0 0, 0 0;
+    background-size: auto 8px, auto 8px, 8px auto, 8px auto, 200% 6px, 10px 6px, auto, 200px;
+    background-blend-mode: normal, normal, normal, normal, normal, normal, normal, multiply;
+    mask-image: var(--tp-scrap-mask);
+    mask-repeat: repeat, var(--tp-edge-repeat);
+    mask-position: 0 0, 0 0, 0 100%, 0 40px, 100% 40px;
+    mask-size: auto, auto 8px, auto 8px, 8px auto, 8px auto;
+    mask-composite: subtract, add, add, add;
+    clip-path: inset(0.75px);
+    animation: var(--tp-punch);
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      --tp-scrap-lips: var(--tp-none), var(--tp-none), var(--tp-none), var(--tp-none);
+      --tp-image-crumple: var(--tp-none);
+      border: 1px solid;
+      mask-image: none;
+      clip-path: none;
+    }
+
+    /* Firefox drops gradients here, so a border draws the holes */
+    @media (forced-colors: active) {
+      height: 0;
+      border: 0;
+      border-top: 5px dotted;
+    }
+  }
+}
+
+/* How far the punch is: 100% is no hole, 0% is all of them. */
+@property --tp-run {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@keyframes tp-punch {
+  to {
+    --tp-run: 0%;
+  }
+}
