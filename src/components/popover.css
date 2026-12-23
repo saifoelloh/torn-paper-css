@@ -1,0 +1,37 @@
+/*
+ * A sheet of its own above the page. Like tp-dialog it only places the paper: below its button where the browser has
+ * anchor positioning, flipped where there is no room, and in the middle of the screen elsewhere.
+ */
+@utility tp-popover {
+  @layer tp.base {
+    width: max-content; /* a squeezed one would count as fitting, and never flip */
+    max-width: min(22rem, 100%);
+
+    &:where([popover]) {
+      max-width: min(22rem, 100vw - 2rem);
+      inset: 6px 0;
+      margin: auto; /* counts as 0 beside an anchor */
+
+      @supports (position-area: block-end) {
+        position-area: block-end span-inline-end;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      }
+
+      /* put down on the page */
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate 140ms ease-out, rotate 140ms ease-out;
+
+        @starting-style {
+          &:popover-open {
+            translate: 0 -10px;
+            rotate: -1.5deg;
+          }
+        }
+      }
+    }
+  }
+
+  @layer tp {
+    --tp-lift: 1.7;
+  }
+}
