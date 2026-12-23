@@ -80,7 +80,7 @@ States are not classes. They come from HTML, so what people see and what a scree
 
 | State | Write |
 | --- | --- |
-| Invalid | `aria-invalid="true"`, or let the browser's own validation set it, which does not happen in a form with `novalidate` |
+| Invalid | `aria-invalid="true"`, or let the browser's own validation set it, which does not happen in a form with `novalidate`. Then `peer` on the control and `peer-not-user-invalid:hidden` on the `tp-error` show your message at the same moment. |
 | Disabled | `disabled`; on a link `aria-disabled="true"`, without `href` |
 | Busy | `aria-busy="true"` on the button |
 | Chosen button | `aria-pressed="true"` on a toggle, `aria-current="page"` on a link, `checked` on the radio button inside a label |
@@ -146,7 +146,7 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | --- | --- |
 | `tp-heading` | Display type. Set the size with `text-*`. |
 | `tp-table` | On a `tp-paper`. Inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
-| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell. Browsers may stop announcing it as a table then; the names of the columns are still read. |
+| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell whose value needs one. Only headings with something to press stay visible. To put cells side by side, lay out the `<tr>` with utilities; the [demo](demo/index.html) has receipts of two lines. Browsers may stop announcing it as a table then; the names of the columns are still read. |
 | `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. |
 | `tp-fold` | An accordion, on `<details>` with one element after the `<summary>`. The same `name` on several keeps only one open. |
 | `tp-crease`, `tp-perforation` | On `<hr>`. A perforation comes before a part that can be detached, such as a total. |
@@ -171,6 +171,8 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | `tp-dialog`, `tp-dialog-body` | On `<dialog>`, around a `tp-paper` with the scrolling part inside. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
 | `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
 | `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
+
+Not included: a list to search in, a calendar that opens from a field, and sorting or filtering of tables. Try `<input list>` and `<input type="date">` first. If you need more, take a library that has only the behaviour, and put these classes on its parts.
 
 A button opens a dialog without JavaScript with `command="show-modal"` and `commandfor`, from Chrome 135, Firefox 144 and Safari 26.2. In an older browser it does nothing, unless you load the script or call `showModal()` yourself.
 

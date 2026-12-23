@@ -244,6 +244,14 @@
               <input class="tp-input" id="disabled" disabled />
             </div>
           </div>
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div class="tp-field" data-example="Checked by the browser">
+              <label class="tp-label" for="company">Company</label>
+              <input class="peer tp-input" id="company" required aria-describedby="company-error" />
+              <p class="tp-error peer-not-user-invalid:hidden" id="company-error">Write the name of the company.</p>
+            </div>
+            <p class="tp-prose">With <code>required</code>, the browser itself marks the field when people leave it or send the form. With <code>peer</code>, your message shows at the same moment. Try it: write something, remove it and leave the field.</p>
+          </div>
           <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
             <div class="tp-field">
               <label class="tp-label" for="empty">Phone</label>
@@ -253,13 +261,13 @@
               <label class="tp-label" for="number">Sacks</label>
               <input class="tp-input" id="number" type="number" value="12" />
             </div>
+            <div class="tp-field xl:col-span-2">
+              <label class="tp-label" for="file">Photo of the receipt</label>
+              <input class="tp-input" id="file" type="file" />
+            </div>
             <div class="tp-field">
               <label class="tp-label" for="date">Delivery date</label>
               <input class="tp-input" id="date" type="date" value="2026-12-23" />
-            </div>
-            <div class="tp-field">
-              <label class="tp-label" for="file">Photo of the receipt</label>
-              <input class="tp-input" id="file" type="file" />
             </div>
             <div class="tp-field">
               <label class="tp-label" for="invalid-select">Collected or delivered</label>
@@ -268,18 +276,18 @@
               </select>
               <p class="tp-error" id="invalid-select-error">Choose one of the two.</p>
             </div>
-            <div class="tp-field">
+            <div class="tp-field xl:col-span-2">
               <label class="tp-label" for="invalid-file">Signed contract</label>
               <input class="tp-input" id="invalid-file" type="file" aria-invalid="true" aria-describedby="invalid-file-error" />
               <p class="tp-error" id="invalid-file-error">Choose a file of at most 5 MB.</p>
             </div>
-            <div class="tp-field">
+            <div class="tp-field xl:col-span-2">
               <label class="tp-label" for="invalid-note">Reason for deleting</label>
               <textarea class="tp-input" id="invalid-note" rows="2" aria-invalid="true" aria-describedby="invalid-note-hint invalid-note-error">Wrong</textarea>
               <p class="tp-hint" id="invalid-note-hint">The finance department reads this.</p>
               <p class="tp-error" id="invalid-note-error">Write at least 10 letters.</p>
             </div>
-            <div class="tp-field">
+            <div class="tp-field xl:col-span-2">
               <label class="tp-label" for="multiple">Goods on offer</label>
               <select class="tp-input" id="multiple" multiple size="3">
                 <option selected>Rice</option>
@@ -511,23 +519,23 @@
           </div>
           <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
             <div class="tp-toasts">
-              <div class="tp-alert tp-toast" data-tone="info">
+              <div class="tp-alert tp-toast tp-tone-info">
                 <p>Invoice INV-2043 is deleted.</p>
                 <button class="tp-btn tp-btn-sm">Undo</button>
                 <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
               </div>
-              <div class="tp-alert tp-toast" data-tone="ok">
+              <div class="tp-alert tp-toast tp-tone-ok">
                 <p>The copy has been sent.</p>
                 <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
               </div>
             </div>
             <div class="tp-toasts">
-              <div class="tp-alert tp-toast" data-tone="danger">
+              <div class="tp-alert tp-toast tp-tone-danger">
                 <p>The invoice did not reach Toko Sinar.</p>
                 <button class="tp-btn tp-btn-sm">Try again</button>
                 <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
               </div>
-              <div class="tp-alert tp-toast" data-tone="warn">
+              <div class="tp-alert tp-toast tp-tone-warn">
                 <p>The connection is slow. Your changes wait on this device.</p>
                 <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
               </div>
@@ -622,7 +630,7 @@
         <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[20px] py-8 sm:px-6" id="stacked-tables">
           <div class="px-2">
             <h2 class="tp-heading text-2xl">Sorted and stacked tables</h2>
-            <p class="tp-prose mt-2">With <code>max-sm:tp-table-stack</code> every row is a small receipt on a phone, and each cell names its column in <code>data-label</code>. The sorting is your code: put <code>aria-sort</code> on the column that you sorted by.</p>
+            <p class="tp-prose mt-2">With <code>max-sm:tp-table-stack</code> every row is a small receipt on a phone, and each cell names its column in <code>data-label</code>. Only headings that people can press stay. The sorting is your code: put <code>aria-sort</code> on the column that you sorted by.</p>
           </div>
           <div data-example="Dense, sorted, receipts on a phone">
             <table class="tp-table tp-table-sm max-sm:tp-table-stack">
