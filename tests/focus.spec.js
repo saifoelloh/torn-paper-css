@@ -5,6 +5,7 @@ import { catalogue, changedPixels, controls, tag } from './catalogue.js'
 
 for (const theme of ['light', 'dark']) {
   test(`focus is visible on every control, ${theme}`, async ({ page }) => {
+    test.slow() // two pictures per control, and the catalogue keeps growing
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width: 720, height: 320 }) // WebKit paints the whole window for every picture
     await page.goto(`${catalogue}?theme=${theme}`)

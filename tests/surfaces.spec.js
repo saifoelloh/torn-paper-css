@@ -13,7 +13,7 @@ const papers = [
   ['tp-paper tp-stock-blue'],
   ['tp-paper tp-stock-yellow'],
   ...['info', 'ok', 'warn', 'danger'].map((tone) => [`tp-alert tp-tone-${tone}`, muted]),
-  ['fold', muted, action],
+  ['fold', muted, action, danger], // and a menu item under the pointer
 ]
 
 const lines = (text) => `${`${text} `.repeat(9).slice(0, 88)}\n`.repeat(44)

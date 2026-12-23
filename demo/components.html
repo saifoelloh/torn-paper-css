@@ -242,6 +242,195 @@
           <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Kirim</button><a class="tp-btn tp-btn-ghost" href="#isian">Lihat</a></div>
         </div>
       </section>
+
+      <!-- The strip runs off both sides of the window, and a drawer off three; `overflow-hidden` stands for that window. -->
+      <section class="grid grid-cols-1 gap-5 overflow-hidden pb-6 lg:col-span-2" aria-label="Menu utama">
+        <header class="tp-paper tp-torn-b -mx-[8px] px-[28px] pt-3 pb-7 sm:px-8">
+          <nav class="tp-nav" aria-label="Utama">
+            <a class="tp-heading text-2xl" href="#navigasi">Toko Sinar</a>
+            <button class="tp-btn tp-btn-sm" popovertarget="nav-menu">Menu</button>
+            <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="nav-menu">
+              <ul class="tp-menu">
+                <li><a class="tp-menu-item" href="#navigasi" aria-current="page">Nota</a></li>
+                <li><a class="tp-menu-item" href="#navigasi">Pelanggan</a></li>
+                <li><a class="tp-menu-item" href="#navigasi">Laporan</a></li>
+                <li><a class="tp-menu-item" href="#navigasi">Pengaturan</a></li>
+              </ul>
+            </div>
+          </nav>
+        </header>
+        <header class="tp-paper tp-stock-blue tp-torn-b -mx-[8px] px-[28px] pt-3 pb-7 sm:px-8">
+          <nav class="tp-nav" aria-label="Di kertas biru">
+            <a class="tp-heading text-2xl" href="#navigasi">Toko Sinar</a>
+            <button class="tp-btn tp-btn-sm" popovertarget="nav-menu-blue">Menu</button>
+            <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="nav-menu-blue">
+              <ul class="tp-menu">
+                <li><a class="tp-menu-item" href="#navigasi" aria-current="page">Nota</a></li>
+                <li><a class="tp-menu-item" href="#navigasi">Pelanggan</a></li>
+              </ul>
+            </div>
+          </nav>
+        </header>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10" id="navigasi">
+        <h2 class="tp-heading text-2xl">Tautan dan jejak</h2>
+        <nav class="mt-2" aria-label="Jejak">
+          <ol class="tp-breadcrumb">
+            <li><a class="tp-link" href="#navigasi">Beranda</a></li>
+            <li><a class="tp-link" href="#navigasi">Nota</a></li>
+            <li><a class="tp-link" href="#navigasi" aria-current="page">INV-2043</a></li>
+          </ol>
+        </nav>
+        <p class="mt-2">Nota ini menunggu <a class="tp-link" href="#navigasi">persetujuan Rani Oktavia dari bagian keuangan toko pusat</a> sejak kemarin.</p>
+        <div class="tp-alert tp-tone-warn mt-4">Alamat belum lengkap. <a class="tp-link" href="#navigasi">Lengkapi alamat</a></div>
+        <div class="tp-paper tp-stock-pink tp-torn mt-4 p-7">Jatuh tempo besok. <a class="tp-link" href="#navigasi">Kirim pengingat</a></div>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Halaman</h2>
+        <nav class="mt-4" aria-label="Halaman nota">
+          <ul class="tp-pagination">
+            <li><a class="tp-btn" href="#navigasi" rel="prev" aria-label="Halaman sebelumnya">‹</a></li>
+            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 1">1</a></li>
+            <li><span>…</span></li>
+            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 4">4</a></li>
+            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 5" aria-current="page">5</a></li>
+            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 6">6</a></li>
+            <li><span>…</span></li>
+            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 128">128</a></li>
+            <li><a class="tp-btn" href="#navigasi" rel="next" aria-label="Halaman berikutnya">›</a></li>
+          </ul>
+        </nav>
+        <nav class="mt-6" aria-label="Halaman pelanggan">
+          <ul class="tp-pagination justify-between">
+            <li><a class="tp-btn" role="link" aria-disabled="true">Sebelumnya</a></li>
+            <li><a class="tp-btn" href="#navigasi" rel="next">Berikutnya</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="grid grid-cols-1 gap-8 lg:col-span-2 lg:grid-cols-2" aria-label="Tab">
+        <div>
+          <nav class="tp-tabs" aria-label="Bagian nota">
+            <a class="tp-tab" href="#navigasi" aria-current="page">Rincian</a>
+            <a class="tp-tab" href="#navigasi">Pembayaran</a>
+            <a class="tp-tab" href="#navigasi">Riwayat</a>
+            <a class="tp-tab" href="#navigasi">Lampiran</a>
+            <a class="tp-tab" href="#navigasi">Catatan</a>
+          </nav>
+          <div class="tp-paper tp-torn-x tp-torn-b px-[28px] pt-7 pb-10">
+            <h2 class="tp-heading text-2xl">Rincian</h2>
+            <p class="mt-2">Beras 25 kg, dua karung. Dikirim ke Toko Sinar.</p>
+          </div>
+        </div>
+        <div>
+          <div class="tp-tabs tp-stock-yellow" role="tablist" aria-label="Status nota">
+            <button class="tp-tab" role="tab" aria-selected="false" aria-controls="tab-panel" id="tab-1" tabindex="-1">Baru</button>
+            <button class="tp-tab" role="tab" aria-selected="true" aria-controls="tab-panel" id="tab-2">Menunggu</button>
+            <button class="tp-tab" role="tab" aria-selected="false" aria-disabled="true" id="tab-3" tabindex="-1">Batal</button>
+          </div>
+          <div class="tp-paper tp-stock-yellow tp-torn-x tp-torn-b px-[28px] pt-7 pb-10" role="tabpanel" id="tab-panel" aria-labelledby="tab-2">
+            <h2 class="tp-heading text-2xl">Tiga nota menunggu</h2>
+            <p class="mt-2">Yang paling lama sejak 2 Desember. <a class="tp-link" href="#navigasi">Buka nota itu</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10 lg:col-span-2">
+        <h2 class="tp-heading text-2xl">Lembar yang terbuka</h2>
+        <div class="mt-4 flex flex-wrap gap-4">
+          <button class="tp-btn" popovertarget="menu">Tindakan</button>
+          <button class="tp-btn" popovertarget="popover">Kenapa ditahan?</button>
+          <button class="tp-btn tp-btn-icon" aria-label="Unduh" aria-describedby="tip">↓</button>
+          <span class="tp-badge tp-tooltip" role="tooltip" id="tip">PDF, 240 KB</span>
+          <button class="tp-btn" command="show-modal" commandfor="drawer">Saring</button>
+          <button class="tp-btn" command="show-modal" commandfor="drawer-start">Menu samping</button>
+          <button class="tp-btn" command="show-modal" commandfor="drawer-bottom">Bagikan</button>
+          <button class="tp-btn" command="show-modal" commandfor="dialog">Hapus nota</button>
+        </div>
+        <div class="tp-paper tp-torn tp-popover p-5" popover id="menu">
+          <ul class="tp-menu">
+            <li><a class="tp-menu-item" href="#navigasi">Buka nota</a></li>
+            <li><button class="tp-menu-item">Kirim salinan</button></li>
+          </ul>
+        </div>
+        <div class="tp-paper tp-torn tp-popover p-7" popover id="popover">
+          <p>Alamat pelanggan belum lengkap.</p>
+        </div>
+        <!-- the same parts, open: without `popover` or <dialog> they lie on the page, so the tests see them -->
+        <div class="mt-8 grid grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="tp-paper tp-torn tp-popover p-5">
+            <ul class="tp-menu">
+              <li><a class="tp-menu-item" href="#navigasi" aria-current="page">Nota ini</a></li>
+              <li><button class="tp-menu-item">Kirim salinan</button></li>
+              <li><button class="tp-menu-item" aria-pressed="true">Ingatkan saya</button></li>
+              <li><button class="tp-menu-item" disabled>Gabungkan</button></li>
+              <li><hr class="tp-crease my-2" /></li>
+              <li><button class="tp-menu-item tp-menu-item-danger">Hapus nota</button></li>
+            </ul>
+          </div>
+          <div class="grid grid-cols-1 justify-items-start gap-8">
+            <div class="tp-paper tp-torn tp-popover p-7">
+              <h3 class="tp-heading text-xl">Kenapa ditahan?</h3>
+              <p class="mt-2">Alamat pelanggan belum lengkap. <a class="tp-link" href="#navigasi">Lengkapi alamat</a></p>
+            </div>
+            <p class="tp-badge tp-tooltip">Diunduh sebagai PDF, 240 KB</p>
+          </div>
+          <div class="overflow-hidden">
+            <div class="tp-drawer -my-[8px] ms-[8px] -me-[8px] h-90 w-auto">
+              <div class="tp-paper py-8 ltr:tp-torn-l rtl:tp-torn-r ps-[32px] pe-[24px]">
+                <div class="tp-dialog-close"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup contoh">✕</button></div>
+                <div class="tp-dialog-body">
+                  <h3 class="tp-heading text-2xl">Saring nota</h3>
+                  <label class="tp-choice mt-4"><input class="tp-check" type="checkbox" checked /> Menunggu</label>
+                  <label class="tp-choice"><input class="tp-check" type="checkbox" /> Lunas</label>
+                  <button class="tp-btn tp-btn-primary mt-4">Tampilkan 12 nota</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <dialog class="tp-drawer" id="drawer" aria-labelledby="drawer-title">
+          <div class="tp-paper py-8 ltr:tp-torn-l rtl:tp-torn-r ps-[32px] pe-[24px]">
+            <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup">✕</button></form>
+            <div class="tp-dialog-body">
+              <h3 class="tp-heading text-2xl" id="drawer-title">Saring nota</h3>
+              <label class="tp-choice mt-4"><input class="tp-check" type="checkbox" checked /> Menunggu</label>
+            </div>
+          </div>
+        </dialog>
+        <dialog class="tp-drawer tp-drawer-start" id="drawer-start" aria-label="Menu samping">
+          <div class="tp-paper py-8 ps-[24px] pe-[32px] ltr:tp-torn-r rtl:tp-torn-l">
+            <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup">✕</button></form>
+            <ul class="tp-menu pt-12">
+              <li><a class="tp-menu-item" href="#navigasi" aria-current="page">Nota</a></li>
+              <li><a class="tp-menu-item" href="#navigasi">Pelanggan</a></li>
+            </ul>
+          </div>
+        </dialog>
+        <dialog class="tp-drawer tp-drawer-bottom" id="drawer-bottom" aria-label="Bagikan nota">
+          <div class="tp-paper tp-torn-t px-[28px] pt-10 pb-8">
+            <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup">✕</button></form>
+            <div class="tp-dialog-body">
+              <h3 class="tp-heading text-2xl">Bagikan nota</h3>
+              <p class="mt-4 flex flex-wrap gap-4"><button class="tp-btn">Lewat email</button><button class="tp-btn">Salin tautan</button></p>
+            </div>
+          </div>
+        </dialog>
+        <dialog class="tp-dialog tp-dialog-sm" id="dialog" aria-labelledby="dialog-title">
+          <div class="tp-paper tp-torn px-[28px] py-10">
+            <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup">✕</button></form>
+            <div class="tp-dialog-body">
+              <h3 class="tp-heading text-2xl" id="dialog-title">Hapus nota dari Toko Sinar untuk selamanya?</h3>
+              <form class="mt-6 flex flex-wrap gap-4" method="dialog">
+                <button class="tp-btn tp-btn-danger">Hapus nota</button>
+                <button class="tp-btn" autofocus>Batal</button>
+              </form>
+            </div>
+          </div>
+        </dialog>
+      </section>
     </main>
     <script>
       document.getElementById('mixed').indeterminate = true // only possible in JavaScript

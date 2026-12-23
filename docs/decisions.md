@@ -51,6 +51,14 @@ At fractional screen scales thin straight lines ran across the paper, in Chrome 
 
 Comparing whole pages allowed thousands of wrong pixels, so a checkbox without its tick passed. Each section of the catalogue is now compared alone, and six wrong pixels are too many. Focus, target size and forced colours find the controls by tag and role. A new component is therefore tested as soon as it is in the catalogue, but only while it is visible there: what sits in a closed dialog or menu is not.
 
+## What opens lies open in the catalogue too
+
+A closed menu has no pixels, so no test sees it. The classes of a popover, a menu, a tooltip and a drawer therefore also work without `popover` or `<dialog>`: they then lie on the page, and the catalogue has them like that. `navigation.spec.js` opens the real ones and looks at their place.
+
+A popover is as wide as its content (`max-content`). With `fit-content` one at the edge of the screen is squeezed into the space that is left, which counts as fitting, so the browser never moves it to the other side.
+
+The navigation is one list, not two. From `md` CSS shows the closed popover as a row, so nothing is said twice to a screen reader.
+
 ## The table fade follows the scroll position
 
 A fixed fade on the right also covered the last column, often the amounts, after scrolling to the end. The fade is now driven by the scroll position and disappears at the end. Browsers without scroll-driven animations show no fade; the cut-off column is the hint there.

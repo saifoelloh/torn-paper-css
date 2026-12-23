@@ -38,17 +38,22 @@ test('everything you press is at least 44px high and wide', async ({ page }) => 
   expect(small).toEqual([])
 })
 
-test('a wide table fades at the far side, and shows its last column once you get there', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 })
-  await page.goto(catalogue)
-  const table = page.locator('.tp-table-scroll')
-  const mask = () => table.evaluate((element) => getComputedStyle(element).maskSize)
-  await expect.poll(mask).toBe('100% 100%')
-  await table.evaluate((element) => (element.scrollLeft = element.scrollWidth))
-  await expect.poll(mask).toBe('calc(100% + 48px) 100%') // the faded part lies outside the box
-  await page.setViewportSize({ width: 1280, height: 800 }) // the table fits, so nothing fades
-  await expect.poll(mask).toBe('calc(100% + 48px) 100%')
-})
+for (const [name, selector, fade] of [
+  ['table', '.tp-table-scroll', 48],
+  ['row of tabs', 'nav.tp-tabs', 72],
+]) {
+  test(`a wide ${name} fades at the far side, and shows its last part once you get there`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 })
+    await page.goto(catalogue)
+    const scroller = page.locator(selector)
+    const mask = () => scroller.evaluate((element) => getComputedStyle(element).maskSize)
+    await expect.poll(mask).toBe('100% 100%')
+    await scroller.evaluate((element) => (element.scrollLeft = element.scrollWidth))
+    await expect.poll(mask).toBe(`calc(100% + ${fade}px) 100%`) // the faded part lies outside the box
+    await page.setViewportSize({ width: 1000, height: 800 }) // it fits, so nothing fades
+    await expect.poll(mask).toBe(`calc(100% + ${fade}px) 100%`)
+  })
+}
 
 test('states do not depend on colour alone', async ({ page }) => {
   await page.goto(catalogue)

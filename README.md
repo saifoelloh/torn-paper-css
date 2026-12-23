@@ -101,7 +101,17 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-badge`, `tp-alert` | Take a `tp-tone-info`, `-ok`, `-warn` or `-danger`. |
 | `tp-table` | Put it inside a `tp-paper`, and inside a `tp-table-scroll` if it can be wider than a phone. |
 | `tp-fold` | On `<details>`, with one element after the `<summary>`. |
-| `tp-dialog`, `tp-dialog-body` | See below. |
+| `tp-dialog`, `tp-dialog-body` | See below. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
+| `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
+| `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
+| `tp-link` | A link in a text. Takes the readable ink of the paper it lies on. |
+| `tp-breadcrumb` | On the `<ol>`, with a `tp-link` in every step and `aria-current="page"` on the last. |
+| `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small; `aria-current="page"` folds the corner. |
+| `tp-tabs`, `tp-tab` | Index tabs, right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. Without a script they are links to other pages. |
+| `tp-popover` | On a `tp-paper` with `popover`: places it at its button. Without anchor positioning in the browser it opens in the middle. |
+| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`. `tp-menu-item-danger` for what cannot be undone, `aria-pressed="true"` for a tick. Without a script, Tab moves through it. |
+| `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. |
+| `tp-tooltip` | With `tp-badge`, right after the button that names it in `aria-describedby`. Closing it with Esc needs a script. Touch screens have no hover, so put nothing in it that people need. |
 | `tp-crease`, `tp-perforation` | Dividers for `<hr>`. A perforation comes before a part that can be detached, such as a total. |
 
 A button that is working keeps its width and colour, and holes are punched along its edge. CSS cannot stop a second press, so ignore it in your code. Prefer that to `disabled`, which takes the focus away; with both, the button still looks busy:
@@ -143,6 +153,48 @@ A dialog. The torn edge stays still while long content scrolls, and focus starts
     </div>
   </div>
 </dialog>
+```
+
+A menu. Every `tp-popover` works like this. To open it above its button, add `[position-area:block-start_span-inline-end]`:
+
+```html
+<button class="tp-btn" popovertarget="actions">Actions</button>
+<div class="tp-paper tp-torn tp-popover p-5" popover id="actions">
+  <ul class="tp-menu">
+    <li><a class="tp-menu-item" href="/invoices/2043">Open invoice</a></li>
+    <li><button class="tp-menu-item tp-menu-item-danger">Delete invoice</button></li>
+  </ul>
+</div>
+```
+
+The top of a page. On a small screen the list opens from the button, from `md` it lies on the strip and the button is gone:
+
+```html
+<header class="tp-paper tp-torn-b px-[20px] pt-3 pb-7">
+  <nav class="tp-nav" aria-label="Main">
+    <a class="tp-heading text-2xl" href="/">Your shop</a>
+    <button class="tp-btn tp-btn-sm" popovertarget="main-menu">Menu</button>
+    <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="main-menu">
+      <ul class="tp-menu">
+        <li><a class="tp-menu-item" href="/invoices" aria-current="page">Invoices</a></li>
+        <li><a class="tp-menu-item" href="/customers">Customers</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+```
+
+Tabs and a tooltip:
+
+```html
+<nav class="tp-tabs" aria-label="Invoice">
+  <a class="tp-tab" href="/invoices/2043" aria-current="page">Details</a>
+  <a class="tp-tab" href="/invoices/2043/payments">Payments</a>
+</nav>
+<div class="tp-paper tp-torn-x tp-torn-b p-8">…</div>
+
+<button class="tp-btn tp-btn-icon" aria-label="Download" aria-describedby="size">↓</button>
+<span class="tp-badge tp-tooltip" role="tooltip" id="size">PDF, 240 KB</span>
 ```
 
 ## Colours and dark mode

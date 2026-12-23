@@ -23,7 +23,7 @@ test('paper turns plain when the reader asks for it', async ({ page }) => {
     await page.emulateMedia(mode)
     expect(await textured(page), JSON.stringify(mode)).toEqual([])
     // Without paper only a border, or the browser's own drawing, shows where a control or a sheet is.
-    const invisible = await page.$$eval(':is(button, input, select, textarea, [role]):not([readonly], [role=region], [role=alert], [role=status], [role=group]), .tp-btn, .tp-paper', (elements) =>
+    const invisible = await page.$$eval(':is(button, input, select, textarea, [role]):not([readonly], [role=region], [role=alert], [role=status], [role=group], [role=tablist], [role=tabpanel]), .tp-btn, .tp-paper:not(nav > [popover])', (elements) =>
       elements
         .filter((element) => !(element.matches('input') && getComputedStyle(element).appearance === 'auto') && getComputedStyle(element).borderTopWidth === '0px')
         .map((element) => element.outerHTML.slice(0, 80)),
