@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 import { catalogue, changedPixels, controls, tag } from './catalogue.js'
 
 for (const theme of ['light', 'dark']) {
-  test(`focus is visible on every control, ${theme}`, async ({ page, browserName }) => {
+  test(`focus is visible on every control, ${theme}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width: 720, height: 320 }) // WebKit paints the whole window for every picture
     await page.goto(`${catalogue}?theme=${theme}`)
@@ -22,7 +22,6 @@ for (const theme of ['light', 'dark']) {
       const own = await control.evaluate((element) => element.matches('a') && getComputedStyle(element).outlineStyle === 'auto')
       if (changed < needed && !own) weak.push(`${await tag(control)}: ${changed} of ${Math.round(needed)} px`)
     }
-    // Known, and to be repaired in input.css: a date field in WebKit has focus without matching :focus-visible.
-    expect(weak).toEqual(browserName === 'webkit' ? [expect.stringContaining('type="date"')] : [])
+    expect(weak).toEqual([])
   })
 }

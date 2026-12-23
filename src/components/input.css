@@ -51,7 +51,8 @@
       opacity: 1;
     }
 
-    &:focus-visible {
+    /* Safari does not match :focus-visible on a date */
+    &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus) {
       outline: 3px solid transparent; /* forced colours turn this into a real outline and drop the shadow */
       box-shadow: inset 0 0 0 11px var(--tp-color-action-ink);
       --tp-hole-lips: var(--tp-none), var(--tp-none), var(--tp-none), var(--tp-none); /* or the rim shows past the frame */
@@ -61,7 +62,7 @@
     &:is([aria-invalid="true"], :user-invalid) {
       --tp-hole-lips: var(--tp-image-hole-t), var(--tp-torn-edge), var(--tp-image-hole-l), var(--tp-image-hole-r);
 
-      &:focus-visible {
+      &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus) {
         --tp-hole-lips: var(--tp-none), var(--tp-torn-edge), var(--tp-none), var(--tp-none);
         --tp-band: 14px;
         box-shadow: inset 11px 0 var(--tp-color-action-ink), inset -11px 0 var(--tp-color-action-ink), inset 0 11px var(--tp-color-action-ink);
@@ -137,7 +138,7 @@
           padding-block-end: 4px;
         }
 
-        &:focus-visible {
+        &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus) {
           box-shadow: inset 0 0 0 11px var(--tp-color-action-ink);
         }
       }
