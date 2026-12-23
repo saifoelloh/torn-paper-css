@@ -797,6 +797,32 @@
           </div>
         </dialog>
       </section>
+
+      <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan sebentar">
+        <!-- without `popover` the notes lie on the page; the script puts them at the edge of the screen -->
+        <div class="tp-toasts">
+          <div class="tp-alert tp-toast" data-tone="ok">
+            <p>Nota INV-2043 dihapus.</p>
+            <button class="tp-btn tp-btn-sm">Urungkan</button>
+            <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Tutup pesan">✕</button>
+          </div>
+          <div class="tp-alert tp-toast" data-tone="info">
+            <p>Salinan sedang dikirim.</p>
+            <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Tutup pesan">✕</button>
+          </div>
+        </div>
+        <div class="tp-toasts">
+          <div class="tp-alert tp-toast" data-tone="danger">
+            <p>Nota gagal dikirim ke Toko Sinar.</p>
+            <button class="tp-btn tp-btn-sm">Coba lagi</button>
+            <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Tutup pesan">✕</button>
+          </div>
+          <div class="tp-alert tp-toast" data-tone="warn">
+            <p>Koneksi lambat. Perubahan disimpan di perangkat ini dulu.</p>
+            <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Tutup pesan">✕</button>
+          </div>
+        </div>
+      </section>
     </main>
     <script>
       document.getElementById('mixed').indeterminate = true // only possible in JavaScript

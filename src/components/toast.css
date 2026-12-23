@@ -1,0 +1,87 @@
+/*
+ * Notes put down at the edge of the screen, the newest nearest to it. Like tp-popover, tp-toasts only places them, and
+ * only as a `popover`; without it they lie on the page.
+ */
+@utility tp-toasts {
+  @layer tp.base {
+    display: flex;
+    flex-direction: column-reverse; /* the newest comes first, and a pile that is too high scrolls up from there */
+    gap: 0.5rem;
+    width: min(26rem, 100%);
+
+    &:where([popover]) {
+      inset: auto 0 0 auto;
+      width: min(26rem, 100vw);
+      max-height: 100dvh;
+      margin: 0;
+      padding: 16px;
+      overflow: hidden auto;
+      pointer-events: none; /* the page between the notes can be used */
+      background: none;
+      border: 0;
+
+      @variant rtl {
+        inset: auto auto 0 0;
+      }
+
+      &:not(:popover-open) {
+        display: none;
+      }
+    }
+
+    > * {
+      flex: none;
+      pointer-events: auto;
+    }
+  }
+}
+
+/* A tp-alert that lies above the page. The script writes the tone in `data-tone`, because it does not know class names. */
+@utility tp-toast {
+  @layer tp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    overflow-wrap: anywhere;
+
+    &::before {
+      box-shadow: 0 6px 16px 3px rgb(var(--tp-shadow) / 0.42);
+    }
+
+    > :first-child {
+      flex: 1 1 10rem;
+      min-width: 0;
+    }
+
+    &[data-tone="ok"] {
+      --tp-paper: var(--tp-color-ok-tint);
+      --tp-sign: var(--tp-image-sign-success);
+    }
+
+    &[data-tone="warn"] {
+      --tp-paper: var(--tp-color-warn-tint);
+      --tp-sign: var(--tp-image-sign-warning);
+    }
+
+    &[data-tone="danger"] {
+      --tp-paper: var(--tp-color-danger-tint);
+      --tp-sign: var(--tp-image-sign-error);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: translate 140ms ease-out, rotate 140ms ease-out;
+
+      @starting-style {
+        translate: 0 14px;
+        rotate: -1.5deg;
+      }
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      &::before {
+        box-shadow: none;
+      }
+    }
+  }
+}

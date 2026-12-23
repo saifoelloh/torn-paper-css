@@ -27,6 +27,7 @@
 @import "./components/pagination.css";
 @import "./components/popover.css";
 @import "./components/tabs.css";
+@import "./components/toast.css";
 @import "./components/tooltip.css";
 @import "./components/progress.css";
 @import "./components/skeleton.css";
