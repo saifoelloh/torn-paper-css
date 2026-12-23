@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test'
 
 const chromium = { browserName: 'chromium' }
+const port = process.env.PORT ?? 4179
 
 export default defineConfig({
   testDir: 'tests',
@@ -10,9 +11,9 @@ export default defineConfig({
   // A full page of texture takes a second to encode as PNG, and much longer on a computer that is short of memory.
   timeout: 90_000,
   expect: { timeout: 45_000 },
-  use: { baseURL: 'http://127.0.0.1:4179' },
+  use: { baseURL: `http://127.0.0.1:${port}` },
   // The tests read the production build, because that is where Tailwind adds the -webkit- prefixes.
-  webServer: { command: 'npx vite build && npx vite preview --host 127.0.0.1 --port 4179 --strictPort', url: 'http://127.0.0.1:4179/demo/' },
+  webServer: { command: `npx vite build && npx vite preview --host 127.0.0.1 --port ${port} --strictPort`, url: `http://127.0.0.1:${port}/demo/` },
   projects: [
     { name: 'mobile', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 375, height: 812 } } },
     { name: 'tablet', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 768, height: 1024 } } },
