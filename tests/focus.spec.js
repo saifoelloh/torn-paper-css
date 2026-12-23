@@ -6,6 +6,7 @@ import { catalogue, changedPixels, controls, tag } from './catalogue.js'
 for (const theme of ['light', 'dark']) {
   test(`focus is visible on every control, ${theme}`, async ({ page, browserName }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width: 720, height: 320 }) // WebKit paints the whole window for every picture
     await page.goto(`${catalogue}?theme=${theme}`)
     await page.keyboard.press('Shift') // keyboard mode, so :focus-visible applies
     const weak = []

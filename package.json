@@ -24,7 +24,8 @@
   "scripts": {
     "dev": "vite --open /demo/",
     "assets": "node scripts/build-assets.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:quick": "playwright test --project=chromium --project=desktop --ignore-snapshots --grep-invert \"straight line\""
   },
   "peerDependencies": {
     "tailwindcss": "^4.0.0"

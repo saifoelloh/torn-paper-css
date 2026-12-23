@@ -206,7 +206,8 @@ What is up to you:
 npm install
 npx playwright install chromium firefox webkit
 npm run dev      # the demo; /demo/components.html is the catalogue; add ?theme=dark or ?theme=light
-npm test         # builds, then tests in three browser engines
+npm test         # builds, then tests in three browser engines; two to three minutes
+npm run test:quick   # Chromium only, without comparing pictures and without the search for lines at 125 to 175%
 npm run assets   # redraws the paper after a change in scripts/build-assets.mjs
 ```
 
