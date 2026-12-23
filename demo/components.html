@@ -210,6 +210,47 @@
         </div>
       </section>
 
+      <section class="tp-paper tp-torn px-[28px] py-10 lg:col-span-2">
+        <h2 class="tp-heading text-2xl">Isian gabungan</h2>
+        <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div class="tp-field">
+            <label class="tp-label" for="price">Harga</label>
+            <div class="tp-input tp-input-group"><span id="price-unit">Rp</span><input id="price" inputmode="numeric" value="1.250.000" aria-describedby="price-unit" /></div>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="weight">Berat</label>
+            <div class="tp-input tp-input-group"><input id="weight" type="number" value="25" aria-describedby="weight-unit" /><span id="weight-unit">kg</span></div>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="fee">Ongkos salah</label>
+            <div class="tp-input tp-input-group"><span id="fee-unit">Rp</span><input id="fee" value="lima ribu" aria-invalid="true" aria-describedby="fee-unit fee-error" /></div>
+            <p class="tp-error" id="fee-error">Isi dengan angka, contoh 5.000.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="voucher">Kode promo</label>
+            <div class="tp-input tp-input-group"><input id="voucher" placeholder="Contoh: HEMAT10" /><button class="tp-btn tp-btn-sm">Pakai</button></div>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="share">Tautan nota</label>
+            <div class="tp-input tp-input-group"><input id="share" value="toko.id/n/2041" readonly /><button class="tp-btn tp-btn-sm">Salin</button></div>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="tax">Pajak, mati</label>
+            <div class="tp-input tp-input-group"><input id="tax" value="11" disabled aria-describedby="tax-unit" /><span id="tax-unit">%</span></div>
+          </div>
+        </div>
+        <form class="mt-6 flex flex-wrap gap-3" aria-label="Ukuran kecil">
+          <input class="tp-input tp-input-sm w-44" aria-label="Cari nota" value="INV-2041" />
+          <select class="tp-input tp-input-sm w-36" aria-label="Status"><option>Lunas</option></select>
+          <button class="tp-btn tp-btn-sm">Cari</button>
+        </form>
+        <form class="mt-4 flex flex-wrap gap-3" aria-label="Ukuran besar">
+          <div class="tp-input tp-input-lg tp-input-group w-64"><span id="pay-unit">Rp</span><input aria-label="Jumlah bayar" value="50.000" aria-describedby="pay-unit" /></div>
+          <input class="tp-input tp-input-lg w-44" aria-label="Nama singkat" value="Rani" aria-invalid="true" />
+          <button class="tp-btn tp-btn-lg">Bayar</button>
+        </form>
+      </section>
+
       <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan">
         <div class="tp-alert tp-tone-info"><strong>Info.</strong> Nota baru dikirim setiap pukul 08.00.</div>
         <div class="tp-alert tp-tone-ok"><strong>Terkirim.</strong> Salinan sudah sampai di pelanggan.</div>

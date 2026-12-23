@@ -96,6 +96,8 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
 | `tp-error`, `tp-warning`, `tp-success` | What is wrong, what to look at again, what was accepted. In words; each has its own torn sign. |
 | `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
+| `tp-input-sm`, `tp-input-lg` | As high as `tp-btn-sm` and `tp-btn-lg`. |
+| `tp-input-group` | With `tp-input`, on a `<div>` around one `<input>`, a `<span>` with the unit before or after it, and a `tp-btn-sm` at the end. |
 | `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
 | `tp-check` | For checkboxes and radio buttons. |
 | `tp-switch` | On a checkbox with `role="switch"`, inside a `tp-choice`. For what takes effect at once; in a form with a save button use `tp-check`. |

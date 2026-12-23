@@ -1,0 +1,48 @@
+/*
+ * Next to tp-input, on the element around an <input>: one hole for the unit, the input and a button. The unit is printed
+ * on the paper in the hole, with a perforation next to it. Focus, error, disabled and read-only come from input.css.
+ */
+@utility tp-input-group {
+  @layer tp {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding-block: 0;
+
+    & > :is(input, select, textarea) {
+      flex: 1;
+      align-self: stretch;
+      min-width: 0;
+      background: none;
+      outline: none;
+    }
+
+    & > span {
+      display: flex;
+      flex: none;
+      gap: 10px;
+      align-items: center;
+      align-self: stretch;
+      font-weight: 700;
+
+      /* Safari does not draw a dotted border inside a mask */
+      &:first-child::after,
+      &:last-child::before {
+        content: "";
+        align-self: stretch;
+        width: 4px;
+        background: radial-gradient(circle, var(--tp-color-line) 1.5px, #0000 2px) 0 50% / 4px 8px;
+      }
+    }
+
+    & > button {
+      margin-inline-end: calc(12px - var(--tp-pad));
+
+      /* the mask of the hole would cut off a frame around the scrap */
+      &:focus-visible {
+        outline: 4px solid;
+        outline-offset: -10px; /* clear of the light lip, where it would not show in dark mode */
+      }
+    }
+  }
+}

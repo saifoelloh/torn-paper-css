@@ -1,19 +1,28 @@
 /*
  * Works on input, textarea and select, which have no pseudo-elements, so the control itself is masked.
  * A mask also cuts off outlines, so focus is a frame drawn inside the torn shape.
+ * Every `:has(>` is for tp-input-group: the hole is then the element around the input, and shows the states of that input.
  */
 @utility tp-input {
   @layer tp.base {
     --tp-paper: var(--tp-color-field);
     --tp-arrow: var(--tp-none); /* of a select */
+    --tp-arrow-at: var(--tp-end) 16px center;
+    --tp-arrow-size: auto;
+    --tp-arrow-repeat: no-repeat;
     --tp-end: right;
+    --tp-height: var(--tp-control-height);
+    --tp-pad: var(--tp-control-pad); /* 6px less than in a button, whose words are centred */
+    --tp-pad-y: 12px;
+    --tp-depth: 16px;
+    --tp-frame: calc(var(--tp-depth) * 0.6875); /* under focus */
     --tp-shift: 0px;
     --tp-band: 0px; /* blue behind the red tear, under focus */
 
     width: 100%;
     min-width: 0;
-    min-height: 3.25rem;
-    padding: 12px 20px;
+    min-height: var(--tp-height);
+    padding: var(--tp-pad-y) calc(var(--tp-pad) - 6px);
     font-size: 1rem; /* anything smaller makes iOS zoom in on focus */
     text-overflow: ellipsis;
     color: var(--tp-color-ink);
@@ -27,16 +36,20 @@
       linear-gradient(90deg, rgb(var(--tp-shadow) / 0.2), rgb(var(--tp-shadow) / 0) 14px),
       linear-gradient(0deg, var(--tp-color-action-ink) var(--tp-band), color-mix(in srgb, var(--tp-paper) 84%, transparent) 0),
       var(--tp-image-crumple);
-    background-repeat: var(--tp-edge-repeat), no-repeat, no-repeat, no-repeat, repeat, repeat;
+    background-repeat: var(--tp-edge-repeat), var(--tp-arrow-repeat), no-repeat, no-repeat, repeat, repeat;
     background-position:
       var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift),
-      var(--tp-end) 16px center, 0 0, 0 0, 0 0, 0 0;
+      var(--tp-arrow-at), 0 0, 0 0, 0 0, 0 0;
+    background-size:
+      auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto,
+      var(--tp-arrow-size), auto, auto, auto, auto;
     background-blend-mode: normal, normal, normal, normal, normal, normal, normal, normal, multiply;
     mask-image: var(--tp-scrap-mask);
     mask-repeat: repeat, var(--tp-edge-repeat);
     mask-position: 0 0, var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift);
+    mask-size: auto, auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto;
     mask-composite: subtract, add, add, add;
-    clip-path: inset(1.5px);
+    clip-path: inset(calc(var(--tp-depth) * 0.095));
 
     @variant rtl {
       --tp-end: left;
@@ -52,39 +65,41 @@
     }
 
     /* Safari does not match :focus-visible on a date */
-    &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus) {
+    &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus, :has(> :is(input, select, textarea):focus)) {
       outline: 3px solid transparent; /* forced colours turn this into a real outline and drop the shadow */
-      box-shadow: inset 0 0 0 11px var(--tp-color-action-ink);
+      box-shadow: inset 0 0 0 var(--tp-frame) var(--tp-color-action-ink);
       --tp-hole-lips: var(--tp-none), var(--tp-none), var(--tp-none), var(--tp-none); /* or the rim shows past the frame */
     }
 
     /* The hole has torn on along its lower edge, down to red paper; under focus it stays in front of the frame. */
-    &:is([aria-invalid="true"], :user-invalid) {
+    &:is([aria-invalid="true"], :user-invalid, :has(> :is([aria-invalid="true"], :user-invalid))) {
       --tp-hole-lips: var(--tp-image-hole-t), var(--tp-torn-edge), var(--tp-image-hole-l), var(--tp-image-hole-r);
 
-      &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus) {
+      &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus, :has(> :is(input, select, textarea):focus)) {
         --tp-hole-lips: var(--tp-none), var(--tp-torn-edge), var(--tp-none), var(--tp-none);
-        --tp-band: 14px;
-        box-shadow: inset 11px 0 var(--tp-color-action-ink), inset -11px 0 var(--tp-color-action-ink), inset 0 11px var(--tp-color-action-ink);
+        --tp-band: calc(var(--tp-depth) * 0.875);
+        box-shadow:
+          inset var(--tp-frame) 0 var(--tp-color-action-ink), inset calc(var(--tp-frame) * -1) 0 var(--tp-color-action-ink),
+          inset 0 var(--tp-frame) var(--tp-color-action-ink);
       }
     }
 
-    &:disabled {
+    &:is(:disabled, :has(> :is(input, select, textarea):disabled)) {
       --tp-paper: var(--tp-color-tray);
       opacity: 0.6;
       cursor: not-allowed;
     }
 
     /* Already printed: text on the sheet above a dotted line, so nobody tries to fill it in. */
-    &[readonly]:not(:disabled) {
-      padding-inline: 4px;
+    &:is([readonly], :has(> [readonly])):not(:disabled) {
+      --tp-pad: 10px;
       color: inherit;
       border: 0;
       background: radial-gradient(circle, currentColor 1px, #0000 1.5px) 0 100% / 6px 4px repeat-x;
       mask-image: none;
       clip-path: none;
 
-      &:focus-visible {
+      &:is(:focus-visible, :has(> [readonly]:focus)) {
         outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
         outline-offset: 3px;
         box-shadow: none;
@@ -92,7 +107,7 @@
     }
 
     &[type="file"] {
-      padding: 8px 12px;
+      padding: calc(var(--tp-pad-y) - 4px) 12px;
     }
 
     /* The one part of a field that is pressed, so it is a scrap. */
@@ -124,22 +139,23 @@
     @media (forced-colors: active), (prefers-contrast: more), print {
       border: 2px solid;
       background-image: var(--tp-arrow);
-      background-repeat: no-repeat;
-      background-position: var(--tp-end) 16px center;
+      background-repeat: var(--tp-arrow-repeat);
+      background-position: var(--tp-arrow-at);
+      background-size: var(--tp-arrow-size);
       mask-image: none;
       clip-path: none;
 
       /* the same place, as a plain thick line; the padding gives back what it takes, so the text stays */
-      &:is([aria-invalid="true"], :user-invalid) {
-        padding-block-end: 8px;
+      &:is([aria-invalid="true"], :user-invalid, :has(> :is([aria-invalid="true"], :user-invalid))) {
+        padding-block-end: calc(var(--tp-pad-y) - 4px);
         border-block-end: 6px solid var(--tp-color-danger-ink);
 
         &[type="file"] {
-          padding-block-end: 4px;
+          padding-block-end: calc(var(--tp-pad-y) - 8px);
         }
 
-        &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus) {
-          box-shadow: inset 0 0 0 11px var(--tp-color-action-ink);
+        &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus, :has(> :is(input, select, textarea):focus)) {
+          box-shadow: inset 0 0 0 var(--tp-frame) var(--tp-color-action-ink);
         }
       }
 
@@ -153,7 +169,7 @@
 
     /* the arrow is an image that forced colours cannot recolour, so the browser draws its own */
     @media (forced-colors: active) {
-      &:is([aria-invalid="true"], :user-invalid) {
+      &:is([aria-invalid="true"], :user-invalid, :has(> :is([aria-invalid="true"], :user-invalid))) {
         border-color: currentColor; /* Firefox would draw the thick line in grey */
       }
 
@@ -162,5 +178,25 @@
         appearance: auto;
       }
     }
+  }
+}
+
+/* As high as the buttons of the same size. The text stays at 1rem in the small one, or iOS zooms in on focus. */
+@utility tp-input-sm {
+  @layer tp {
+    --tp-height: var(--tp-control-height-sm);
+    --tp-pad: var(--tp-control-pad-sm);
+    --tp-pad-y: 8px;
+    --tp-depth: 12px;
+    --tp-frame: 10px;
+  }
+}
+
+@utility tp-input-lg {
+  @layer tp {
+    --tp-height: var(--tp-control-height-lg);
+    --tp-pad: var(--tp-control-pad-lg);
+    --tp-depth: 20px;
+    font-size: 1.125rem;
   }
 }

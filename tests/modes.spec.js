@@ -25,7 +25,10 @@ test('paper turns plain when the reader asks for it', async ({ page }) => {
     // Without paper only a border, or the browser's own drawing, shows where a control or a sheet is.
     const invisible = await page.$$eval(':is(button, input, select, textarea, [role]):not([readonly], [role=region], [role=alert], [role=status], [role=group], [role=tablist], [role=tabpanel]), .tp-btn, .tp-paper:not(nav > [popover])', (elements) =>
       elements
-        .filter((element) => !(element.matches('input') && getComputedStyle(element).appearance === 'auto') && getComputedStyle(element).borderTopWidth === '0px')
+        .filter((element) => {
+          const box = element.closest('.tp-input-group') ?? element // the hole around the input has the border
+          return !(element.matches('input') && getComputedStyle(element).appearance === 'auto') && !box.querySelector('[readonly]') && getComputedStyle(box).borderTopWidth === '0px'
+        })
         .map((element) => element.outerHTML.slice(0, 80)),
     )
     expect(invisible, JSON.stringify(mode)).toEqual([])
