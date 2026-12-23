@@ -55,10 +55,21 @@
     --tp-cut-l: 0;
     --tp-shade: var(--tp-none);
 
-    position: relative;
     isolation: isolate;
     color: var(--tp-ink);
     overflow-wrap: break-word;
+
+    &:not([popover]) {
+      position: relative;
+    }
+
+    /* A popover is already positioned. Only the browser's own box goes, or it would show behind the torn edge. */
+    &:where([popover]) {
+      padding: 0;
+      overflow: visible;
+      background: none;
+      border: 0;
+    }
 
     &::before,
     &::after {

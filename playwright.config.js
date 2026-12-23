@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test'
 
 const chromium = { browserName: 'chromium' }
-const everywhere = /(page|frameworks|surfaces|focus)\.spec\.js/
+const everywhere = /(page|frameworks|surfaces|focus|button)\.spec\.js/
 
 export default defineConfig({
   testDir: 'tests',
@@ -17,7 +17,7 @@ export default defineConfig({
     { name: 'tablet', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 768, height: 1024 } } },
     { name: 'desktop', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
     { name: 'wide', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 1920, height: 1080 } } },
-    { name: 'chromium', testMatch: /(frameworks|surfaces|focus|consumer|modes|usability)\.spec\.js/, use: chromium },
+    { name: 'chromium', testMatch: /(frameworks|surfaces|focus|button|consumer|modes|usability)\.spec\.js/, use: chromium },
     { name: 'firefox', testMatch: everywhere, use: { browserName: 'firefox' } },
     { name: 'webkit', testMatch: everywhere, use: { browserName: 'webkit' } },
   ],

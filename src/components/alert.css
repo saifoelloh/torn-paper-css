@@ -6,10 +6,20 @@
     --tp-focus: var(--tp-color-action);
     --tp-muted: var(--tp-color-muted);
 
-    position: relative;
     isolation: isolate;
     padding: 20px 28px;
     color: var(--tp-color-ink);
+
+    &:not([popover]) {
+      position: relative;
+    }
+
+    /* see tp-paper */
+    &:where([popover]) {
+      overflow: visible;
+      background: none;
+      border: 0;
+    }
 
     &::before,
     &::after {

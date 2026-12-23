@@ -80,6 +80,8 @@ The order of the classes never matters, variants such as `md:` and `hover:` work
 
 Change the colour of paper with `tp-paper-*`, not with `bg-*`. A background would show as a rectangle behind the torn edge.
 
+`tp-paper` and `tp-alert` work on an element with `popover`, and with `absolute`, `fixed` or `sticky`. They change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.
+
 ## Components
 
 | Class | Notes |
