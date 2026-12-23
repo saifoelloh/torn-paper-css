@@ -4,7 +4,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 4px 2px; /* the scraps are smaller than their buttons; six fit on a phone */
     list-style: none;
   }
 
