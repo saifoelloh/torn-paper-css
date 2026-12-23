@@ -1,0 +1,42 @@
+/*
+ * Sheets side by side; one snaps into place and the next one looks in from the side. It is a list that scrolls, so it
+ * works with a finger, a wheel and the arrow keys without a script.
+ */
+@utility tp-carousel {
+  @layer tp.base {
+    display: flex;
+    gap: 1.25rem;
+    padding: 8px 8px 28px; /* a scroller clips the shadows that are outside it */
+    overflow-x: auto;
+    scroll-padding-inline: 8px;
+    scroll-snap-type: x mandatory;
+    scrollbar-color: var(--tp-color-line) transparent;
+
+    > :where(*) {
+      flex: 0 0 min(85%, 20rem);
+      scroll-snap-align: start;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
+      outline-offset: -3px;
+    }
+
+    /* the same fade as tp-table-scroll, while there is more to see */
+    @supports (animation-timeline: scroll()) {
+      mask: linear-gradient(to right, #000 calc(100% - 3rem), #0000) 0 0 / calc(100% + 3rem) 100% no-repeat;
+      animation: tp-fade-out linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: calc(100% - 3rem) 100%;
+
+      @variant rtl {
+        mask-image: linear-gradient(to left, #000 calc(100% - 3rem), #0000);
+        mask-position: 100% 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+}
