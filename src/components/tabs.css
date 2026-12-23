@@ -37,7 +37,7 @@
 @utility tp-tab {
   @layer tp.base {
     --tp-behind: var(--tp-color-tray);
-    --tp-shade: linear-gradient(0deg, rgb(var(--tp-shadow) / 0.4), rgb(var(--tp-shadow) / 0) 12px); /* the sheet lies in front */
+    --tp-shade: linear-gradient(0deg, rgb(var(--tp-shadow) / 0.4) 1px, rgb(var(--tp-shadow) / 0) 13px); /* the sheet lies in front */
     --tp-shift: 0px;
 
     position: relative;
@@ -66,7 +66,7 @@
     &::after {
       content: "";
       position: absolute;
-      inset: 0 0 1px; /* 1px over the sheet, or the ground shines through at a screen scale of 175% */
+      inset: 0;
       z-index: -1;
       pointer-events: none;
       background-color: var(--tp-behind);
@@ -83,7 +83,9 @@
       mask-position: 0 0, var(--tp-shift) 0, 0 var(--tp-shift), 100% var(--tp-shift);
       mask-size: 100% calc(100% + 4px), auto, auto, auto; /* the lower side is not torn */
       mask-composite: subtract, add, add;
-      clip-path: inset(3px 1.5px 0); /* the solid is stretched, so it is rounded less exactly than elsewhere */
+      /* The solid is stretched, so it is rounded less exactly than elsewhere. Of the 2px over the sheet the last is cut:
+         between two pixels of the screen the colour below the images shows there, as a light line. */
+      clip-path: inset(3px 1.5px 1px);
     }
 
     &:hover:not([aria-disabled="true"], :disabled) {
@@ -102,10 +104,6 @@
       min-height: 3.25rem;
       color: var(--tp-ink);
       outline-color: var(--tp-focus);
-
-      &::after {
-        bottom: 0;
-      }
     }
 
     &:is(:disabled, [aria-disabled="true"]) {
