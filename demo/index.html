@@ -1,158 +1,258 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>thorn-paper-css</title>
+    <title>Corner Grocer invoices, a demo of thorn-paper-css</title>
     <link rel="stylesheet" href="./style.css" />
     <script>
       const theme = new URLSearchParams(location.search).get('theme')
       if (theme) document.documentElement.dataset.theme = theme
     </script>
+    <script type="module" src="./app.js"></script>
   </head>
   <body class="tp-ground">
-    <header class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-[20px] pt-10 pb-16 sm:px-8 md:grid-cols-[1fr_20rem] lg:pt-16 lg:pb-24">
-      <div>
-        <p class="font-bold">Nota Warung</p>
-        <h1 class="tp-heading mt-10 max-w-[12ch] text-[clamp(2.75rem,8.4vw,6rem)]">Nota yang gampang dilacak</h1>
-        <p class="mt-5 max-w-md text-lg">Setiap pembayaran tercatat sekali, dan salinannya langsung sampai ke pelanggan.</p>
-      </div>
-      <article class="tp-paper tp-torn tp-crumple-60 rotate-[1.5deg] px-[28px] py-10" aria-label="Contoh nota">
-        <h2 class="tp-heading text-2xl">INV-2041</h2>
-        <p>Ilham Baskara, 23 Desember 2026</p>
-        <hr class="tp-crease my-4" />
-        <dl class="grid grid-cols-[1fr_auto] gap-2 tabular-nums">
-          <dt>Beras 25 kg, 2 karung</dt><dd>Rp760.000</dd>
-          <dt>Minyak goreng, 1 dus</dt><dd>Rp310.000</dd>
-          <dt>Gula 10 kg</dt><dd>Rp180.000</dd>
-        </dl>
-        <hr class="tp-perforation my-4" />
-        <p class="flex flex-wrap items-baseline justify-between"><span class="font-bold">Total</span><span class="tp-heading text-3xl">Rp1.250.000</span></p>
-      </article>
+    <header class="tp-paper tp-torn-b px-[20px] pt-3 pb-7 sm:px-8">
+      <nav class="tp-nav mx-auto max-w-6xl lg:px-8" aria-label="Main">
+        <a class="tp-heading text-2xl" href="./">Corner Grocer</a>
+        <button class="tp-btn tp-btn-sm" popovertarget="main-menu">Menu</button>
+        <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="main-menu" data-tp="menu">
+          <ul class="tp-menu">
+            <li><a class="tp-menu-item" href="#invoices" aria-current="page">Invoices</a></li>
+            <li><a class="tp-menu-item" href="#new">New invoice</a></li>
+            <li><a class="tp-menu-item" href="#questions">Questions</a></li>
+            <li><a class="tp-menu-item" href="./components.html">All components</a></li>
+          </ul>
+        </div>
+      </nav>
     </header>
 
     <main>
-      <section class="tp-paper tp-stock-pink tp-rip" aria-labelledby="overdue">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-[20px] pt-10 pb-16 sm:px-8 md:grid-cols-[1fr_20rem] lg:pt-14 lg:pb-24">
+        <div>
+          <h1 class="tp-heading max-w-[10ch] text-[clamp(2.75rem,8.4vw,6rem)]">Know who still owes you</h1>
+          <p class="mt-5 max-w-md text-lg">Write an invoice in a minute, see what is late, and remind everybody with one button.</p>
+          <p class="mt-3 max-w-md">This is a demo of thorn-paper-css. Press everything: nothing is stored or sent.</p>
+        </div>
+        <article class="tp-paper tp-torn tp-crumple-60 rotate-[1.5deg] px-[28px] py-10" id="newest" aria-label="Newest invoice"></article>
+      </div>
+
+      <section class="tp-paper tp-stock-pink tp-rip" id="overdue" aria-labelledby="overdue-title">
         <div class="mx-auto max-w-6xl px-[20px] sm:px-8">
-          <h2 id="overdue" class="tp-heading text-4xl lg:text-5xl">Dua nota belum dibayar</h2>
-          <p class="mt-3 max-w-md text-lg">Yang paling lama sudah lewat 12 hari.</p>
+          <h2 class="tp-heading text-4xl lg:text-5xl" id="overdue-title"></h2>
+          <p class="mt-3 max-w-md text-lg" id="overdue-text"></p>
           <div class="mt-6 flex flex-wrap gap-4">
-            <button class="tp-btn">Kirim pengingat</button>
-            <a class="tp-btn tp-btn-ghost" href="#nota">Lihat daftarnya</a>
+            <button class="tp-btn" id="remind-all" aria-describedby="overdue-text">Send reminders</button>
+            <a class="tp-btn tp-btn-ghost" id="show-overdue" href="#invoices"></a>
           </div>
         </div>
       </section>
 
       <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-[20px] py-14 sm:px-8 lg:grid-cols-5 lg:py-20">
-        <form class="tp-paper tp-torn px-[28px] pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-14 lg:col-span-3" onsubmit="return false">
-          <h2 class="tp-heading text-2xl">Data pelanggan</h2>
-          <p class="mt-1 text-tp-muted">Dipakai di semua nota baru.</p>
+        <form class="tp-paper tp-torn scroll-mt-6 px-[28px] pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-14 lg:col-span-3" id="new" aria-labelledby="new-title" autocomplete="off" novalidate>
+          <h2 class="tp-heading text-2xl" id="new-title">New invoice</h2>
+          <p class="mt-1 text-tp-muted" id="new-text">Here is an example. Save it, or clear the form and write your own.</p>
 
           <div class="mt-6 grid gap-5 sm:grid-cols-2">
             <div class="tp-field">
-              <label class="tp-label" for="name">Nama</label>
-              <input class="tp-input" id="name" value="Ilham Baskara" autocomplete="off" />
+              <label class="tp-label" for="customer">Customer</label>
+              <input class="tp-input" id="customer" name="customer" value="Harbour Cafe" maxlength="80" aria-required="true" aria-describedby="customer-error" />
+              <p class="tp-error" id="customer-error" hidden></p>
             </div>
             <div class="tp-field">
-              <label class="tp-label" for="method">Metode</label>
-              <select class="tp-input" id="method">
-                <option>Transfer bank</option>
-                <option>Tunai</option>
+              <label class="tp-label" for="email">Email</label>
+              <input class="tp-input" id="email" name="email" type="email" value="orders@harbourcafe.example.com" maxlength="120" aria-required="true" aria-describedby="email-error" />
+              <p class="tp-error" id="email-error" hidden></p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="what">What did you sell?</label>
+              <input class="tp-input" id="what" name="what" value="Olive oil, 2 cases" maxlength="80" aria-required="true" aria-describedby="what-error" />
+              <p class="tp-error" id="what-error" hidden></p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="amount">Amount</label>
+              <div class="tp-input tp-input-group">
+                <span id="unit">$</span>
+                <input id="amount" name="amount" value="84.00" inputmode="decimal" maxlength="20" aria-required="true" aria-describedby="unit amount-error" />
+              </div>
+              <p class="tp-error" id="amount-error" hidden></p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="payment">Payment</label>
+              <select class="tp-input" id="payment" name="payment">
+                <option value="by bank transfer">Bank transfer</option>
+                <option value="by card">Card</option>
+                <option value="in cash">Cash</option>
               </select>
             </div>
             <div class="tp-field">
-              <label class="tp-label" for="account">Nomor rekening</label>
-              <input class="tp-input" id="account" value="0O1l 8820" aria-invalid="true" aria-describedby="account-error" autocomplete="off" />
-              <p class="tp-error" id="account-error">Isi dengan angka saja, 10 digit.</p>
-            </div>
-            <div class="tp-field">
-              <label class="tp-label" for="code">Kode pelanggan</label>
-              <input class="tp-input" id="code" value="PLG-0118" readonly />
-              <p class="tp-hint">Dibuat otomatis.</p>
+              <label class="tp-label" for="number">Invoice number</label>
+              <input class="tp-input" id="number" readonly aria-describedby="number-hint" />
+              <p class="tp-hint" id="number-hint">Counts up by itself.</p>
             </div>
             <div class="tp-field sm:col-span-2">
-              <label class="tp-label" for="note">Catatan di nota</label>
-              <textarea class="tp-input" id="note" rows="3" placeholder="Contoh: barang diambil sendiri"></textarea>
+              <label class="tp-label" for="note">Note on the invoice (optional)</label>
+              <textarea class="tp-input" id="note" name="note" rows="3" maxlength="200" placeholder="For example: picked up at the shop"></textarea>
             </div>
           </div>
 
-          <div class="mt-4">
-            <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Kirim salinan lewat email</label>
-            <label class="tp-choice"><input class="tp-check" type="checkbox" /> Ingatkan tiga hari sebelum jatuh tempo</label>
-          </div>
-          <fieldset class="tp-field mt-4">
-            <legend class="tp-label">Jatuh tempo</legend>
+          <fieldset class="tp-field mt-5">
+            <legend class="tp-label">Time to pay</legend>
             <div class="flex flex-wrap gap-x-6">
-              <label class="tp-choice"><input class="tp-check" type="radio" name="due" checked /> 14 hari</label>
-              <label class="tp-choice"><input class="tp-check" type="radio" name="due" /> 30 hari</label>
+              <label class="tp-choice"><input class="tp-check" type="radio" name="days" value="14" checked /> 14 days</label>
+              <label class="tp-choice"><input class="tp-check" type="radio" name="days" value="30" /> 30 days</label>
             </div>
           </fieldset>
+          <label class="tp-choice mt-2"><input class="tp-check" type="checkbox" name="remind" checked /> Remind the customer three days before</label>
 
           <div class="mt-6 flex flex-wrap items-center gap-4">
-            <button class="tp-btn tp-btn-primary">Simpan pelanggan</button>
-            <button class="tp-btn" type="reset">Kosongkan</button>
-            <button class="tp-btn tp-btn-primary" disabled>Kirim nota</button>
+            <button class="tp-btn tp-btn-primary" id="save">Save invoice</button>
+            <button class="tp-btn" id="clear" type="button">Clear the form</button>
           </div>
         </form>
 
         <div class="grid grid-cols-1 content-start gap-10 lg:col-span-2">
-          <section class="tp-paper tp-stock-yellow tp-torn -rotate-1 px-[28px] py-10 sm:px-10 sm:py-12">
-            <h2 class="tp-heading text-2xl">Nota bulan ini</h2>
-            <p class="tp-heading mt-4 text-5xl tabular-nums">Rp5.645.500</p>
+          <section class="tp-paper tp-stock-yellow tp-torn -rotate-1 px-[28px] py-10 sm:px-10 sm:py-12" aria-labelledby="owed-title">
+            <h2 class="tp-heading text-2xl" id="owed-title">Still owed to you</h2>
+            <p class="tp-heading mt-4 text-5xl tabular-nums wrap-anywhere" id="owed"></p>
             <hr class="tp-perforation my-5 border-current!" />
-            <p>Naik dari Rp4.980.000 di bulan November.</p>
+            <p id="owed-text"></p>
           </section>
 
-          <section class="tp-paper tp-torn px-[28px] py-10 sm:px-10 sm:py-12">
-            <h2 class="tp-heading mb-4 text-2xl">Pertanyaan umum</h2>
-            <details class="tp-fold" open>
-              <summary>Kapan salinan nota dikirim?</summary>
-              <p>Begitu pembayaran dicatat. Pelanggan menerimanya lewat email.</p>
+          <section class="tp-paper tp-torn scroll-mt-6 px-[28px] py-10 sm:px-10 sm:py-12" id="questions" aria-labelledby="questions-title">
+            <h2 class="tp-heading mb-4 text-2xl" id="questions-title">Questions</h2>
+            <details class="tp-fold" name="questions" open>
+              <summary>When does the customer get the invoice?</summary>
+              <p>As soon as you save it. It goes to the email address in the form.</p>
             </details>
-            <details class="tp-fold">
-              <summary>Apakah nota bisa diubah?</summary>
-              <p>Bisa, selama belum dibayar.</p>
+            <details class="tp-fold" name="questions">
+              <summary>Can I change an invoice?</summary>
+              <p>No, because the customer already has it. Delete it and write a new one.</p>
+            </details>
+            <details class="tp-fold" name="questions">
+              <summary>Where does this demo keep my text?</summary>
+              <p>Nowhere. Load the page again and the examples are back.</p>
             </details>
           </section>
         </div>
 
-        <section id="nota" class="lg:col-span-5">
-          <div class="tp-alert tp-tone-danger mb-10" role="status"><strong>Nota INV-2043 gagal dikirim.</strong> Periksa alamat email pelanggan, lalu kirim ulang.</div>
-          <div class="tp-paper tp-torn px-3 pt-4 pb-10 sm:px-6 sm:pt-6">
-            <div class="tp-table-scroll" tabindex="0" role="region" aria-label="Daftar nota">
-              <table class="tp-table min-w-140">
-                <thead>
-                  <tr><th>Nota</th><th>Pelanggan</th><th>Status</th><th class="text-end">Jumlah</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>INV-2041</td><td>Ilham Baskara</td><td><span class="tp-badge tp-tone-ok">Lunas</span></td><td class="text-end">Rp1.250.000</td></tr>
-                  <tr aria-selected="true"><td>INV-2042</td><td>Toko Sinar</td><td><span class="tp-badge tp-tone-warn">Menunggu</span></td><td class="text-end">Rp480.000</td></tr>
-                  <tr><td>INV-2043</td><td>Rani Oktavia</td><td><span class="tp-badge tp-tone-danger">Gagal</span></td><td class="text-end">Rp3.915.500</td></tr>
-                </tbody>
-              </table>
+        <section class="scroll-mt-6 lg:col-span-5" id="invoices" aria-labelledby="invoices-title">
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <h2 class="tp-heading text-4xl" id="invoices-title">Invoices</h2>
+            <div class="flex gap-3">
+              <a class="tp-btn" href="#new">New invoice</a>
+              <button class="tp-btn tp-btn-icon" id="download" aria-label="Download this list" aria-describedby="download-tip">↓</button>
+              <span class="tp-badge tp-tooltip" role="tooltip" id="download-tip" data-tp="tooltip"></span>
             </div>
           </div>
-          <div class="mt-8 flex flex-wrap gap-4">
-            <button class="tp-btn tp-btn-danger" id="open-dialog">Hapus nota</button>
+
+          <form class="tp-alert tp-tone-danger mb-8 pb-7" id="failed" aria-labelledby="failed-title" autocomplete="off" novalidate hidden>
+            <h3 class="font-bold" id="failed-title"></h3>
+            <p>Correct the address, then send the invoice again.</p>
+            <div class="mt-3 flex flex-wrap items-start gap-4">
+              <div class="tp-field max-w-md grow basis-60">
+                <label class="tp-label" for="failed-email" id="failed-label"></label>
+                <input class="tp-input" id="failed-email" name="email" type="email" maxlength="120" aria-required="true" aria-describedby="failed-email-error" />
+                <p class="tp-error" id="failed-email-error" hidden></p>
+              </div>
+              <button class="tp-btn sm:mt-7" id="send-again">Send again</button>
+            </div>
+          </form>
+
+          <div class="tp-tabs" id="tabs" data-tp="tabs" aria-label="Which invoices">
+            <button class="tp-tab max-sm:px-3" id="tab-all" aria-controls="list" aria-selected="true">All <span class="max-sm:hidden"></span></button>
+            <button class="tp-tab max-sm:px-3" id="tab-unpaid" aria-controls="list">Unpaid <span class="max-sm:hidden"></span></button>
+            <button class="tp-tab max-sm:px-3" id="tab-overdue" aria-controls="list">Overdue <span class="max-sm:hidden"></span></button>
+            <button class="tp-tab max-sm:px-3" id="tab-paid" aria-controls="list">Paid <span class="max-sm:hidden"></span></button>
+          </div>
+          <div class="tp-paper tp-torn-x tp-torn-b px-3 pt-4 pb-10 sm:px-6 sm:pt-6" id="list">
+            <table class="tp-table max-md:tp-table-stack" aria-labelledby="invoices-title">
+              <thead>
+                <tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Status</th><th class="text-end">Amount</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+
+          <!-- It lies above the page wherever it stands. Here, Tab goes from the list to "Undo". -->
+          <div class="tp-toasts" data-tp="toasts" popover="manual" role="status" aria-atomic="false">
+            <div class="tp-alert tp-toast" data-tp="toast" hidden>
+              <p data-tp="text"></p>
+              <button class="tp-btn tp-btn-sm" data-tp="action"></button>
+              <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" data-tp="dismiss" aria-label="Close message">✕</button>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <p id="shown" role="status"></p>
+            <nav id="paging" aria-label="Pages of the list"><ul class="tp-pagination" id="pages"></ul></nav>
           </div>
         </section>
       </div>
     </main>
 
-    <dialog class="tp-dialog" id="dialog" aria-labelledby="dialog-title">
+    <dialog class="tp-dialog" id="dialog" closedby="any">
       <div class="tp-paper tp-torn px-[28px] py-10 sm:px-10 sm:py-12">
+        <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Close invoice">✕</button></form>
         <div class="tp-dialog-body">
-          <h2 class="tp-heading text-2xl" id="dialog-title">Hapus nota INV-2043?</h2>
-          <p class="mt-3">Nota dan riwayat pembayarannya hilang permanen.</p>
-          <form class="mt-6 flex flex-wrap gap-4" method="dialog">
-            <button class="tp-btn tp-btn-danger">Hapus nota</button>
-            <button class="tp-btn" autofocus>Batal</button>
-          </form>
+          <div class="contents" id="opened"></div>
+          <div class="mt-6 flex flex-wrap gap-4">
+            <button class="tp-btn tp-btn-primary" data-do="correct">Correct the address</button>
+            <button class="tp-btn tp-btn-primary" data-do="paid">Mark as paid</button>
+            <button class="tp-btn" data-do="unpaid">Mark as unpaid</button>
+            <button class="tp-btn" data-do="remind">Send a reminder</button>
+            <button class="tp-btn tp-btn-danger" data-do="delete">Delete invoice</button>
+          </div>
         </div>
       </div>
     </dialog>
-    <script>
-      document.getElementById('open-dialog').onclick = () => document.getElementById('dialog').showModal()
-    </script>
+
+    <!-- What app.js copies. `data-text` names the text that goes in, `data-do` what a button does. -->
+    <template id="receipt">
+      <h2 class="tp-heading text-2xl" data-text="number"></h2>
+      <p class="wrap-anywhere" data-text="who"></p>
+      <hr class="tp-crease my-4" />
+      <dl class="grid grid-cols-[1fr_auto] gap-2 tabular-nums wrap-anywhere [&>dd]:text-end"></dl>
+      <hr class="tp-perforation my-4" />
+      <p class="flex flex-wrap items-baseline justify-between"><span class="font-bold">Total</span><span class="tp-heading text-3xl" data-text="total"></span></p>
+      <p class="mt-3" data-text="terms"></p>
+      <p class="wrap-anywhere" data-text="note"></p>
+    </template>
+
+    <!-- On a phone the list has no menus: a press on the receipt opens the invoice, with the same buttons. -->
+    <template id="row">
+      <tr class="cursor-pointer">
+        <td data-label="Invoice"><button class="tp-link min-h-11 cursor-pointer font-bold whitespace-nowrap" data-do="open" data-text="number"></button></td>
+        <td class="wrap-anywhere" data-label="Customer" data-text="customer"></td>
+        <td class="whitespace-nowrap" data-label="Due" data-text="due"></td>
+        <td data-label="Status"><span class="tp-badge whitespace-nowrap" data-text="status"></span></td>
+        <td class="max-md:shadow-none md:text-end" data-label="Amount" data-text="total"></td>
+        <td class="max-md:hidden">
+          <button class="tp-btn tp-btn-sm tp-btn-icon text-2xl">⋯</button>
+          <div class="tp-paper tp-torn tp-popover p-5" popover data-tp="menu">
+            <ul class="tp-menu">
+              <li><button class="tp-menu-item" data-do="open">Open invoice</button></li>
+              <li><button class="tp-menu-item" data-do="correct">Correct the address</button></li>
+              <li><button class="tp-menu-item" data-do="paid">Mark as paid</button></li>
+              <li><button class="tp-menu-item" data-do="unpaid">Mark as unpaid</button></li>
+              <li><button class="tp-menu-item" data-do="remind">Send a reminder</button></li>
+              <li><button class="tp-menu-item" data-do="reminded" disabled>Reminder sent today</button></li>
+              <li><hr class="tp-crease my-2" /></li>
+              <li><button class="tp-menu-item tp-menu-item-danger" data-do="delete">Delete invoice</button></li>
+            </ul>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <template id="empty">
+      <tr>
+        <td class="tp-table-empty" colspan="6">
+          <p class="tp-heading text-2xl" data-text="title"></p>
+          <p class="mt-2" data-text="advice"></p>
+          <button class="tp-btn mt-5" data-text="action"></button>
+        </td>
+      </tr>
+    </template>
   </body>
 </html>

@@ -67,7 +67,7 @@ test('a wrong field differs from a right one with forced colours', async ({ page
 test('dialog is centred, keeps focus rings whole and scrolls inside the paper', async ({ page }) => {
   await page.setViewportSize({ width: 600, height: 420 })
   await page.goto('/demo/?theme=light')
-  await page.click('#open-dialog')
+  await page.click('#open-2047')
   const box = await page.locator('#dialog').boundingBox()
   expect(Math.abs(box.x * 2 + box.width - 600)).toBeLessThan(2)
   await page.$eval('.tp-dialog-body', (body) => body.append(...Array.from({ length: 60 }, () => Object.assign(document.createElement('p'), { textContent: 'line' }))))
