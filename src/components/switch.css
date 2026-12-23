@@ -7,7 +7,7 @@
     isolation: isolate;
     appearance: none;
     flex: none;
-    width: 3.75rem;
+    width: 4rem;
     height: 2.25rem;
     margin-block: -0.375rem; /* sits on a 1.5rem line of text */
     border: 0;
@@ -43,7 +43,7 @@
     &::after {
       inset-block: 0;
       inset-inline-start: 0;
-      width: 2rem;
+      width: 1.75rem; /* less than half, so that most of the slot shows */
       background: var(--tp-handle);
       background-blend-mode: var(--tp-handle-blend);
       filter: var(--tp-handle-shadow);
@@ -57,7 +57,7 @@
       --tp-paper: var(--tp-color-action);
 
       &::after {
-        inset-inline-start: calc(100% - 2rem);
+        inset-inline-start: calc(100% - 1.75rem);
       }
     }
 
@@ -84,14 +84,9 @@
       }
 
       &::after {
-        width: 1.75rem;
         background: var(--tp-color-scrap);
         border: 2px solid;
         filter: none;
-      }
-
-      &:checked::after {
-        inset-inline-start: calc(100% - 1.75rem);
       }
 
       &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))) {
