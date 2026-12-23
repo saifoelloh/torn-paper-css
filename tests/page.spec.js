@@ -33,7 +33,7 @@ for (const [name, path] of Object.entries(pages)) {
 
       const texts = await measureText(page)
       expect(texts.length).toBeGreaterThan(30)
-      expect(tooFaint(texts)).toEqual([])
+      expect(tooFaint(texts), 'too faint against the worst spot in the box of its line, where a torn edge or a frame counts too').toEqual([])
     })
   }
 }

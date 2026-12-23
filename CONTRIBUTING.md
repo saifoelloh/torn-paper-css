@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports, fixes and new components are welcome. For a new component or a new look, open an issue before you build it, so that no work is lost if it does not fit. The maintainer decides, and says why.
+Bug reports, fixes and new components are welcome. For a new component or a new look, open an issue and wait for a yes before you build it, so that no work is lost if it does not fit. The maintainer decides, and says why.
 
 ## What fits
 
@@ -74,7 +74,7 @@ Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
 1. Search `src/` for something close. Reuse its variables and images.
 2. Write `src/components/<name>.css` and import it in `src/index.css`.
 3. Put it in `demo/components.html`: a `<section>` with an `id` and an `<h2>`, as a direct child of `<main>`. Say in one or two sentences what it is for and what people get wrong. Put the HTML that they should copy in a `<div data-example="Name">`; the page shows what is inside it, without that `<div>`. What is only a test case gets no `data-example`.
-4. Run the tests, then look at it yourself. The first run fails because the new section has no reference picture yet, and makes one.
+4. Run the tests, then look at it yourself. The first run fails because the new section has no reference picture yet, and makes one. When you change the section again, delete its pictures in `tests/screenshots/` first.
 
 The tests find controls in the catalogue by tag and role, but only visible ones: what sits in a closed dialog or menu is not tested. A new kind of paper with text on it must be added to the list in `tests/surfaces.spec.js`.
 
@@ -121,7 +121,7 @@ npm test -- -g "44px"              # tests whose name matches
 npm test -- --project=firefox      # one project; playwright.config.js lists them
 ```
 
-The tests build the demo first and serve it on port 4179, so that port must be free.
+The tests build the demo first and serve it on port 4179. If another program or checkout uses it: `PORT=4200 npm test`.
 
 ### Reference pictures
 
