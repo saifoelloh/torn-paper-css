@@ -76,6 +76,12 @@
         background-blend-mode: normal, multiply;
       }
 
+      /* from left to right in every language */
+      :where(pre, code) {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+
       :where(code) {
         padding: 1px 6px 2px;
         font-size: 0.9em;

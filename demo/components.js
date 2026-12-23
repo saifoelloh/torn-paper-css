@@ -24,7 +24,7 @@ for (const section of document.querySelectorAll('main > section[id]')) {
     `<details class="tp-fold xl:col-span-full">
       <summary>HTML</summary>
       <div>
-        <pre class="overflow-x-auto text-sm leading-relaxed focus-visible:outline-3 focus-visible:outline-tp-action-ink" tabindex="0" role="region" aria-label="HTML of ${title}"></pre>
+        <pre class="overflow-x-auto text-sm leading-relaxed focus-visible:outline-3 focus-visible:outline-tp-action-ink" dir="ltr" tabindex="0" role="region" aria-label="HTML of ${title}"></pre>
         <button class="tp-btn tp-btn-sm mt-4" data-copy>Copy</button>
       </div>
     </details>`,
