@@ -1,10 +1,10 @@
 # Contributing
 
-Bug reports, fixes and new components are welcome. For a new component or a new look, open an issue before you build it, so that no work is lost if it does not fit.
+Bug reports, fixes and new components are welcome. For a new component or a new look, open an issue before you build it, so that no work is lost if it does not fit. The maintainer decides, and says why.
 
 ## What fits
 
-A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. The library is CSS. A script is only for what HTML and CSS cannot do. There is one, in `script/`; it stays optional, about 3 KB after gzip, and without a framework or a build step.
+A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. What people only look at is paper too: a sheet, print or a small scrap on it, folds, perforations. It must not look like something to press. The library is CSS. A script is only for what HTML and CSS cannot do. There is one, in `script/`; it stays optional, about 3 KB after gzip, and without a framework or a build step.
 
 Out of scope:
 
@@ -26,6 +26,8 @@ npx playwright install chromium firefox webkit
 npm test -- --update-snapshots   # first time: makes your reference pictures
 npm test                         # should now pass
 ```
+
+All tests take 10 to 15 minutes on a laptop with 8 GB of memory, and longer when other programs need it.
 
 On Linux, `npx playwright install --with-deps chromium firefox webkit` also installs the system libraries.
 
@@ -67,8 +69,8 @@ Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
 
 1. Search `src/` for something close. Reuse its variables and images.
 2. Write `src/components/<name>.css` and import it in `src/index.css`.
-3. Put it in `demo/components.html`: a `<section>` with an `id` and an `<h2>`, as a direct child of `<main>`. Say in one or two sentences what it is for and what people get wrong. Put the HTML that they should copy in an element with `data-example="Name"`; the page shows its code by itself. What is only a test case gets no `data-example`.
-4. Run the tests, then look at it yourself.
+3. Put it in `demo/components.html`: a `<section>` with an `id` and an `<h2>`, as a direct child of `<main>`. Say in one or two sentences what it is for and what people get wrong. Put the HTML that they should copy in a `<div data-example="Name">`; the page shows what is inside it, without that `<div>`. What is only a test case gets no `data-example`.
+4. Run the tests, then look at it yourself. The first run fails because the new section has no reference picture yet, and makes one.
 
 The tests find controls in the catalogue by tag and role, but only visible ones: what sits in a closed dialog or menu is not tested. A new kind of paper with text on it must be added to the list in `tests/surfaces.spec.js`.
 
@@ -77,10 +79,10 @@ Done means:
 - [ ] Same variable names as the others. No class name inside a selector, no `@apply` inside `@utility`.
 - [ ] Colours come from the tokens in `src/tokens.css`.
 - [ ] Every state and variant is in the catalogue, in realistic use.
-- [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left, forced colours in Firefox, more contrast, print.
+- [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left, forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
 - [ ] If it needs the script or the user's own JavaScript, the README says in one line what is missing without it.
-- [ ] One row in the README table. The example is in the catalogue.
+- [ ] One row in the README table. The example is in the catalogue. One line in `CHANGELOG.md`, for a fix that people notice as well.
 - [ ] One commit for the component.
 
 ## Change the script
