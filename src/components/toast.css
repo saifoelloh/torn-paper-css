@@ -28,8 +28,8 @@
         display: none;
       }
 
-      /* what gets the focus is not left under a note */
-      :root:has(&:popover-open) {
+      /* What gets the focus is not left under a note. Without notes it is open too, for screen readers. */
+      :root:has(&:popover-open > :not([hidden])) {
         scroll-padding-block-end: min(11rem, 40dvh);
       }
     }
