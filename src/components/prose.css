@@ -1,0 +1,164 @@
+/*
+ * Text from an editor, on a sheet. It styles plain elements, in a layer of its own below the components, so a tp-btn or
+ * a tp-table inside the text stays what it is.
+ */
+@utility tp-prose {
+  @layer tp.base {
+    @layer prose {
+      max-width: 68ch;
+      line-height: 1.65;
+
+      > :where(* + *) {
+        margin-block-start: 1rem;
+      }
+
+      :where(h1, h2, h3, h4) {
+        font-family: var(--tp-font-display);
+        font-stretch: 75%;
+        font-weight: 800;
+        line-height: 1.1;
+        text-wrap: balance;
+      }
+
+      :where(h1) {
+        font-size: 2.25rem;
+      }
+
+      :where(h2) {
+        font-size: 1.625rem;
+      }
+
+      :where(h3) {
+        font-size: 1.25rem;
+      }
+
+      > :where(* + :is(h1, h2, h3, h4)) {
+        margin-block-start: 2rem;
+      }
+
+      :where(a) {
+        font-weight: 700;
+        color: var(--tp-link, var(--tp-color-action-ink));
+        text-decoration: underline 2px;
+        text-underline-offset: 0.2em;
+      }
+
+      :where(a:hover) {
+        text-decoration-thickness: 4px;
+      }
+
+      :where(a:focus-visible) {
+        outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
+        outline-offset: 3px;
+      }
+
+      :where(ul, ol) {
+        padding-inline-start: 1.75rem;
+        list-style: square;
+      }
+
+      :where(ol) {
+        list-style: decimal;
+      }
+
+      :where(li + li, li > :is(ul, ol)) {
+        margin-block-start: 0.375rem;
+      }
+
+      :where(li)::marker {
+        font-weight: 700;
+      }
+
+      /* a strip cut out of another paper and laid on the sheet */
+      :where(blockquote, pre, code) {
+        color: var(--tp-color-ink);
+        background: linear-gradient(color-mix(in srgb, var(--tp-color-tray) 70%, transparent) 0 0), var(--tp-image-crumple), var(--tp-color-tray);
+        background-blend-mode: normal, multiply;
+      }
+
+      :where(code) {
+        padding: 1px 6px 2px;
+        font-size: 0.9em;
+        box-decoration-break: clone;
+      }
+
+      :where(blockquote, pre) {
+        padding: 20px 26px;
+        mask-image: var(--tp-scrap-mask);
+        mask-repeat: repeat, var(--tp-edge-repeat);
+        mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
+        mask-composite: subtract, add, add, add;
+        clip-path: inset(1.5px);
+      }
+
+      :where(blockquote) {
+        --quote: color-mix(in srgb, var(--tp-color-line) 14%, var(--tp-color-sheet));
+
+        background:
+          var(--tp-image-scrap-lip-t) 0 0 repeat-x, var(--tp-image-scrap-lip-b) 0 100% repeat-x, var(--tp-image-scrap-lip-l) 0 0 repeat-y,
+          var(--tp-image-scrap-lip-r) 100% 0 repeat-y, linear-gradient(color-mix(in srgb, var(--quote) 65%, transparent) 0 0),
+          var(--tp-image-crumple), var(--quote);
+        background-blend-mode: normal, normal, normal, normal, normal, multiply;
+      }
+
+      :where(blockquote > * + *) {
+        margin-block-start: 0.75rem;
+      }
+
+      :where(pre) {
+        overflow-x: auto;
+        font-size: 0.9375rem;
+      }
+
+      /* it can be focused when it scrolls; a mask would cut the frame off */
+      :where(pre:focus-visible) {
+        outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
+        mask-image: none;
+        clip-path: none;
+      }
+
+      :where(pre code) {
+        padding: 0;
+        font-size: inherit;
+        background: none;
+      }
+
+      /* a crease, as tp-crease */
+      :where(hr) {
+        height: 2px;
+        margin-block: 2rem;
+        border: 0;
+        background: linear-gradient(rgb(var(--tp-shadow) / 0.34) 50%, rgb(255 255 255 / var(--tp-crease-light)) 50%);
+      }
+
+      :where(img, video) {
+        max-width: 100%;
+        height: auto;
+      }
+
+      :where(figcaption) {
+        margin-block-start: 0.375rem;
+        font-size: 0.875rem;
+        color: var(--tp-muted, var(--tp-color-muted));
+      }
+
+      @media (forced-colors: active), (prefers-contrast: more), print {
+        :where(blockquote, pre) {
+          border: 1px solid;
+          background-image: none;
+          mask-image: none;
+          clip-path: none;
+        }
+
+        :where(code) {
+          background-image: none;
+        }
+
+        :where(hr) {
+          height: 0;
+          border-top: 1px solid;
+        }
+      }
+    }
+  }
+}
