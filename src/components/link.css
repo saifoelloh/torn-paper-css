@@ -1,0 +1,28 @@
+/* Ink on the paper it lies on, underlined with one thick stroke, the same as a ghost button. */
+@utility tp-link {
+  @layer tp.base {
+    color: var(--tp-link, var(--tp-color-action-ink));
+    text-decoration: underline 2px; /* straight: a wavy line means an error */
+    text-underline-offset: 0.25em;
+
+    &:hover {
+      text-decoration-thickness: 4px;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
+      outline-offset: 2px;
+    }
+
+    /* where you are */
+    &[aria-current]:not([aria-current="false"]) {
+      color: inherit;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media print {
+      color: inherit; /* the paper is not printed, so white ink would be gone */
+    }
+  }
+}
