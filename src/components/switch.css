@@ -61,7 +61,7 @@
       }
     }
 
-    &:is([aria-invalid="true"], :user-invalid) {
+    &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))) {
       --tp-hole-lips: var(--tp-image-hole-t), var(--tp-torn-edge), var(--tp-image-hole-l), var(--tp-image-hole-r);
     }
 
@@ -94,7 +94,7 @@
         inset-inline-start: calc(100% - 1.75rem);
       }
 
-      &:is([aria-invalid="true"], :user-invalid) {
+      &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))) {
         border-block-end: 6px solid var(--tp-color-danger-ink);
       }
     }
@@ -104,7 +104,7 @@
         background: Highlight;
       }
 
-      &:is([aria-invalid="true"], :user-invalid) {
+      &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))) {
         border-color: currentColor; /* Firefox would draw the thick line in grey */
       }
     }

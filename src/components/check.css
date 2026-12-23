@@ -33,7 +33,7 @@
     }
 
     /* torn on, down to red paper, all the way round: it also shows when ticked */
-    &:is([aria-invalid="true"], :user-invalid) {
+    &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))) {
       --tp-rim: var(--tp-torn-check);
 
       &[type="radio"] {
@@ -87,7 +87,7 @@
         content: none; /* the browser draws its own tick */
       }
 
-      &:is([aria-invalid="true"], :user-invalid):not(:focus-visible) {
+      &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))):not(:focus-visible) {
         outline: 3px double;
         outline-offset: 2px;
       }
@@ -103,7 +103,7 @@
         border-radius: 50%;
       }
 
-      &:is([aria-invalid="true"], :user-invalid) {
+      &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))) {
         border: 5px solid var(--tp-color-danger-ink);
       }
     }

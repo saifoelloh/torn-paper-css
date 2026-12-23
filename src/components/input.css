@@ -72,7 +72,7 @@
     }
 
     /* The hole has torn on along its lower edge, down to red paper; under focus it stays in front of the frame. */
-    &:is([aria-invalid="true"], :user-invalid, :has(> :is([aria-invalid="true"], :user-invalid))) {
+    &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *)), :has(> :is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))))) {
       --tp-hole-lips: var(--tp-image-hole-t), var(--tp-torn-edge), var(--tp-image-hole-l), var(--tp-image-hole-r);
 
       &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus, :has(> :is(input, select, textarea):focus)) {
@@ -146,7 +146,7 @@
       clip-path: none;
 
       /* the same place, as a plain thick line; the padding gives back what it takes, so the text stays */
-      &:is([aria-invalid="true"], :user-invalid, :has(> :is([aria-invalid="true"], :user-invalid))) {
+      &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *)), :has(> :is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))))) {
         padding-block-end: calc(var(--tp-pad-y) - 4px);
         border-block-end: 6px solid var(--tp-color-danger-ink);
 
@@ -169,7 +169,7 @@
 
     /* the arrow is an image that forced colours cannot recolour, so the browser draws its own */
     @media (forced-colors: active) {
-      &:is([aria-invalid="true"], :user-invalid, :has(> :is([aria-invalid="true"], :user-invalid))) {
+      &:is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *)), :has(> :is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))))) {
         border-color: currentColor; /* Firefox would draw the thick line in grey */
       }
 

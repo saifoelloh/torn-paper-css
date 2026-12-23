@@ -81,7 +81,7 @@
     }
 
     /* torn on down to red paper, like a field */
-    & > :has(> :is([aria-invalid="true"], :user-invalid)) {
+    & > :has(> :is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *)))) {
       --tp-scrap-lips: var(--tp-image-scrap-lip-t), var(--tp-torn-edge), var(--tp-lip-l), var(--tp-lip-r);
 
       @media (forced-colors: active), (prefers-contrast: more), print {
