@@ -6,7 +6,7 @@
 @utility tp-input {
   @layer tp.base {
     --tp-paper: var(--tp-color-field);
-    --tp-arrow: var(--tp-none); /* of a select */
+    --tp-arrow: var(--tp-none); /* of a select, and of a field with a list once the script has given it a role */
     --tp-arrow-at: var(--tp-end) 16px center;
     --tp-arrow-size: auto;
     --tp-arrow-repeat: no-repeat;
@@ -130,7 +130,7 @@
       clip-path: inset(1.4px);
     }
 
-    &:is(select):not([multiple], [size]) {
+    &:is(select:not([multiple], [size]), [data-tp="combobox"][role]) {
       --tp-arrow: var(--tp-image-chevron);
       appearance: none;
       padding-inline-end: 44px;
@@ -173,7 +173,7 @@
         border-color: currentColor; /* Firefox would draw the thick line in grey */
       }
 
-      &:is(select):not([multiple], [size]) {
+      &:is(select:not([multiple], [size]), [data-tp="combobox"][role]) {
         --tp-arrow: var(--tp-none);
         appearance: auto;
       }

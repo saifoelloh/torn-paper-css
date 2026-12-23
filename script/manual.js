@@ -3,6 +3,8 @@
  * It listens on the document, so it does not matter when an element is added. It sets attributes, never a class, and
  * removes only its own toasts: a framework that finds one of its elements gone throws an error.
  */
+import { combobox } from './combobox.js'
+
 const usable = ':not(:disabled, [aria-disabled="true"])'
 /** 1, or -1 from right to left */
 const direction = (element) => (getComputedStyle(element).direction === 'rtl' ? -1 : 1)
@@ -209,10 +211,13 @@ export function start(root = document) {
       for (const button of buttonsOf(carousel)) set(button, 'hidden', null)
     }
     all('[data-tp="toasts"]').forEach(open)
+    prepareComboboxes()
   }
 
   // Before the handlers of the app, which may open a dialog or take the element away. Some of these events do not bubble.
   const on = (type, listener, target = root) => target.addEventListener(type, listener, { signal: listening.signal, capture: true })
+
+  const [prepareComboboxes, closeList] = combobox({ all, named, on, set, usable })
 
   on('click', (event) => {
     const button = event.target.closest('a, button')
@@ -253,6 +258,7 @@ export function start(root = document) {
 
   function stop() {
     running.delete(root)
+    closeList()
     listening.abort()
     observer.disconnect()
     sizes.disconnect()

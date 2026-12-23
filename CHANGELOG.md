@@ -12,7 +12,7 @@ Nothing has been released yet. This is what the first version will have.
 **Components**
 
 - Actions: buttons in three sizes and four looks, square icon buttons, button groups, links.
-- Forms: fields with labels, hints and messages, inputs in three sizes, input groups, one-time codes, checkboxes, radio buttons, switches, sliders.
+- Forms: fields with labels, hints and messages, inputs in three sizes, input groups, one-time codes, a list to search in, checkboxes, radio buttons, switches, sliders.
 - Messages: badges, alerts, toasts, progress bars, a spinner, skeletons.
 - Content: headings, tables that scroll, stack or sort, lists, accordions, avatars, keyboard keys, text from an editor, a calendar, a carousel.
 - Navigation: a navigation bar, tabs, breadcrumbs, pagination, steps.
@@ -26,5 +26,5 @@ Nothing has been released yet. This is what the first version will have.
 
 **Script**
 
-- An optional script without dependencies for tabs, menus, tooltips, sliders, carousels, closing alerts and toasts, and for dialogs in older browsers.
+- An optional script without dependencies for tabs, menus, tooltips, sliders, carousels, lists to search in, closing alerts and toasts, and for dialogs in older browsers.
 - `thorn-paper-css/script/manual` for pages that a server renders.

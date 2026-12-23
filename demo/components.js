@@ -54,6 +54,11 @@ const themes = document.querySelector('fieldset:has([name="theme"])')
 if (dataset.theme) themes.querySelector(`[value="${dataset.theme}"]`).checked = true
 themes.addEventListener('change', ({ target }) => (target.value ? (dataset.theme = target.value) : delete dataset.theme))
 
+// Only a customer from the list; the README explains it.
+const buyer = document.getElementById('buyer')
+buyer.addEventListener('input', () => buyer.setCustomValidity(buyer.value && 'Choose a customer from the list.'))
+buyer.addEventListener('tp:select', () => buyer.setCustomValidity(''))
+
 document.getElementById('mixed').indeterminate = true // only possible in JavaScript
 window.toast = toast // for the `onclick` of the examples
 

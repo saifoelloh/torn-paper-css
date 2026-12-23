@@ -17,6 +17,24 @@
         position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
       }
 
+      /* Under a field the script says where and how high; the list scrolls and the torn edge stays. */
+      &:popover-open:has([role="listbox"]) {
+        display: flex;
+        flex-direction: column;
+        max-width: none;
+        margin: 4px 0;
+        right: auto; /* from right to left it would win over the left side */
+
+        & > * {
+          flex: none;
+        }
+
+        & > [role="listbox"] {
+          flex: 0 1 auto;
+          max-height: 21rem; /* cuts through a row, so people see that there is more */
+        }
+      }
+
       /* put down on the page */
       @media (prefers-reduced-motion: no-preference) {
         transition: translate 140ms ease-out, rotate 140ms ease-out;

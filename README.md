@@ -167,19 +167,19 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | Above the page | |
 | --- | --- |
 | `tp-popover` | On a `tp-paper` with `popover`: places it at its button. Without anchor positioning in the browser it opens in the middle. To open it above the button, add `[position-area:block-start_span-inline-end]`. |
-| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`. `tp-menu-item-danger` for what cannot be undone. |
+| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`. Also the list under a field [to search in](#a-list-to-search-in). `tp-menu-item-danger` for what cannot be undone. |
 | `tp-tooltip` | With `tp-badge`, right after the control that names it in `aria-describedby`. A touch screen does not show it. |
 | `tp-dialog`, `tp-dialog-body` | On `<dialog>`, around a `tp-paper` with the scrolling part inside. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
 | `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
 | `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
 
-Not included: a list to search in, a calendar that opens from a field, and sorting or filtering of tables. Try `<input list>` and `<input type="date">` first. If you need more, take a library that has only the behaviour, and put these classes on its parts.
+Not included: a calendar that opens from a field, and sorting or filtering of tables. Try `<input type="date">` first. If you need more, take a library that has only the behaviour, and put these classes on its parts.
 
 A button opens a dialog without JavaScript with `command="show-modal"` and `commandfor`, from Chrome 135, Firefox 144 and Safari 26.2. In an older browser it does nothing, unless you load the script or call `showModal()` yourself.
 
 ## The optional script
 
-Everything above works without JavaScript, except the toasts. For what HTML cannot do there is one script, about 3 KB after gzip and without dependencies:
+Everything above works without JavaScript, except the toasts. For what HTML cannot do there is one script, about 4 KB after gzip and without dependencies:
 
 ```js
 import 'thorn-paper-css/script'
@@ -194,8 +194,44 @@ An element takes part with one attribute. The script never needs or sets a class
 | `data-tp="tooltip"` on the `tp-tooltip` | Esc hides it until the pointer or the focus leaves | It shows, but Esc does not hide it |
 | `data-tp="slider"` on an `<input type="range">` | Keeps `--tp-value` up to date, also after a form reset and when code sets `value` | The slider works; you set `--tp-value` |
 | `data-tp="carousel"` with an `id` on the scrolling list, `data-tp="previous"` and `data-tp="next"` with `aria-controls="id"` on two buttons | The buttons turn one sheet and are switched off at the ends. Give them `hidden`; the script shows them. | People swipe, scroll or use the arrow keys |
+| `data-tp="combobox"` on a `tp-input`, with `aria-controls="id"` for the list | A [list to search in](#a-list-to-search-in) under the field | A plain text field |
 | `data-tp="dismiss"` on a button in a `tp-alert` | Hides the alert and moves the focus to what comes next. It first sends `tp:dismiss`; `preventDefault()` keeps the alert. | The alert stays |
 | `command="show-modal"` and `"close"` on a button for a `<dialog>` | Makes them work in browsers that do not know them | Works in current browsers |
+
+### A list to search in
+
+For a city, a customer or a time zone. For a few choices a `<select>` is quicker.
+
+```html
+<div class="tp-field">
+  <label class="tp-label" for="city">City</label>
+  <input class="tp-input" id="city" name="city" autocomplete="off" data-tp="combobox" aria-controls="cities" />
+  <div class="tp-paper tp-torn tp-popover p-[20px]" popover="manual">
+    <ul class="tp-menu" id="cities" aria-label="Cities">
+      <li class="tp-menu-item">Bandung</li>
+      <li class="tp-menu-item">Jakarta</li>
+    </ul>
+    <p class="px-[18px] py-2" data-tp="empty">No city has that in its name.</p>
+    <p class="sr-only" role="status"><span data-tp="count"></span> found</p>
+  </div>
+</div>
+```
+
+- A press on the field, an arrow key or typing opens the list. It shows the options that have every typed word somewhere in them, without regard to case or accents. Enter takes the option that the arrow keys are at, Esc closes the list, and Tab leaves the text as it is.
+- The field sends `input` and `change`, as if people had typed the option, and then `tp:select` with its `data-value` in `event.detail`. If an option holds more than its name, put `data-tp="text"` around the name. `aria-disabled="true"` on an option keeps it visible but not available.
+- For a search on a server, replace the `<li>` elements on `input`. With `data-filter="none"` on the field the script shows all of them, also those without the typed words. While you wait, change the words in `data-tp="empty"`, which show when the list is empty.
+- The two last paragraphs are optional. A screen reader hears the second one when the number changes.
+- Works on an `<input>` of type `text`, `search`, `tel` or `url`.
+
+Any text is allowed. For only what people choose from the list, let the browser refuse the rest, and check it on the server too:
+
+```js
+const city = document.getElementById('city')
+city.addEventListener('input', () => city.setCustomValidity(city.value && 'Choose a city from the list.'))
+city.addEventListener('tp:select', () => city.setCustomValidity(''))
+```
+
+### Toasts
 
 For a toast the page holds one hidden note that the script copies, so the words and the class names are yours. Put this once in the page, for example right before `</body>`:
 
@@ -221,6 +257,8 @@ const close = toast('Invoice deleted', { action: { label: 'Undo', onClick: resto
 - It goes away after 8 seconds; `time` sets other milliseconds, and `0` lets it stay. The time starts again after the pointer or the focus was on a toast, or the window was hidden. With an `action` it always stays until someone closes it.
 - A screen reader reads it out, and the focus stays where it is. Say nothing important only in a toast.
 - An open modal dialog blocks everything outside it. If you show toasts from inside one, put a second copy of the region in that dialog.
+
+### When a server renders the page
 
 `thorn-paper-css/script/manual` has the same `start()` and `toast()`, but does not start by itself. Use it when a server renders your React, Vue or Svelte page, and start after hydration, because the script adds attributes that the framework does not expect:
 

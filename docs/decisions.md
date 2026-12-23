@@ -161,3 +161,19 @@ A menu keeps the roles of a list with links and buttons. With `role="menu"` Tab 
 ## A slider that code changes
 
 No event tells that code set `value`, and asking again and again costs battery. The script gives a `data-tp="slider"` element its own `value`, which calls the one it replaces and then fills the slot. Changing it for all inputs would reach elements that did not opt in. `stepUp()` and `valueAsNumber` are not covered.
+
+## A list to search in
+
+`<input list>` does it without a script, but its list belongs to the browser and cannot be paper, and it finds only what the browser wants. The script follows the combobox of the ARIA Authoring Practices, with these differences:
+
+- A press on the field opens the list, because people expect it of a field with choices. It then shows everything, with the chosen one active, as a `<select>` does. Only typing filters.
+- Home and End stay with the text in the field.
+- `aria-selected` goes along with the pointer too, and an option has no `:hover` of its own. Two rows that both look active are a question which one Enter takes. What is in the field already is `aria-current`, so it has the folded corner of everything that is chosen.
+
+The script measures the field and places the list itself, in every browser. Anchor positioning would need a second way for older browsers, and does not know about the keyboard on the screen. The list goes above the field when there is less than 240px below it and more above, and not when it happens not to fit: it would jump while people type.
+
+`tp:select` comes from the field, not from the option: React may already have replaced the option when it handles `input`. It comes last, so an app can clear its code on `input` and set it on `tp:select`.
+
+"Only from the list" is not in the script. An attribute for it had to know when the app empties the list after a search, resets the form or sets a value. That was 90 bytes for what an app does in two lines, because most apps listen to `tp:select` anyway.
+
+"Nothing found" is CSS: the words show when no row is left. The number of results is the only thing the script writes in the page, so the sentence around it can be in any language.

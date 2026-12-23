@@ -7,6 +7,11 @@
     max-height: 70dvh;
     overflow-y: auto;
     list-style: none;
+
+    /* of a tp-menu under a field: nothing is found when no row is left */
+    &:has(li:not([hidden])) ~ [data-tp="empty"] {
+      display: none;
+    }
   }
 }
 
@@ -53,7 +58,9 @@
       clip-path: inset(1.4px);
     }
 
-    &:hover:not(:disabled, [aria-disabled="true"]),
+    /* The script moves aria-selected along with the pointer, so an option has no look of its own under it. */
+    &:hover:not(:disabled, [aria-disabled="true"], [role="option"]),
+    &[aria-selected="true"],
     &[aria-current]:not([aria-current="false"]) {
       color: var(--tp-color-ink);
 
@@ -90,7 +97,7 @@
       mask: var(--tp-image-tick) center / contain no-repeat;
     }
 
-    &:focus-visible {
+    &:is(:focus-visible, [aria-selected="true"]:not(:hover)) {
       outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
       outline-offset: -3px; /* the list scrolls and clips what is outside it */
     }
@@ -103,7 +110,7 @@
     @media (forced-colors: active), (prefers-contrast: more), print {
       border: 1px solid;
 
-      &:hover {
+      &:is(:hover:not([role="option"]), [aria-selected="true"]) {
         text-decoration: underline 2px;
       }
 

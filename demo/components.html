@@ -358,6 +358,64 @@
           </div>
         </section>
 
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="combobox">
+          <div>
+            <h2 class="tp-heading text-2xl">A list to search in</h2>
+            <p class="tp-prose mt-2">For more than about 15 choices; for fewer a <code>&lt;select&gt;</code> is quicker. <code>data-tp="combobox"</code> on the field opens the list under it and shows what fits while people type. Any other text is allowed too; the README shows the few lines that allow only what is in the list. Without the script it is a plain field.</p>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+            <div data-example="Any text, with suggestions">
+              <div class="tp-field">
+                <label class="tp-label" for="city">City</label>
+                <input class="tp-input" id="city" name="city" autocomplete="off" data-tp="combobox" aria-controls="cities" />
+                <div class="tp-paper tp-torn tp-popover p-[20px]" popover="manual">
+                  <ul class="tp-menu" id="cities" aria-label="Cities">
+                    <li class="tp-menu-item">Bandung</li>
+                    <li class="tp-menu-item">Banjarmasin</li>
+                    <li class="tp-menu-item">Denpasar</li>
+                    <li class="tp-menu-item">Jakarta</li>
+                    <li class="tp-menu-item">Makassar</li>
+                    <li class="tp-menu-item">Medan</li>
+                    <li class="tp-menu-item">Semarang</li>
+                    <li class="tp-menu-item">Surabaya</li>
+                    <li class="tp-menu-item">Yogyakarta</li>
+                  </ul>
+                  <p class="px-[18px] py-2" data-tp="empty">No city has that in its name.</p>
+                  <p class="sr-only" role="status"><span data-tp="count"></span> found</p>
+                </div>
+              </div>
+            </div>
+            <div data-example="Only from the list, with a code for the app">
+              <div class="tp-field">
+                <label class="tp-label" for="buyer">Customer</label>
+                <input class="peer tp-input" id="buyer" name="buyer" autocomplete="off" required data-tp="combobox" aria-controls="buyers" aria-describedby="buyer-error" />
+                <p class="tp-error peer-not-user-invalid:hidden" id="buyer-error">Choose a customer from the list.</p>
+                <div class="tp-paper tp-torn tp-popover p-[20px]" popover="manual">
+                  <ul class="tp-menu" id="buyers" aria-label="Customers">
+                    <li class="tp-menu-item flex-wrap gap-y-0" data-value="CUS-0118"><span data-tp="text">Ilham Baskara</span> <span class="ms-auto text-sm">CUS-0118</span></li>
+                    <li class="tp-menu-item flex-wrap gap-y-0" data-value="CUS-0121"><span data-tp="text">Rani Wijaya</span> <span class="ms-auto text-sm">CUS-0121</span></li>
+                    <li class="tp-menu-item flex-wrap gap-y-0" data-value="CUS-0140" aria-disabled="true"><span data-tp="text">Toko Lama</span> <span class="ms-auto text-sm">closed</span></li>
+                  </ul>
+                  <p class="px-[18px] py-2" data-tp="empty">No customer has that name or code.</p>
+                  <p class="sr-only" role="status"><span data-tp="count"></span> found</p>
+                </div>
+              </div>
+            </div>
+            <!-- as the script leaves it: Bandung is in the field, the arrow keys are at Banjarmasin -->
+            <div class="tp-paper tp-torn tp-popover p-5">
+              <ul class="tp-menu" role="listbox" aria-label="Cities, example">
+                <li class="tp-menu-item" role="option" aria-current="true">Bandung</li>
+                <li class="tp-menu-item" role="option" aria-selected="true">Banjarmasin</li>
+                <li class="tp-menu-item" role="option">Denpasar</li>
+                <li class="tp-menu-item" role="option" aria-disabled="true">Jakarta, no delivery</li>
+              </ul>
+            </div>
+            <div class="tp-paper tp-torn tp-popover p-5">
+              <p class="px-[18px] py-2">No city has that in its name.</p>
+            </div>
+          </div>
+        </section>
+
         <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:px-10" id="codes">
           <div>
             <h2 class="tp-heading text-2xl">One-time code</h2>

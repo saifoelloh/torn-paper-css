@@ -267,3 +267,148 @@ test('axe finds nothing in tabs, an open menu and a toast', async ({ page }) => 
   await expect(page.locator('.tp-toast:visible')).toBeVisible()
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 })
+
+const combobox = `
+  <form onsubmit="event.preventDefault(); window.sent = [...new FormData(this)].flat()">
+    <div class="tp-field">
+      <label class="tp-label" for="city">City</label>
+      <input class="tp-input" id="city" name="city" autocomplete="off" data-tp="combobox" aria-controls="cities" />
+      <div class="tp-paper tp-torn tp-popover p-[20px]" popover="manual" id="sheet" style="--tp-depth: 16px;">
+        <ul class="tp-menu" id="cities" aria-label="Cities">
+          <li class="tp-menu-item">Bandung</li>
+          <li class="tp-menu-item" aria-disabled="true">Bangli</li>
+          <li class="tp-menu-item" data-value="BPN"><b data-tp="text">Balikpapan
+            Baru</b> Kalimantan</li>
+          <li class="tp-menu-item">Orléans</li>
+        </ul>
+        <p role="status"><span data-tp="count"></span> found</p>
+        <p data-tp="empty">No city has that in its name.</p>
+      </div>
+    </div>
+  </form>`
+
+const cityParts = (page) => ({
+  field: page.locator('#city'),
+  sheet: page.locator('#sheet'),
+  options: page.locator('#cities li:visible'),
+  active: page.locator('#cities [aria-selected]'),
+})
+
+test('combobox by keyboard: it filters, and the form gets the option as if it was typed', async ({ page }) => {
+  await open(page, `<dialog id="dialog" aria-label="Customer">${combobox}</dialog>`)
+  const { field, sheet, options, active } = cityParts(page)
+  await page.evaluate(() => {
+    document.getElementById('dialog').showModal()
+    window.events = []
+    for (const type of ['input', 'change', 'tp:select']) document.addEventListener(type, ({ target, detail }) => events.push([type, detail ?? target.value]))
+  })
+  await field.focus()
+  await expect(sheet).toBeHidden()
+  await page.keyboard.type('ORLEA')
+  await expect(options).toHaveText(['Orléans'])
+  await field.fill('kali ba') // parts of two words, in any order
+  await expect(options).toHaveCount(1)
+  await expect(sheet.getByRole('status')).toHaveText('1 found')
+  await field.fill('ban')
+  await expect(options).toHaveText(['Bandung', 'Bangli'])
+  await press(page, 'ArrowDown', 'ArrowDown') // over the disabled one, and round
+  await expect(active).toHaveText('Bandung')
+  await expect(field).toHaveAttribute('aria-activedescendant', await active.getAttribute('id'))
+  await expect(field).toBeFocused()
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+  await press(page, 'Escape')
+  await expect(sheet).toBeHidden()
+  await expect(page.locator('#dialog')).toBeVisible()
+  await field.fill('kali')
+  await page.evaluate(() => (window.events = []))
+  await press(page, 'ArrowDown', 'Enter')
+  await expect(sheet).toBeHidden()
+  await expect(field).toHaveValue('Balikpapan Baru')
+  expect(await page.evaluate(() => [window.events, window.sent])).toEqual([[['input', 'Balikpapan Baru'], ['change', 'Balikpapan Baru'], ['tp:select', 'BPN']], undefined])
+  await press(page, 'Alt+ArrowDown') // shows all, at the chosen one
+  await expect(options).toHaveCount(4)
+  await expect(active).toHaveAttribute('aria-current', 'true')
+
+  await expect(sheet.getByText('No city')).toBeHidden()
+  await field.fill('xyz')
+  await expect(sheet.getByText('No city')).toBeVisible()
+  await press(page, 'Enter')
+  expect(await page.evaluate(() => window.sent)).toEqual(['city', 'xyz'])
+  await field.fill('ban')
+  await press(page, 'ArrowDown', 'Tab')
+  await expect(sheet).toBeHidden()
+  await expect(field).toHaveValue('ban')
+  await field.focus()
+  await press(page, 'Escape')
+  await expect(page.locator('#dialog')).toBeHidden()
+})
+
+test('combobox by pointer: one option at a time looks active, and a press outside closes the list', async ({ page }) => {
+  await open(page, combobox)
+  const { field, sheet, options, active } = cityParts(page)
+  await field.click()
+  await options.nth(3).hover()
+  await expect(active).toHaveText('Orléans')
+  await press(page, 'ArrowDown')
+  await expect(active).toHaveText('Bandung')
+  const pressedIn = () => options.evaluateAll((all) => all.filter((option) => getComputedStyle(option, '::before').content !== 'none').length)
+  expect(await pressedIn()).toBe(1)
+  await options.nth(1).click({ force: true }) // disabled
+  await expect(sheet).toBeVisible()
+  await options.nth(3).click()
+  await expect(field).toHaveValue('Orléans')
+  await expect(field).toBeFocused()
+  await field.click()
+  await expect(sheet).toBeVisible()
+  await page.locator('h1').click()
+  await expect(sheet).toBeHidden()
+})
+
+test('combobox: the list is as wide as the field and never over it, also with little room', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await open(page, combobox)
+  const { field, sheet } = cityParts(page)
+  const place = async (top, height) => {
+    await page.setViewportSize({ width: 320, height })
+    await page.$eval('form', (form, top) => (form.style.cssText = `position:absolute;inset:${top}px 12px auto`), top)
+    await field.click()
+    const [at, list] = [await field.boundingBox(), await sheet.boundingBox()]
+    expect(list.x).toBeCloseTo(at.x, 0)
+    expect(list.width).toBeCloseTo(at.width, 0)
+    expect(list.y).toBeGreaterThanOrEqual(0)
+    expect(list.y + list.height).toBeLessThanOrEqual(height)
+    await press(page, 'Escape')
+    return list.y > at.y ? ['below', Math.round(list.y - at.y - at.height)] : ['above', Math.round(at.y - list.y - list.height)]
+  }
+  await page.evaluate(() => (document.documentElement.dir = 'rtl'))
+  for (const [top, height, side] of [[40, 640, 'below'], [500, 640, 'above'], [20, 260, 'below']]) expect(await place(top, height)).toEqual([side, 4])
+})
+
+test('combobox: the app replaces the options while people type', async ({ page }) => {
+  await open(page, combobox)
+  const { field, options, active, sheet } = cityParts(page)
+  await field.fill('ba')
+  await press(page, 'ArrowDown')
+  await page.$eval('#cities', (list) => (list.firstElementChild.firstChild.data = 'Batam')) // as React does it
+  await expect(active).toHaveCount(0) // Enter must not take another one than people saw
+  await page.$eval('#cities', (list) => (list.innerHTML = '<li>Bali</li><li>Solo</li><li>Banten</li>'))
+  await expect(options).toHaveText(['Bali', 'Banten'])
+  await expect(sheet.getByRole('status')).toHaveText('2 found')
+  await field.evaluate((element) => (element.dataset.filter = 'none'))
+  await field.fill('the capital')
+  await expect(options).toHaveCount(3)
+})
+
+test('combobox: stop() closes the list and undoes everything', async ({ page }) => {
+  await open(page, combobox, { script: false })
+  const before = await page.$eval('form', (form) => form.outerHTML)
+  await start(page)
+  const { field, sheet } = cityParts(page)
+  await field.fill('Ban')
+  await press(page, 'ArrowDown')
+  await expect(sheet).toBeVisible()
+  await page.evaluate(() => tp.start()())
+  await expect(sheet).toBeHidden()
+  expect(await page.$eval('form', (form) => form.outerHTML)).toBe(before)
+})
