@@ -124,7 +124,7 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | --- | --- |
 | `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
 | `tp-error`, `tp-warning`, `tp-success` | What is wrong, what to look at again, what was accepted. In words; each has its own torn sign. |
-| `tp-input` | On `<input>`, `<textarea>` or `<select>`. |
+| `tp-input` | On `<input>`, `<textarea>` or `<select>`. With `py-10` on a file input there is room to drop a file on it. |
 | `tp-input-sm`, `tp-input-lg` | As high as `tp-btn-sm` and `tp-btn-lg`. |
 | `tp-input-group` | With `tp-input`, on a `<div>` around one `<input>`, a `<span>` with the unit, and a `tp-btn-sm` at the end. |
 | `tp-otp` | With `tp-input`: a code from an SMS, in one input. `--tp-length` is the number of cells, 6 by default; keep `maxlength` the same. The cells get smaller on a phone, but not in a narrow column: there six digits need 295px. |
@@ -135,7 +135,7 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 
 | Messages | |
 | --- | --- |
-| `tp-badge` | A status in a word, with a `tp-tone-info`, `-ok`, `-warn` or `-danger`. |
+| `tp-badge` | A status in a word, with a `tp-tone-info`, `-success`, `-warning` or `-danger`. |
 | `tp-alert` | A message in the page, with a tone as above and its sign. A button with an `aria-label` directly inside goes to the corner. |
 | `tp-toasts`, `tp-toast` | Short notes at the edge of the screen. `tp-toast` goes next to `tp-alert`. They need the script. |
 | `tp-progress` | On `<progress>`, with a label, and the value in words next to it. Without `value`, holes run along it. `tp-paper-*` sets the colour. |
@@ -260,6 +260,7 @@ city.addEventListener('tp:select', () => city.setCustomValidity(''))
 - For a period, name two fields: `aria-controls="from to"`. The first press sets the start and empties the end, the second completes it, in any order. Give both fields the same `min` and `max`.
 - Without a `popover` around it, the calendar lies open on the page. When your code sets the value of a field, an open one does not notice.
 - The names and the first day of the week follow the `lang` of the page, so write `en-GB` and not only `en`, which starts on Sunday. A browser that does not know the first day takes Monday.
+- Keys: the arrows, Home and End for a week, Page Up and Page Down for a month, with Shift for a year. For a day far away, such as a birthday, leave the calendar out: people type it faster.
 - On a phone, the picker of the system is the better one. `pointer-coarse:hidden` on the button leaves only that one there.
 - Beside your button, the calendar button of the browser is hidden. In Firefox, Tab still stops at it once.
 
@@ -378,6 +379,7 @@ What is up to you:
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
 - `tp-paper` and `tp-alert` work on an element with `popover`, `absolute`, `fixed` or `sticky`, and change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.
 - For a period in a `tp-calendar` without the script, write `data-range` with `start`, `middle` or `end` on every `<td>` of it, and `aria-pressed="true"` on every button. For one date in a form, `<input class="tp-input" type="date">` needs no script.
+- `tp-tabs`, `tp-table-scroll` and `tp-carousel` scroll sideways only if what is around them does not grow with them. In a grid write `grid-cols-1`, and in a flex row `min-w-0` on the item, as for everything that scrolls in Tailwind.
 - The script needs a browser with `popover`: Chrome 114, Firefox 125 or Safari 17.
 - The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.
 - `@import "tailwindcss" important` is not supported, because it reverses the order in which these styles apply.
