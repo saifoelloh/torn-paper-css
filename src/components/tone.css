@@ -1,24 +1,28 @@
-/* Coloured paper that carries a status. Works on badges and alerts. */
+/* Coloured paper that carries a status. Works on badges and alerts; an alert also shows its sign. */
 @utility tp-tone-info {
   @layer tp {
     --tp-paper: var(--tp-color-info-tint);
+    --tp-sign: var(--tp-image-sign-info);
   }
 }
 
 @utility tp-tone-ok {
   @layer tp {
     --tp-paper: var(--tp-color-ok-tint);
+    --tp-sign: var(--tp-image-sign-success);
   }
 }
 
 @utility tp-tone-warn {
   @layer tp {
     --tp-paper: var(--tp-color-warn-tint);
+    --tp-sign: var(--tp-image-sign-warning);
   }
 }
 
 @utility tp-tone-danger {
   @layer tp {
     --tp-paper: var(--tp-color-danger-tint);
+    --tp-sign: var(--tp-image-sign-error);
   }
 }

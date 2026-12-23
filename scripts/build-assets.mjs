@@ -312,6 +312,8 @@ lines.push(`--tp-image-handle: ${handle(3)};`)
 const edges = { 'torn-edge': tornEdge(140), 'torn-check': tornRing(9, false), 'torn-radio': tornRing(5, true) }
 for (const [name, draw] of Object.entries(edges)) for (const [mode, red] of Object.entries(RED)) lines.push(`--tp-image-${name}${mode}: ${draw(red)};`)
 const signs = {
+  // with a flag and a foot, or it would be the exclamation mark upside down
+  info: [[[8, 1.2], [12.6, 1.4], [12.4, 5.6], [8.2, 5.4]], [[5.4, 8.2], [12.6, 8], [12.6, 17.4], [15.6, 17.6], [15.4, 20.8], [5, 20.6], [5.2, 17.6], [8.4, 17.4], [8.4, 11.2], [5.4, 11.2]]],
   error: [[[6.6, 1.5], [13.6, 1.1], [11.7, 14], [8.4, 14.2]], [[7.9, 16.4], [12.3, 16.2], [12, 20.6], [8.1, 20.8]]],
   warning: [[[10, 1.4], [19.4, 20.2], [0.8, 20.4]], [[8.9, 8], [11.4, 8], [10.8, 17], [9.4, 17]]],
   success: [[[1.4, 11.8], [4.4, 9], [8, 13.6], [16.4, 2.6], [18.8, 4.6], [8.4, 19.6]]],

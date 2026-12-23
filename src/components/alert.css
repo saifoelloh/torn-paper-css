@@ -1,4 +1,7 @@
-/* A strip of paper with a message. */
+/*
+ * A strip of paper with a message. The sign of its tone is torn out of it, down to dark paper, so the tones differ
+ * without colour as well. A button with only an icon, directly inside, is the one that closes it: it goes to the corner.
+ */
 @utility tp-alert {
   @layer tp.base {
     --tp-paper: var(--tp-color-info-tint);
@@ -8,10 +11,17 @@
     --tp-scrap: var(--tp-color-scrap);
     --tp-scrap-ink: var(--tp-color-ink);
     --tp-error: var(--tp-color-ink);
+    --tp-sign: var(--tp-image-sign-info);
+    --tp-start: left;
 
     isolation: isolate;
     padding: 20px 28px;
+    padding-inline-start: calc(36px + 1.5rem);
     color: var(--tp-color-ink);
+
+    @variant rtl {
+      --tp-start: right;
+    }
 
     &:not([popover]) {
       position: relative;
@@ -33,6 +43,7 @@
 
     &::before {
       inset: 6px;
+      background: linear-gradient(currentColor 0 0) var(--tp-start) 18px top 13px / 1.5rem 1.65rem no-repeat;
       box-shadow: 0 3px 8px 2px rgb(var(--tp-shadow) / 0.32);
     }
 
@@ -43,18 +54,40 @@
       background-repeat: var(--tp-edge-repeat), repeat, repeat;
       background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0;
       background-blend-mode: normal, normal, normal, normal, normal, multiply;
-      mask-image: var(--tp-scrap-mask);
-      mask-repeat: repeat, var(--tp-edge-repeat);
-      mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
-      mask-composite: subtract, add, add, add;
+      mask-image: var(--tp-scrap-mask), var(--tp-sign);
+      mask-repeat: repeat, var(--tp-edge-repeat), no-repeat;
+      mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, var(--tp-start) 24px top 19px;
+      mask-size: auto, auto, auto, auto, auto, 1.5rem 1.65rem;
+      mask-composite: subtract, add, add, add, add;
       clip-path: inset(1.5px);
+    }
+
+    &:has(> button[aria-label]) {
+      padding-inline-end: 68px;
+    }
+
+    > button[aria-label] {
+      position: absolute;
+      top: 10px;
+      inset-inline-end: 12px;
+
+      &:focus-visible {
+        outline-offset: -2px; /* clear of the white fibre */
+      }
     }
 
     @media (forced-colors: active), (prefers-contrast: more), print {
       border: 1px solid;
 
+      /* the sign, printed */
       &::before {
-        content: none;
+        inset: 0;
+        z-index: 0;
+        background: currentColor;
+        box-shadow: none;
+        mask: var(--tp-sign) var(--tp-start) 24px top 19px / 1.5rem 1.65rem no-repeat;
+        print-color-adjust: exact;
+        forced-color-adjust: none;
       }
 
       &::after {
