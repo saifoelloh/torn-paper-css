@@ -17,7 +17,7 @@
     mask-position: 0 0, 0 0, 0 100%, 0 40px, 100% 40px;
     mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto;
     mask-composite: subtract, add, add, add;
-    clip-path: inset(1px);
+    clip-path: inset(1.4px);
 
     /* no two strips are folded alike */
     &:nth-child(even) {

@@ -21,7 +21,7 @@
     mask-position: 0 0, 0 0, 0 100%, 0 40px, 100% 40px;
     mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto;
     mask-composite: subtract, add, add, add;
-    clip-path: inset(1px); /* less than elsewhere: its tears are smaller */
+    clip-path: inset(1.4px);
 
     @media (forced-colors: active), (prefers-contrast: more), print {
       border: 1px solid;

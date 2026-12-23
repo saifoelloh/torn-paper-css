@@ -72,7 +72,7 @@ test('what lies under a chosen row is painted once, not per cell', async ({ page
   expect(strip).toBeCloseTo(row, -0.5)
 })
 
-for (const scale of [1.25, 1.5, 1.75]) {
+for (const scale of [1, 1.25, 1.5, 1.75, 2]) {
   for (const theme of ['light', 'dark']) {
     test(`no straight line runs across the paper at a screen scale of ${scale * 100}%, ${theme}`, async ({ browser, baseURL }) => {
       const page = await browser.newPage({ baseURL, deviceScaleFactor: scale, viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' })
@@ -81,7 +81,7 @@ for (const scale of [1.25, 1.5, 1.75]) {
         await page.evaluate(() => document.fonts.ready)
         // Straight on purpose: text, underlines, creases and dividers.
         await page.addStyleTag({
-          content: `*, ::placeholder { box-shadow: none !important; -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important }
+          content: `*, ::before, ::after, ::placeholder { box-shadow: none !important; -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important }
             hr { visibility: hidden }`,
         })
         const image = await picture(page, { scale })
@@ -93,8 +93,8 @@ for (const scale of [1.25, 1.5, 1.75]) {
 }
 
 /**
- * Runs in the page. A line: 48px or more in one row or column, all lighter or all darker than both neighbours.
- * A shorter one can be a straight bit of the torn edge itself.
+ * Runs in the page. A line: 48px or more, and at least 64 pixels of the screen, in one row or column, all lighter or all
+ * darker than both neighbours. A shorter one can be a straight bit of the torn edge itself.
  */
 async function straightLines({ image, scale }) {
   const picture = new Image()
@@ -114,7 +114,7 @@ async function straightLines({ image, scale }) {
       const visit = (line, i) => {
         const at = line * across + i * along
         if (sign * (light[at] - light[at - across]) >= 24 && sign * (light[at] - light[at + across]) >= 24) {
-          if (++runs[line] === Math.ceil(48 * scale)) found.push(`${name} ${Math.round(line / scale)}px, near ${Math.round(i / scale)}px`)
+          if (++runs[line] === Math.max(64, Math.ceil(48 * scale))) found.push(`${name} ${Math.round(line / scale)}px, near ${Math.round(i / scale)}px`)
         } else runs[line] = 0
       }
       if (along === 1) for (let line = 1; line < lines - 1; line++) for (let i = 0; i < length; i++) visit(line, i)

@@ -88,7 +88,7 @@
         mask-repeat: repeat, var(--tp-edge-repeat);
         mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
         mask-composite: subtract, add, add, add;
-        clip-path: inset(1.5px);
+        clip-path: inset(1.9px);
       }
 
       :where(blockquote) {

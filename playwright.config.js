@@ -22,5 +22,7 @@ export default defineConfig({
     { name: 'chromium', testMatch: /(frameworks|surfaces|focus|button|consumer|modes|navigation|usability)\.spec\.js/, use: chromium },
     { name: 'firefox', testMatch: /(page|frameworks|surfaces|focus|button|modes|navigation)\.spec\.js/, use: { browserName: 'firefox' } },
     { name: 'webkit', testMatch: /(page|frameworks|surfaces|focus|button|navigation)\.spec\.js/, use: { browserName: 'webkit' } },
+    // Safari draws other lines than Chrome. Its screens have no scale between 100% and 200%.
+    { name: 'webkit-lines', testMatch: 'usability.spec.js', grep: /straight line.*(100|200)%/, use: { browserName: 'webkit' } },
   ],
 })

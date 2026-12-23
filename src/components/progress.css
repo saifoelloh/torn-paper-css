@@ -40,7 +40,7 @@
     mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
     mask-size: auto, auto 14px, auto 14px, 14px auto, 14px auto;
     mask-composite: subtract, add, add, add;
-    clip-path: inset(1px);
+    clip-path: inset(1.7px);
 
     @variant rtl {
       --tp-front: 0%;

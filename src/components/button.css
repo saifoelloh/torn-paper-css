@@ -94,7 +94,7 @@
         auto, auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto,
         calc(var(--tp-depth) * 1.25) calc(var(--tp-depth) * 1.25);
       mask-composite: subtract, add, add, add, add;
-      clip-path: inset(calc(var(--tp-depth) * 0.095));
+      clip-path: inset(calc(var(--tp-depth) * 0.12));
     }
 
     &:is(input) {

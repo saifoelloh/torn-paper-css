@@ -43,7 +43,7 @@
       mask-position: 0 0, 0 0, 0 100%, 0 40px, 100% 40px;
       mask-size: auto, auto 8px, auto 8px, 8px auto, 8px auto;
       mask-composite: subtract, add, add, add;
-      clip-path: inset(0.75px);
+      clip-path: inset(1px);
     }
 
     @media (forced-colors: active), (prefers-contrast: more), print {

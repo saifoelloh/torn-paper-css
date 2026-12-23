@@ -40,10 +40,11 @@ Under focus the red tear lies in front of the blue frame. Without paper, with fo
 
 ## Screens at 125%, 150% and 175%
 
-At fractional screen scales thin straight lines ran across the paper, in Chrome only. An element then starts between two pixels, and Chrome blends the first row of a repeated image into its last row. For a torn strip that is the outside edge, so what was drawn there came back at the inner side of the strip.
+At fractional screen scales thin straight lines ran across the paper in Chrome. An element then starts between two pixels, and Chrome blends the first row of a repeated image into its last row. For a torn strip that is the outside edge, so what was drawn there came back at the inner side of the strip.
 
-- The outer rim of every strip is empty, at least one screen pixel wide at 125% for the sizes we use. The contour of a hole used to run along that rim as well; now it only follows the tear.
+- The outer rim of every strip is empty, about one screen pixel wide at 125% for the sizes we use. Narrower, and a line appears in the middle of a strip that is wider than its image; wider, and one appears at the outside. The contour of a hole used to run along that rim as well; now it only follows the tear.
 - The rim has to be cut off, because the paper is not torn there. A `clip-path` alone left a line at the outside: Chrome rounds the images to whole pixels, but not the clip. So the solid layer of the mask ends early too (`--tp-image-solid`, and `--tp-rim` for sheets), and is rounded together with the strips.
+- Safari draws a line along the edge of that solid layer, at any screen scale. So the `clip-path` lies further in than the layer: 12% of the depth for scraps, 1.8 times the rim for sheets. The shallowest tear is deeper than that, or the edge would be cut straight.
 
 - Browsers paint the background of a table row per cell, which showed a seam between the cells of a chosen row. The first cell now paints one strip under the whole row.
 

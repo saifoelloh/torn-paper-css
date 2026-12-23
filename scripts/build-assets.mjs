@@ -160,9 +160,10 @@ const FIBRES =
  * `lip` is the same area plus the white core of the paper (painted on top of the sheet).
  * Lengths are whole multiples of the depth, so a strip scaled to any whole-pixel depth tiles without gaps.
  * The outermost `rim` stays empty: at a screen scale such as 150% Chrome blends the outer pixels into the opposite
- * side of the strip, which drew a line across the paper. The mask of the components cuts that rim off.
+ * side of the strip, which drew a line across the paper. The mask of the components cuts that rim off, and their
+ * `clip-path` a little more: 12% of the depth, which is still outside the shallowest tear.
  */
-function edge(side, seed, { length, depth, waves, wander, rough, core, fine = 2, step = 4, rim = 1.4, fibrous }) {
+function edge(side, seed, { length, depth, waves, wander, rough, core, fine = 2, step = 4, rim = 1.4, least = 0.5, fibrous }) {
   const vertical = side === 'l' || side === 'r'
   const per = (n) => Math.max(3, Math.round((n * length) / 960))
   const slow = noise(seed, length, [[per(waves), 1], [per(waves * 2.6), 0.6]])
@@ -180,7 +181,7 @@ function edge(side, seed, { length, depth, waves, wander, rough, core, fine = 2,
     points.push(place(length + step, rim))
     return `M${points.map((p) => p.map((n) => +n.toFixed(1)).join(' ')).join('L')}`
   }
-  const tear = (x) => 0.5 + slow(x) * wander + ragged(x) * rough + teeth(x) * fine
+  const tear = (x) => least + slow(x) * wander + ragged(x) * rough + teeth(x) * fine
   const lip = (x) => tear(x) + 0.6 + Math.max(0, lift(x) - (fibrous ? 0.12 : 0.28)) ** 2 * core + nibble(x) * fine
   const svg = (body, height = h) => svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${height}' viewBox='0 0 ${w} ${height}'>${body}</svg>`)
   const lipPath = path(lip)
@@ -224,11 +225,11 @@ function hole(seed, round) {
 const lines = [`--tp-image-crumple: ${await encodeTexture(crumple(7))};`]
 for (const [i, side] of ['t', 'r', 'b', 'l'].entries()) {
   const length = i % 2 ? 640 : 1600
-  const { tear, lip } = edge(side, 11 + i * 31, { length, depth: 32, waves: 5, wander: 12, rough: 3.8, core: { t: 40, r: 64, b: 80, l: 36 }[side] })
+  const { tear, lip } = edge(side, 11 + i * 31, { length, depth: 32, waves: 5, wander: 12, rough: 3.8, least: 1.5, core: { t: 40, r: 64, b: 80, l: 36 }[side] })
   lines.push(`--tp-image-tear-${side}: ${tear};`, `--tp-image-lip-${side}: ${lip};`)
 }
 for (const [i, side] of ['t', 'r', 'b', 'l'].entries()) {
-  const small = { length: i % 2 ? 240 : 480, depth: 16, waves: 14, wander: 4, rough: 2.6, core: { t: 12, r: 26, b: 32, l: 8 }[side], fine: 1.4, step: 2, rim: 0.9 }
+  const small = { length: i % 2 ? 240 : 480, depth: 16, waves: 14, wander: 4, rough: 2.6, core: { t: 12, r: 26, b: 32, l: 8 }[side], fine: 1.4, step: 2, rim: 1, least: 0.9 }
   const { tear, lip, hole } = edge(side, 401 + i * 31, small)
   lines.push(`--tp-image-scrap-tear-${side}: ${tear};`, `--tp-image-scrap-lip-${side}: ${lip};`, `--tp-image-hole-${side}: ${hole};`)
 }
@@ -255,7 +256,7 @@ function tornEdge(seed, length = 480, depth = 16) {
   const bites = noise(seed, length, [[6, 1], [15, 0.5]])
   const teeth = noise(seed + 1, length, [[60, 1], [120, 0.8]])
   const nibble = noise(seed + 2, length, [[70, 1]])
-  const red = (x) => 5.8 + Math.max(0, bites(x) - 0.3) * 7.5 + teeth(x) * 2.4
+  const red = (x) => 6.2 + Math.max(0, bites(x) - 0.3) * 7.5 + teeth(x) * 2.4
   const path = (at) => {
     const points = []
     for (let x = -3; x <= length + 3; x += 3) points.push(`${x} ${(depth - Math.min(at((x + length) % length), depth - 2)).toFixed(1)}`)

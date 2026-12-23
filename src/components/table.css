@@ -50,7 +50,7 @@
         mask-repeat: repeat, var(--tp-edge-repeat);
         mask-position: 0 0, var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift);
         mask-composite: subtract, add, add, add;
-        clip-path: inset(1.5px);
+        clip-path: inset(1.9px);
       }
     }
 
@@ -109,7 +109,7 @@
         mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, 100% 0;
         mask-size: auto, auto, auto, auto, auto, 16px 16px;
         mask-composite: subtract, add, add, add, add;
-        clip-path: inset(1.5px);
+        clip-path: inset(1.9px);
       }
     }
 
@@ -292,7 +292,7 @@
         mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, 100% 0;
         mask-size: auto, auto, auto, auto, auto, 16px 16px;
         mask-composite: subtract, add, add, add, add;
-        clip-path: inset(1.5px);
+        clip-path: inset(1.9px);
       }
     }
 

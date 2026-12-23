@@ -59,7 +59,7 @@
       mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, var(--tp-start) 24px top 19px;
       mask-size: auto, auto, auto, auto, auto, 1.5rem 1.65rem;
       mask-composite: subtract, add, add, add, add;
-      clip-path: inset(1.5px);
+      clip-path: inset(2.2px);
     }
 
     &:has(> button[aria-label]) {

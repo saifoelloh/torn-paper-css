@@ -49,7 +49,7 @@
       mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, 100% 0;
       mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto, 15px 15px;
       mask-composite: subtract, add, add, add, add;
-      clip-path: inset(1.2px);
+      clip-path: inset(1.4px);
     }
 
     &:hover:not(:disabled, [aria-disabled="true"]),
