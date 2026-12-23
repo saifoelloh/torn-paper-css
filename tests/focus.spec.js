@@ -3,16 +3,18 @@
 import { expect, test } from '@playwright/test'
 import { catalogue, changedPixels, controls, tag } from './catalogue.js'
 
-for (const theme of ['light', 'dark']) {
-  test(`focus is visible on every control, ${theme}`, async ({ page }) => {
-    test.slow() // two pictures per control, and the catalogue keeps growing
+const parts = 3 // two pictures per control, and WebKit takes half a second for each
+for (const [theme, part] of ['light', 'dark'].flatMap((theme) => Array.from({ length: parts }, (_, part) => [theme, part]))) {
+  test(`focus is visible on every control, ${theme}, part ${part + 1} of ${parts}`, async ({ page }) => {
+    test.slow()
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width: 720, height: 320 }) // WebKit paints the whole window for every picture
     await page.goto(`${catalogue}?theme=${theme}`)
     await page.locator('[data-tp=previous][aria-disabled=true]').waitFor() // the script switches it off a moment later
     await page.keyboard.press('Shift') // keyboard mode, so :focus-visible applies
     const weak = []
-    for (const control of await controls(page, ':not(:disabled, a:not([href]))')) {
+    const all = await controls(page, ':not(:disabled, a:not([href]))')
+    for (const control of all.filter((_, index) => index % parts === part)) {
       await page.evaluate(() => document.activeElement.blur())
       const framed = await control.evaluateHandle((element) => (element.matches('.tp-input-group > input') ? element.parentElement : element))
       const changed = await changedPixels(page, framed, () => control.focus())

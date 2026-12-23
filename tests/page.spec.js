@@ -19,9 +19,12 @@ for (const [name, path] of Object.entries(pages)) {
       if (name === 'components') {
         expect(await page.locator('main > :not(h1, section)').count(), 'outside a <section>, so not in any picture').toBe(0)
         for (const section of await page.locator('main > section').all()) {
+          // Alone on the page, so its picture stays the same when another section comes or goes.
+          await section.evaluate((shown) => [...shown.parentElement.children].forEach((other) => (other.hidden = other !== shown)))
           const title = await section.evaluate((element) => element.ariaLabel ?? element.querySelector('h2').textContent)
           await expect.soft(section).toHaveScreenshot(`${title}-${theme}.png`, exact)
         }
+        await page.$$eval('main > *', (all) => all.forEach((one) => (one.hidden = false)))
       } else if (theme === 'light') await expect.soft(page).toHaveScreenshot('page.png', { fullPage: true, ...exact })
 
       const { violations } = await new AxeBuilder({ page }).analyze()
