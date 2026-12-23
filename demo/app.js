@@ -201,12 +201,26 @@ function show(invoice) {
   $(`open-${invoice.number}`).scrollIntoView({ block: 'center' })
 }
 
-const close = {}
-/** One note with news and one with "Undo" at a time, or they cover the list on a phone. */
-function say(text, options) {
-  const kind = options.action ? 'undo' : 'news'
-  close[kind]?.()
-  close[kind] = toast(text, options)
+let closeNews
+function say(text) {
+  closeNews?.()
+  closeNews = toast(text, { tone: 'ok' })
+}
+
+let closeUndo
+const undos = [] // what can be undone, the last one at the end
+/** One note at a time, or they cover the list on a phone. After an undo it is about what was done before that. */
+function offerUndo(...undo) {
+  undos.push(...undo)
+  closeUndo?.()
+  const [last, earlier] = undos.toReversed()
+  if (!last) return
+  const onClick = () => {
+    undos.pop()
+    last.restore()
+    offerUndo()
+  }
+  closeUndo = toast(earlier ? `${last.text} Before that: ${earlier.text}` : last.text, { tone: last.tone, action: { label: 'Undo', onClick } })
 }
 
 /** Stands for a call to a server. A second press while it runs does nothing. */
@@ -289,8 +303,6 @@ for (const form of [$('new'), $('failed')]) {
 
 /* ---- what the buttons do ---- */
 
-const undo = (onClick) => ({ action: { label: 'Undo', onClick } })
-
 const actions = {
   open(invoice) {
     chosen = invoice
@@ -311,7 +323,7 @@ const actions = {
   remind(invoice) {
     invoice.reminded = true
     render()
-    say(`Reminder sent to ${invoice.customer}.`, { tone: 'ok' })
+    say(`Reminder sent to ${invoice.customer}.`)
   },
   delete(invoice) {
     invoices = invoices.filter((other) => other !== invoice)
@@ -320,7 +332,7 @@ const actions = {
       invoices = [...invoices, invoice].sort((a, b) => b.number - a.number)
       show(invoice)
     }
-    say(`${nameOf(invoice)} deleted.`, undo(restore))
+    offerUndo({ text: `${nameOf(invoice)} deleted.`, restore })
   },
 }
 
@@ -331,8 +343,13 @@ function markPaid(invoice, paid) {
     invoice.paid = !paid
     show(invoice)
   }
-  say(`${nameOf(invoice)} marked as ${paid ? 'paid' : 'unpaid'}.`, { tone: paid ? 'ok' : 'info', ...undo(restore) })
+  offerUndo({ text: `${nameOf(invoice)} marked as ${paid ? 'paid' : 'unpaid'}.`, tone: paid ? 'ok' : 'info', restore })
 }
+
+// Whoever closes the note with "Undo" by its ✕ is done with everything in it.
+document.addEventListener('click', ({ target }) => {
+  if (target.closest('[data-tp="dismiss"]')?.parentElement.querySelector('[data-tp="action"]')) undos.length = 0
+})
 
 // In the menu of a row and in the dialog.
 document.addEventListener('click', ({ target }) => {
@@ -370,7 +387,7 @@ $('remind-all').addEventListener('click', ({ currentTarget }) => {
   work(currentTarget, 'Sending', () => {
     for (const invoice of late) invoice.reminded = true
     render()
-    say(`Reminders sent to ${late.map(({ customer }) => customer).join(' and ')}.`, { tone: 'ok' })
+    say(`Reminders sent to ${late.map(({ customer }) => customer).join(' and ')}.`)
   })
 })
 
@@ -379,7 +396,7 @@ $('download').addEventListener('click', () => {
   const lines = list.map((invoice) => [nameOf(invoice), invoice.customer, invoice.email, longDate(invoice.due), statusOf(invoice), totalOf(invoice).toFixed(2)])
   const csv = [['Invoice', 'Customer', 'Email', 'Due', 'Status', 'Amount'], ...lines].map((line) => line.map((text) => `"${text.replaceAll('"', '""')}"`).join()).join('\n')
   Object.assign(document.createElement('a'), { download: 'invoices.csv', href: `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}` }).click()
-  say(`${plural(list.length, 'invoice')} downloaded as invoices.csv.`, { tone: 'ok' })
+  say(`${plural(list.length, 'invoice')} downloaded as invoices.csv.`)
 })
 
 $('failed').addEventListener('submit', (event) => {
@@ -390,12 +407,19 @@ $('failed').addEventListener('submit', (event) => {
   work($('send-again'), 'Sending', () => {
     Object.assign(invoice, { email, failed: false })
     show(invoice)
-    say(`${nameOf(invoice)} sent to ${email}.`, { tone: 'ok' })
+    say(`${nameOf(invoice)} sent to ${email}.`)
   })
 })
 
+let cleared // what stood in the form, until people write in it again
+function keepCleared(fields) {
+  cleared = fields
+  $('clear').textContent = cleared ? 'Bring my text back' : 'Clear the form'
+}
+
 function clearForm() {
   left = null
+  keepCleared()
   for (const field of $('new').querySelectorAll('input[value]:not([type="radio"])')) field.defaultValue = ''
   $('number').defaultValue = nameOf({ number: nextNumber })
   $('new').reset()
@@ -404,15 +428,17 @@ function clearForm() {
 }
 
 $('clear').addEventListener('click', () => {
-  const written = [...$('new').elements].filter(({ name }) => name).map((field) => [field, field.value, field.checked])
-  clearForm()
-  $('customer').focus()
-  const restore = () => {
-    for (const [field, value, checked] of written) Object.assign(field, { value, checked })
-    $('customer').focus()
+  if (cleared) {
+    for (const [field, value, checked] of cleared) Object.assign(field, { value, checked })
+    keepCleared()
+  } else {
+    const written = [...$('new').elements].filter(({ name }) => name).map((field) => [field, field.value, field.checked])
+    clearForm()
+    keepCleared(written)
   }
-  say('The form is empty.', undo(restore))
+  $('customer').focus()
 })
+$('new').addEventListener('input', () => keepCleared())
 
 $('new').addEventListener('submit', (event) => {
   event.preventDefault()
@@ -433,7 +459,7 @@ $('new').addEventListener('submit', (event) => {
     invoices = [invoice, ...invoices]
     clearForm()
     show(invoice)
-    say(`${nameOf(invoice)} saved and sent to ${invoice.customer}.`, { tone: 'ok' })
+    say(`${nameOf(invoice)} saved and sent to ${invoice.customer}.`)
   })
 })
 

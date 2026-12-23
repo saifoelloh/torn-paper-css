@@ -31,7 +31,7 @@
         <div>
           <h1 class="tp-heading max-w-[10ch] text-[clamp(2.75rem,8.4vw,6rem)]">Know who still owes you</h1>
           <p class="mt-5 max-w-md text-lg">Write an invoice in a minute, see what is late, and remind everybody with one button.</p>
-          <p class="mt-3 max-w-md">Corner Grocer is not a real shop. It shows what <a class="tp-link" href="./components.html">thorn-paper-css</a> can do, so press everything: nothing is stored or sent.</p>
+          <p class="mt-3 max-w-md">Corner Grocer is not a real shop. It is an example for people who build websites with <a class="tp-link" href="./components.html">thorn-paper-css</a>. Press everything: nothing is stored or sent.</p>
           <noscript><p class="mt-3 max-w-md font-bold">This demo needs JavaScript. The components do not.</p></noscript>
         </div>
         <article class="tp-paper tp-torn tp-crumple-60 rotate-[1.5deg] px-[28px] py-10" id="newest" aria-label="Newest invoice"></article>
@@ -62,7 +62,7 @@
             </div>
             <div class="tp-field">
               <label class="tp-label" for="email">Email</label>
-              <input class="tp-input" id="email" name="email" inputmode="email" autocapitalize="none" value="orders@harbourcafe.example.com" maxlength="120" aria-required="true" aria-describedby="email-error" />
+              <input class="tp-input" id="email" name="email" inputmode="email" autocapitalize="none" value="orders@harbour.example.com" maxlength="120" aria-required="true" aria-describedby="email-error" />
               <p class="tp-error" id="email-error" hidden></p>
             </div>
             <div class="tp-field">
@@ -107,7 +107,7 @@
           <label class="tp-choice mt-2"><input class="tp-check" type="checkbox" name="remind" checked /> Remind the customer three days before</label>
 
           <div class="mt-6 flex flex-wrap items-center gap-4">
-            <button class="tp-btn tp-btn-primary" id="save">Save invoice</button>
+            <button class="tp-btn tp-btn-primary" id="save">Save and send</button>
             <button class="tp-btn" id="clear" type="button">Clear the form</button>
           </div>
         </form>
@@ -234,15 +234,16 @@
       needs its label. There are no menus: a press on the receipt opens the invoice, with the same buttons.
     -->
     <template id="row">
-      <tr class="cursor-pointer max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:px-4 max-md:*:p-0 max-md:*:shadow-none">
-        <td><button class="tp-link min-h-11 cursor-pointer font-bold whitespace-nowrap" data-do="open" data-text="number"></button></td>
+      <tr class="cursor-pointer max-md:gap-x-3 max-md:px-4 max-md:*:p-0">
+        <td class="max-md:order-none"><button class="tp-link min-h-11 cursor-pointer font-bold whitespace-nowrap" data-do="open" data-text="number"></button></td>
         <td class="wrap-anywhere max-md:order-first max-md:grow max-md:basis-[max(8rem,100%-7.5rem)]" data-text="customer"></td>
-        <td class="whitespace-nowrap max-md:gap-x-1" data-label="Due" data-text="due"></td>
-        <td class="max-md:ms-auto"><span class="tp-badge whitespace-nowrap" data-text="status"></span></td>
-        <td class="max-md:-order-1 max-md:font-bold md:text-end" data-text="total"></td>
+        <td class="whitespace-nowrap max-md:flex-none max-md:gap-x-1 max-md:shadow-none" data-label="Due" data-text="due"></td>
+        <td class="max-md:order-none max-md:ms-auto"><span class="tp-badge whitespace-nowrap" data-text="status"></span></td>
+        <td class="max-md:font-bold md:text-end" data-text="total"></td>
         <td class="max-md:hidden">
           <button class="tp-btn tp-btn-sm tp-btn-icon text-2xl">⋯</button>
           <div class="tp-paper tp-torn tp-popover p-5" popover data-tp="menu">
+            <p class="mb-1 px-[18px] text-sm text-tp-muted" data-text="number"></p>
             <ul class="tp-menu">
               <li><button class="tp-menu-item" data-do="open">Open invoice</button></li>
               <li><button class="tp-menu-item" data-do="correct">Correct the address</button></li>

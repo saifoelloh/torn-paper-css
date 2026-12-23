@@ -16,11 +16,12 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await press('Enter')
   await expect(field('Customer')).toBeFocused()
   await expect(field('Customer')).toHaveValue('') // not the example again
-  await toast.getByRole('button', { name: 'Undo' }).click()
+  await page.locator('#clear').click() // it says "Bring my text back" now
   await expect(field('Customer')).toHaveValue('Harbour Cafe')
   await page.locator('#clear').click()
 
   await keyboard.type('Harbour Cafe')
+  await expect(page.locator('#clear')).toHaveText('Clear the form') // the example cannot come back over it
   await press(next)
   await keyboard.type('orders@harbour')
   await press(next)
@@ -45,17 +46,26 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await expect(page.locator('#shown')).toHaveText('8 invoices, page 1 of 2')
 
   await expect(row.getByRole('button', { name: 'INV-2048', exact: true })).toBeFocused()
-  await press(next, 'Enter')
-  await expect(page.getByRole('button', { name: 'Open invoice' })).toBeFocused()
-  await press('End', 'Enter')
+  const chooseLast = async () => {
+    await press('Enter') // opens the menu of the row
+    await expect(page.getByRole('button', { name: 'Open invoice' })).toBeFocused()
+    await press('End', 'Enter')
+  }
+  await press(next)
+  await chooseLast()
   await expect(toast).toContainText('INV-2048 deleted.')
   await expect(row).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Actions for INV-2047' })).toBeFocused() // the row that took its place
+  await chooseLast()
+  await expect(toast).toContainText('INV-2047 deleted. Before that: INV-2048 deleted.')
 
   const undo = toast.getByRole('button', { name: 'Undo' })
   for (let i = 0; i < 12 && !(await undo.evaluate((button) => button === document.activeElement)); i++) await press(next)
   await expect(undo).toBeFocused()
   await press('Enter')
+  await expect(page.locator('#shown')).toHaveText('7 invoices, page 1 of 2')
+  await expect(toast).toContainText('INV-2048 deleted.')
+  await undo.click()
   await expect(row).toContainText('Harbour Cafe')
   await expect(row.getByRole('button', { name: 'INV-2048', exact: true })).toBeFocused()
 })
