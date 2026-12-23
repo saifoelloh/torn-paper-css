@@ -35,15 +35,16 @@ export function start(root = document) {
       panel: root.getElementById(tab.getAttribute('aria-controls') ?? tab.getAttribute('href')?.slice(1)),
     }))
 
-  /** Without `chosen` it brings everything in line with what the page says. */
+  /** Without `chosen` it brings everything in line with what the page says. Sends `tp:select` when people choose another tab. */
   function showTab(list, chosen) {
     const tabs = tabsOf(list)
     if (!tabs.some(({ panel }) => panel)) return // links to other pages
     const find = (selector) => tabs.find(({ tab }) => tab.matches(selector))
     const current =
       tabs.find(({ tab }) => tab === chosen) ?? find('[aria-selected="true"]') ?? find('[aria-current]') ?? find(usable) ?? tabs[0]
+    const isNew = chosen?.ariaSelected === 'false'
     set(list, 'role', 'tablist')
-    for (const { tab, panel } of tabs) {
+    for (const [i, { tab, panel }] of tabs.entries()) {
       const isCurrent = tab === current.tab
       set(tab, 'role', 'tab')
       set(tab, 'aria-selected', `${isCurrent}`)
@@ -51,11 +52,12 @@ export function start(root = document) {
       set(tab, 'tabindex', isCurrent ? '0' : '-1')
       if (!panel) continue
       set(tab, 'aria-controls', panel.id)
-      if (!tab.id) set(tab, 'id', `${panel.id}-tab`)
+      if (!tab.id) set(tab, 'id', `${panel.id}-tab${i}`)
       set(panel, 'role', 'tabpanel')
       if (isCurrent) set(panel, 'aria-labelledby', tab.id)
       set(panel, 'hidden', panel === current.panel ? null : '')
     }
+    if (isNew) chosen.dispatchEvent(new Event('tp:select', { bubbles: true }))
   }
 
   /** A link to something in a hidden panel opens that panel. */

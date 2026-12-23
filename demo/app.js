@@ -356,15 +356,10 @@ $('pages').addEventListener('click', ({ target }) => {
   render()
 })
 
-// The script of the package chooses the tab, by click or arrow key. It sends no event, so this looks after both.
-let shownTab = chosenTab()
-for (const type of ['click', 'focusin'])
-  $('tabs').addEventListener(type, () => {
-    if (chosenTab() === shownTab) return
-    shownTab = chosenTab()
-    page = 0
-    render()
-  })
+$('tabs').addEventListener('tp:select', () => {
+  page = 0
+  render()
+})
 
 $('show-overdue').addEventListener('click', () => $(listOf('tab-overdue').length ? 'tab-overdue' : 'tab-all').click())
 

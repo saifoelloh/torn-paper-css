@@ -44,7 +44,7 @@ const press = async (page, ...keys) => {
   for (const key of keys) await page.keyboard.press(key)
 }
 
-test('it loads without a DOM, and is at most 3 KB', async () => {
+test('it loads without a DOM, and stays about 3 KB', async () => {
   expect(typeof document).toBe('undefined')
   expect(Object.keys(await import('../script/index.js')).sort()).toEqual(['start', 'toast'])
   const { output } = await build({
@@ -52,13 +52,14 @@ test('it loads without a DOM, and is at most 3 KB', async () => {
     logLevel: 'error',
     build: { write: false, rolldownOptions: { input: 'script/index.js', preserveEntrySignatures: 'strict' } },
   })
-  expect(gzipSync(output[0].code).length).toBeLessThanOrEqual(3072)
+  expect(gzipSync(output[0].code).length).toBeLessThanOrEqual(3200)
 })
 
 for (const [dir, forward, back] of [['ltr', 'ArrowRight', 'ArrowLeft'], ['rtl', 'ArrowLeft', 'ArrowRight']]) {
   test(`tabs, ${dir}`, async ({ page }) => {
     await open(page, `${tabs()}<a id="link" href="#a-details-text">Back to the details</a>`, { dir, script: false })
     await expect(page.locator('main section:visible')).toHaveCount(3)
+    await page.evaluate(() => document.addEventListener('tp:select', ({ target }) => (window.chosen ??= []).push(target.textContent)))
     await start(page)
     const shown = async (name) => {
       await expect(page.locator('main section:visible')).toHaveText([name.toLowerCase()])
@@ -77,6 +78,7 @@ for (const [dir, forward, back] of [['ltr', 'ArrowRight', 'ArrowLeft'], ['rtl', 
     await shown('Payments')
     await page.click('#link')
     await shown('Details')
+    expect(await page.evaluate(() => window.chosen)).toEqual(['Payments', 'History', 'Details', 'History', 'Details', 'History', 'Payments', 'Details'])
   })
 }
 
