@@ -88,6 +88,8 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`. A background woul
 | --- | --- |
 | `tp-heading` | Display type. Set the size with `text-*`. |
 | `tp-btn` | Variants: `-primary`, `-danger`, `-ghost`. Works on `<button>`, `<a>` and `<input type="submit">`. |
+| `tp-btn-sm`, `tp-btn-lg` | 44px and 60px high instead of 52px. |
+| `tp-btn-icon` | A square button for one icon, in every size. Give it an `aria-label`. |
 | `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
 | `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
 | `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
@@ -151,7 +153,7 @@ The rest follows from it, in light and dark mode. Set one of these yourself if y
 | `--tp-color-action-ink` | Links, ghost buttons, focus rings | the same colour, darker or lighter until it is readable on a sheet |
 | `--tp-color-action-tint` | The selected row | a pale version, in dark mode a deep one |
 
-`--tp-color-danger` works the same way, with `--tp-color-on-danger` and `--tp-color-danger-ink`.
+`--tp-color-danger` works the same way, with `--tp-color-on-danger` and `--tp-color-danger-ink`. `--tp-control-height` and `--tp-control-pad`, each also with `-sm` and `-lg`, set the size of buttons.
 
 This needs Chrome 119, Firefox 128 or Safari 18. In older versions the default colours are right, but with your own `action` you also have to set `on-action` and `action-ink`, per mode.
 
@@ -182,7 +184,7 @@ What is up to you:
 
 ## Good to know
 
-- Buttons and inputs are 52px high, so the torn edge stays clear of the text. If you make them smaller, check long labels.
+- Buttons and inputs are 52px high, so the torn edge stays clear of the text. For a smaller button use `tp-btn-sm`, which also has a smaller tear.
 - Prefer `<button>` to `<input type="submit">`. An input has no pseudo-elements, so it has the paper but no shadow.
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
 - The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.

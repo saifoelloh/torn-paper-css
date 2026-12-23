@@ -70,6 +70,13 @@ test('an input is a scrap too, and shows its focus inside the mask', async ({ pa
   expect(await style(page, 'input', 'boxShadow')).toContain('inset')
 })
 
+test('three sizes, and a square one for an icon', async ({ page }) => {
+  await show(page, ['tp-btn-sm', '', 'tp-btn-lg'].map((size) => `<button class="tp-btn ${size}">Simpan</button><button class="tp-btn tp-btn-icon ${size}">x</button>`).join(''))
+  const boxes = await page.$$eval('.tp-btn', (buttons) => buttons.map((button) => [button.offsetWidth, button.offsetHeight]))
+  expect(boxes.map(([, height]) => height)).toEqual([44, 44, 52, 52, 60, 60])
+  for (const [width, height] of [boxes[1], boxes[3], boxes[5]]) expect(width).toBe(height)
+})
+
 test('in dark mode a button on coloured paper is light, and one on a dark strip inside it is not', async ({ page }) => {
   await show(page, '<div class="tp-paper tp-stock-pink"><button id="on" class="tp-btn">a</button><div class="tp-alert"><button id="in" class="tp-btn">a</button></div></div>', 'dark')
   expect(await style(page, '#on', 'backgroundColor', '::after')).toBe('rgb(255, 255, 255)')

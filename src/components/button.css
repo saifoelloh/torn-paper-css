@@ -7,6 +7,8 @@
     --tp-lift: 1;
     --tp-shift: 0px;
     --tp-depth: 16px;
+    --tp-height: var(--tp-control-height);
+    --tp-pad: var(--tp-control-pad);
     --tp-calm: var(--tp-none);
 
     position: relative;
@@ -16,8 +18,8 @@
     justify-content: center;
     gap: 0.5rem;
     max-width: 100%;
-    min-height: 3.25rem;
-    padding: 12px 26px;
+    min-height: var(--tp-height);
+    padding: 12px var(--tp-pad);
     font-weight: 700;
     line-height: 1.25;
     text-decoration: none;
@@ -156,6 +158,34 @@
         content: none;
       }
     }
+  }
+}
+
+@utility tp-btn-sm {
+  @layer tp {
+    --tp-height: var(--tp-control-height-sm);
+    --tp-pad: var(--tp-control-pad-sm);
+    --tp-depth: 12px;
+    padding-block: 8px;
+    font-size: 0.9375rem;
+  }
+}
+
+@utility tp-btn-lg {
+  @layer tp {
+    --tp-height: var(--tp-control-height-lg);
+    --tp-pad: var(--tp-control-pad-lg);
+    --tp-depth: 20px;
+    font-size: 1.125rem;
+  }
+}
+
+/* Square, for a button that shows only an icon. */
+@utility tp-btn-icon {
+  @layer tp {
+    flex: none;
+    width: var(--tp-height);
+    padding: 0;
   }
 }
 

@@ -44,6 +44,14 @@
     --tp-crumple-action: 60%;
     --tp-crumple-pressed: 90%;
 
+    /* Controls. Height grows with the text; the padding keeps it clear of the tear, whose depth is in px. */
+    --tp-control-height-sm: 2.75rem;
+    --tp-control-height: 3.25rem;
+    --tp-control-height-lg: 3.75rem;
+    --tp-control-pad-sm: 18px;
+    --tp-control-pad: 26px;
+    --tp-control-pad-lg: 34px;
+
     /* Small torn edges, in the order top, bottom, left, right, cut out of a solid. */
     --tp-scrap-mask: linear-gradient(#000 0 0), var(--tp-image-scrap-tear-t), var(--tp-image-scrap-tear-b), var(--tp-image-scrap-tear-l), var(--tp-image-scrap-tear-r);
     --tp-scrap-lips: var(--tp-image-scrap-lip-t), var(--tp-image-scrap-lip-b), var(--tp-image-scrap-lip-l), var(--tp-image-scrap-lip-r);
