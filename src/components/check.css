@@ -1,7 +1,7 @@
 /* Checkbox and radio: a small hole; ticking it shows paper in the action colour underneath. */
 @utility tp-check {
   @layer tp.base {
-    --tp-paper: var(--tp-color-field);
+    --tp-paper: var(--tp-box, var(--tp-color-field));
     --tp-mark: var(--tp-none);
     --tp-shape: var(--tp-image-check);
     --tp-rim: var(--tp-image-check-rim);

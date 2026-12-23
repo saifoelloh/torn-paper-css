@@ -80,6 +80,7 @@
       --tp-scrap: var(--tp-color-scrap);
       --tp-scrap-ink: var(--tp-color-ink);
       --tp-scrap-off: var(--tp-color-tray);
+      --tp-box: var(--tp-color-field);
       --tp-error: var(--tp-color-danger-ink);
 
       color: var(--tp-color-ink);
@@ -263,6 +264,7 @@
       --tp-scrap: var(--tp-color-scrap);
       --tp-scrap-ink: var(--tp-color-ink);
       --tp-scrap-off: var(--tp-color-tray);
+      --tp-box: var(--tp-color-field);
       --tp-error: var(--tp-color-danger-ink);
       --tp-ear: var(--tp-none);
       --tp-ear-cut: var(--tp-none);
