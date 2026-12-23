@@ -38,5 +38,12 @@
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
     }
+
+    /* nobody can scroll a printed page */
+    @media print {
+      flex-wrap: wrap;
+      overflow: visible;
+      mask: none;
+    }
   }
 }

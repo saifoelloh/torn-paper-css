@@ -381,6 +381,11 @@
         mask-position: 100% 0;
       }
     }
+
+    @media print {
+      overflow: visible;
+      mask: none;
+    }
   }
 }
 
