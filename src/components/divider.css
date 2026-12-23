@@ -1,0 +1,22 @@
+/* Dividers for <hr>. */
+@utility tp-crease {
+  @layer tp.base {
+    height: 2px;
+    border: 0;
+    background: linear-gradient(rgb(var(--tp-shadow) / 0.34) 50%, rgb(255 255 255 / var(--tp-crease-light)) 50%);
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      height: 0;
+      border-top: 1px solid;
+    }
+  }
+}
+
+/* Marks a part that can be detached, such as a total or a receipt stub. */
+@utility tp-perforation {
+  @layer tp.base {
+    height: 0;
+    border: 0;
+    border-top: 4px dotted var(--tp-color-line);
+  }
+}

@@ -1,0 +1,129 @@
+/* Put it inside a tp-paper. Every heading is a scrap; the rows are creases in the sheet. */
+@utility tp-table {
+  @layer tp.base {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: start;
+    font-variant-numeric: tabular-nums;
+
+    :where(th, td) {
+      padding: 14px 20px;
+      text-align: start;
+    }
+
+    /* Painted per cell, because Safari ignores masks on <thead> and <tr>. */
+    thead th {
+      --tp-shift: 0px;
+
+      position: relative;
+      isolation: isolate;
+      padding-block: 18px;
+      color: var(--tp-color-on-head);
+
+      &:nth-child(even) {
+        --tp-shift: 137px;
+      }
+
+      &:nth-child(3n) {
+        --tp-shift: 71px;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 1px;
+        z-index: -1;
+        background-color: var(--tp-color-head);
+        background-image:
+          var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-color-head) 25%, transparent) 0 0),
+          var(--tp-image-crumple);
+        background-repeat: var(--tp-edge-repeat), repeat, repeat;
+        background-position:
+          var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift),
+          0 0, var(--tp-shift) 0;
+        background-blend-mode: normal, normal, normal, normal, normal, multiply;
+        mask-image: var(--tp-scrap-mask);
+        mask-repeat: repeat, var(--tp-edge-repeat);
+        mask-position: 0 0, var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift);
+        mask-composite: subtract, add, add, add;
+        clip-path: inset(1.5px);
+      }
+    }
+
+    /* a crease: shadow on one side of the fold, light on the other */
+    :where(tbody tr:not(:last-child) > *) {
+      box-shadow:
+        inset 0 -1px rgb(255 255 255 / var(--tp-crease-light)),
+        inset 0 -2px rgb(var(--tp-shadow) / 0.34);
+    }
+
+    :where(tbody tr:hover) {
+      background: color-mix(in srgb, var(--tp-color-line) 16%, transparent);
+    }
+
+    /* a strip of blue paper laid over the row; the bar says it without colour */
+    :where(tbody tr[aria-selected="true"]) {
+      --tp-link: var(--tp-color-action);
+      --tp-focus: var(--tp-color-action);
+      --tp-muted: var(--tp-color-muted);
+      --tp-bar-side: 0;
+
+      color: var(--tp-color-ink);
+      background:
+        var(--tp-image-scrap-lip-t) 0 -1px repeat-x,
+        var(--tp-image-scrap-lip-b) 0 calc(100% + 1px) repeat-x,
+        linear-gradient(var(--tp-color-action) 0 0) var(--tp-bar-side) 0 / 6px 100% no-repeat,
+        var(--tp-color-info-tint);
+
+      @variant rtl {
+        --tp-bar-side: 100%;
+      }
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      :where(th, td) {
+        border-bottom: 1px solid;
+      }
+
+      thead th {
+        color: inherit;
+
+        &::after {
+          content: none;
+        }
+      }
+    }
+  }
+}
+
+/* Around a table that can be wider than the screen. The far side fades while there is more to see. */
+@utility tp-table-scroll {
+  @layer tp.base {
+    overflow-x: auto;
+
+    &:focus-visible {
+      outline: 3px solid var(--tp-focus, var(--tp-color-action));
+      outline-offset: -3px; /* a scroller clips what is outside it */
+    }
+
+    /* Without overflow the timeline is inactive, so the fade stays outside the box. */
+    @supports (animation-timeline: scroll()) {
+      mask: linear-gradient(to right, #000 calc(100% - 3rem), #0000) 0 0 / calc(100% + 3rem) 100% no-repeat;
+      animation: tp-fade-out linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: calc(100% - 3rem) 100%;
+
+      @variant rtl {
+        mask-image: linear-gradient(to left, #000 calc(100% - 3rem), #0000);
+        mask-position: 100% 0;
+      }
+    }
+  }
+}
+
+@keyframes tp-fade-out {
+  from {
+    mask-size: 100% 100%;
+  }
+}

@@ -1,0 +1,54 @@
+/* A strip of paper with a message. */
+@utility tp-alert {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-info-tint);
+    --tp-link: var(--tp-color-ink); /* blue is too faint in the folds of a tint */
+    --tp-focus: var(--tp-color-action);
+    --tp-muted: var(--tp-color-muted);
+
+    position: relative;
+    isolation: isolate;
+    padding: 20px 28px;
+    color: var(--tp-color-ink);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+    }
+
+    &::before {
+      inset: 6px;
+      box-shadow: 0 3px 8px 2px rgb(var(--tp-shadow) / 0.32);
+    }
+
+    &::after {
+      inset: 0;
+      background-color: var(--tp-paper);
+      background-image: var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-paper) 60%, transparent) 0 0), var(--tp-image-crumple);
+      background-repeat: var(--tp-edge-repeat), repeat, repeat;
+      background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0;
+      background-blend-mode: normal, normal, normal, normal, normal, multiply;
+      mask-image: var(--tp-scrap-mask);
+      mask-repeat: repeat, var(--tp-edge-repeat);
+      mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
+      mask-composite: subtract, add, add, add;
+      clip-path: inset(1.5px);
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      border: 1px solid;
+
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background-image: none;
+        mask-image: none;
+        clip-path: none;
+      }
+    }
+  }
+}

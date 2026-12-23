@@ -1,0 +1,7 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+tests/screenshots/
+.claude/
+.DS_Store

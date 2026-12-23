@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Katalog komponen, thorn-paper-css</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      const theme = new URLSearchParams(location.search).get('theme')
+      if (theme) document.documentElement.dataset.theme = theme
+    </script>
+  </head>
+  <!-- Every component in every state. The tests read this page too, so add new components here. -->
+  <body class="tp-ground">
+    <main class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-[20px] py-10 sm:px-8 lg:grid-cols-2">
+      <h1 class="tp-heading text-4xl lg:col-span-2">Katalog komponen</h1>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Tombol</h2>
+        <div class="mt-4 flex flex-wrap gap-4">
+          <button class="tp-btn">Batal</button>
+          <button class="tp-btn tp-btn-primary">Simpan</button>
+          <button class="tp-btn tp-btn-danger">Hapus</button>
+          <a class="tp-btn tp-btn-ghost" href="#isian">Lihat isian</a>
+          <button class="tp-btn" aria-label="Tutup">✕</button>
+        </div>
+        <div class="mt-4 flex flex-wrap gap-4">
+          <button class="tp-btn" disabled>Batal</button>
+          <button class="tp-btn tp-btn-primary" disabled>Simpan</button>
+          <a class="tp-btn" role="link" aria-disabled="true">Tautan mati</a>
+        </div>
+        <button class="tp-btn tp-btn-primary mt-4 w-full">Simpan perubahan dan kirim salinannya ke pelanggan</button>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Pilihan</h2>
+        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2">
+          <label class="tp-choice"><input class="tp-check" type="checkbox" /> Belum dipilih</label>
+          <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Dipilih</label>
+          <label class="tp-choice"><input class="tp-check" type="checkbox" id="mixed" /> Sebagian</label>
+          <label class="tp-choice"><input class="tp-check" type="checkbox" aria-invalid="true" /> Wajib dicentang</label>
+          <label class="tp-choice"><input class="tp-check" type="checkbox" disabled /> Mati</label>
+          <label class="tp-choice"><input class="tp-check" type="checkbox" checked disabled /> Dipilih, mati</label>
+        </div>
+        <fieldset class="tp-field mt-4">
+          <legend class="tp-label">Jatuh tempo</legend>
+          <div class="flex flex-wrap gap-x-6">
+            <label class="tp-choice"><input class="tp-check" type="radio" name="due" checked /> 14 hari</label>
+            <label class="tp-choice"><input class="tp-check" type="radio" name="due" /> 30 hari</label>
+            <label class="tp-choice"><input class="tp-check" type="radio" name="due" disabled /> 60 hari</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10 lg:col-span-2" id="isian">
+        <h2 class="tp-heading text-2xl">Isian</h2>
+        <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div class="tp-field">
+            <label class="tp-label" for="filled">Terisi</label>
+            <input class="tp-input" id="filled" value="Ilham Baskara" aria-describedby="filled-hint" />
+            <p class="tp-hint" id="filled-hint">Sesuai kartu identitas.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="empty">Kosong</label>
+            <input class="tp-input" id="empty" placeholder="Contoh: Ilham Baskara" />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="invalid">Salah</label>
+            <input class="tp-input" id="invalid" value="0O1l 8820" aria-invalid="true" aria-describedby="invalid-error" />
+            <p class="tp-error" id="invalid-error">Isi dengan angka saja, 10 digit.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="invalid-select">Pilihan salah</label>
+            <select class="tp-input" id="invalid-select" aria-invalid="true" aria-describedby="invalid-select-error">
+              <option>Pilih metode</option>
+            </select>
+            <p class="tp-error" id="invalid-select-error">Pilih salah satu.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="readonly">Hanya baca</label>
+            <input class="tp-input" id="readonly" value="PLG-0118" readonly />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="disabled">Mati</label>
+            <input class="tp-input" id="disabled" value="Belum tersedia" disabled />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="select">Pilihan</label>
+            <select class="tp-input" id="select">
+              <option>Transfer bank ke rekening virtual atas nama toko</option>
+              <option>Tunai</option>
+            </select>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="file">Berkas</label>
+            <input class="tp-input" id="file" type="file" />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="date">Tanggal</label>
+            <input class="tp-input" id="date" type="date" value="2026-12-23" />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="number">Jumlah</label>
+            <input class="tp-input" id="number" type="number" value="12" />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="note">Catatan</label>
+            <textarea class="tp-input" id="note" rows="3">Barang diambil sendiri.</textarea>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="multiple">Pilih beberapa</label>
+            <select class="tp-input" id="multiple" multiple size="3">
+              <option selected>Beras</option>
+              <option>Minyak goreng</option>
+              <option>Gula</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan">
+        <div class="tp-alert tp-tone-info"><strong>Info.</strong> Nota baru dikirim setiap pukul 08.00.</div>
+        <div class="tp-alert tp-tone-ok"><strong>Terkirim.</strong> Salinan sudah sampai di pelanggan.</div>
+        <div class="tp-alert tp-tone-warn"><strong>Perhatian.</strong> Nota ini jatuh tempo besok.</div>
+        <div class="tp-alert tp-tone-danger" role="alert"><strong>Gagal dikirim.</strong> Alamat keuangan.pusat@tokosinarabadisejahtera.co.id ditolak. <a class="underline" href="#isian">Perbaiki alamat</a></div>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Label status</h2>
+        <p class="mt-4 flex flex-wrap gap-2">
+          <span class="tp-badge">Draf</span>
+          <span class="tp-badge tp-tone-info">Baru</span>
+          <span class="tp-badge tp-tone-ok">Lunas</span>
+          <span class="tp-badge tp-tone-warn">Menunggu</span>
+          <span class="tp-badge tp-tone-danger">Gagal</span>
+        </p>
+        <hr class="tp-crease my-6" />
+        <p class="flex flex-wrap justify-between"><span>Subtotal</span><span>Rp1.070.000</span></p>
+        <hr class="tp-perforation my-6" />
+        <p class="flex flex-wrap items-baseline justify-between"><strong>Total</strong><span class="tp-heading text-3xl">Rp1.250.000</span></p>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading mb-4 text-2xl">Lipatan</h2>
+        <details class="tp-fold" open>
+          <summary>Kapan salinan nota dikirim?</summary>
+          <p>Begitu pembayaran dicatat. Pelanggan menerimanya lewat email.</p>
+        </details>
+        <details class="tp-fold">
+          <summary>Apakah nota bisa diubah?</summary>
+          <p>Bisa, selama belum dibayar.</p>
+        </details>
+      </section>
+
+      <section class="tp-paper tp-torn px-3 pt-8 pb-10 sm:px-6 lg:col-span-2">
+        <h2 class="tp-heading px-4 text-2xl">Tabel</h2>
+        <div class="tp-table-scroll mt-4" tabindex="0" role="region" aria-label="Daftar nota">
+          <table class="tp-table min-w-140">
+            <thead>
+              <tr><th>Nota</th><th>Pelanggan</th><th>Status</th><th class="text-end">Jumlah</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>INV-2041</td><td>Ilham Baskara</td><td><span class="tp-badge tp-tone-ok">Lunas</span></td><td class="text-end">Rp1.250.000</td></tr>
+              <tr aria-selected="true"><td>INV-2042</td><td>Toko Sinar</td><td><span class="tp-badge tp-tone-warn">Menunggu</span></td><td class="text-end">Rp480.000</td></tr>
+              <tr><td>INV-2043</td><td>Rani Oktavia</td><td><span class="tp-badge tp-tone-danger">Gagal</span></td><td class="text-end">Rp3.915.500</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 gap-10 lg:col-span-2 lg:grid-cols-3" aria-label="Kertas berwarna">
+        <div class="tp-paper tp-stock-pink tp-torn px-[28px] py-10">
+          <h2 class="tp-heading text-2xl">Merah muda</h2>
+          <p class="tp-hint mt-1">Untuk satu hal yang mendesak.</p>
+          <label class="tp-choice"><input class="tp-check" type="checkbox" /> Ingatkan saya</label>
+          <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Kirim</button><a class="tp-btn tp-btn-ghost" href="#isian">Lihat</a></div>
+        </div>
+        <div class="tp-paper tp-stock-blue tp-torn px-[28px] py-10">
+          <h2 class="tp-heading text-2xl">Biru</h2>
+          <p class="tp-hint mt-1">Untuk informasi pendukung.</p>
+          <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Ingatkan saya</label>
+          <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Kirim</button><a class="tp-btn tp-btn-ghost" href="#isian">Lihat</a></div>
+        </div>
+        <div class="tp-paper tp-stock-yellow tp-torn px-[28px] py-10">
+          <h2 class="tp-heading text-2xl">Kuning</h2>
+          <p class="tp-hint mt-1">Untuk angka yang perlu diingat.</p>
+          <label class="tp-choice"><input class="tp-check" type="checkbox" /> Ingatkan saya</label>
+          <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Kirim</button><a class="tp-btn tp-btn-ghost" href="#isian">Lihat</a></div>
+        </div>
+      </section>
+    </main>
+    <script>
+      document.getElementById('mixed').indeterminate = true // only possible in JavaScript
+    </script>
+  </body>
+</html>

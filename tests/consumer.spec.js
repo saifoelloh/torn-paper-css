@@ -1,0 +1,59 @@
+// What a consumer's own Tailwind build does with the package.
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { expect, test } from '@playwright/test'
+
+function build(html, tailwind = '"tailwindcss"') {
+  const folder = test.info().outputPath('consumer')
+  mkdirSync(folder, { recursive: true })
+  writeFileSync(join(folder, 'index.html'), html)
+  writeFileSync(join(folder, 'in.css'), `@import ${tailwind} source("${folder}");\n@import "${resolve('src/index.css')}";`)
+  return execFileSync('npx', ['tailwindcss', '-i', join(folder, 'in.css')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+}
+
+const style = (page, selector, property, pseudo) =>
+  page.$eval(selector, (element, [property, pseudo]) => getComputedStyle(element, pseudo).getPropertyValue(property), [property, pseudo])
+
+test('utilities beat modifiers, and modifiers beat bases, in any class order', async ({ page }) => {
+  const html = `
+    <button id="padded" class="tp-btn px-8">a</button>
+    <button id="reversed" class="tp-btn-primary tp-btn">a</button>
+    <button id="off" class="tp-btn tp-btn-primary" disabled>a</button>
+    <div id="red" class="tp-paper-red-500 tp-paper tp-crumple-0">a<div id="nested" class="tp-paper">b</div></div>
+    <div id="edge" class="tp-paper md:tp-torn-b">a</div>
+    <a id="ghost" class="tp-btn tp-btn-ghost px-8">a</a>
+    <a id="aria-off" class="tp-btn tp-btn-danger" aria-disabled="true">a</a>
+    <div id="hex" class="tp-paper tp-paper-[#ff0000]">a</div>
+    <button id="green" class="tp-btn tp-paper-[#00ff00]">a</button>
+    <div class="tp-alert tp-tone-danger"><span id="badge" class="tp-badge">a</span></div>
+    <select id="select" class="tp-input" aria-invalid="true"></select>
+    <div dir="rtl" lang="en"><select id="rtl" class="tp-input"></select></div>`
+  await page.setContent(`<style>${build(html)}</style>${html}`)
+  const plain = await style(page, '#nested', 'background-color', '::after')
+
+  expect(await style(page, '#padded', 'padding-left')).toBe('32px')
+  expect(await style(page, '#reversed', 'background-color', '::after')).toBe('rgb(18, 74, 168)')
+  expect(await style(page, '#ghost', 'padding-left')).toBe('32px')
+  expect(await style(page, '#off', 'background-color', '::after')).toBe('rgb(226, 231, 230)')
+  expect(await style(page, '#aria-off', 'background-color', '::after')).toBe('rgb(226, 231, 230)')
+  expect(await style(page, '#badge', 'background-color')).toBe('rgb(226, 231, 230)') // not the tone of the alert
+  expect(await style(page, '#hex', 'background-color', '::after')).toBe('rgb(255, 0, 0)')
+  expect(await style(page, '#green', 'background-color', '::after')).toBe('rgb(0, 255, 0)')
+  expect(await style(page, '#select', '--tp-arrow')).toBe(await style(page, '#rtl', '--tp-arrow')) // an invalid select keeps its arrow
+  expect(await style(page, '#rtl', '--tp-end')).toBe('left')
+  expect(await style(page, '#red', 'background-color', '::after')).not.toBe(plain)
+  expect(plain).toBe('rgb(244, 246, 246)') // a nested paper does not inherit the red
+  expect(await style(page, '#edge', '--tp-cut-b')).toBe('1')
+  await page.setViewportSize({ width: 500, height: 500 })
+  expect(await style(page, '#edge', '--tp-cut-b')).toBe('0')
+})
+
+test('works with a Tailwind prefix and leaves unused components out', async ({ page }) => {
+  const html = '<b class="tw:tp-badge">a</b><div id="tear" class="tw:tp-paper tw:tp-torn-b tw:tp-torn-4">a</div>'
+  const css = build(html, '"tailwindcss" prefix(tw)')
+  await page.setContent(`<style>${css}</style>${html}`)
+  expect(await style(page, '#tear', 'background-size', '::after')).toMatch(/^auto 16px/)
+  expect(css).toContain('.tw\\:tp-badge')
+  expect(css).not.toContain('tp-table')
+})

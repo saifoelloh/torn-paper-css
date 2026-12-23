@@ -1,0 +1,88 @@
+/* <details>. Opening it tears a hole in the sheet with the answer underneath. */
+@utility tp-fold {
+  @layer tp.base {
+    > summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 3.25rem;
+      padding: 8px 4px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      list-style: none;
+      box-shadow:
+        0 1px rgb(var(--tp-shadow) / 0.34),
+        0 2px rgb(255 255 255 / var(--tp-crease-light));
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      /* a folded corner that flips over when opened */
+      &::after {
+        content: "";
+        flex: none;
+        width: 1.125rem;
+        height: 1.125rem;
+        background: linear-gradient(135deg, currentColor 50%, #0000 50%);
+        rotate: 225deg;
+        translate: 0 -0.2rem;
+      }
+
+      &:hover {
+        text-decoration: underline 2px;
+        text-underline-offset: 0.35em;
+      }
+
+      &:focus-visible {
+        outline: 3px solid var(--tp-focus, var(--tp-color-action));
+        outline-offset: 3px;
+      }
+    }
+
+    &[open] > summary {
+      box-shadow: none;
+
+      &::after {
+        rotate: 45deg;
+        translate: 0 0.2rem;
+      }
+    }
+
+    > :where(:not(summary)) {
+      --tp-link: var(--tp-color-action);
+      --tp-focus: var(--tp-color-action);
+      --tp-muted: var(--tp-color-muted);
+
+      margin-bottom: 0.75rem;
+      padding: 22px;
+      color: var(--tp-color-ink);
+      background-color: var(--tp-color-tray);
+      background-image:
+        var(--tp-hole-lips),
+        linear-gradient(rgb(var(--tp-shadow) / 0.34), rgb(var(--tp-shadow) / 0) 16px),
+        linear-gradient(color-mix(in srgb, var(--tp-color-tray) 75%, transparent) 0 0),
+        var(--tp-image-crumple);
+      background-repeat: var(--tp-edge-repeat), no-repeat, repeat, repeat;
+      background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0, 0 0;
+      background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
+      mask-image: var(--tp-scrap-mask);
+      mask-repeat: repeat, var(--tp-edge-repeat);
+      mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
+      mask-composite: subtract, add, add, add;
+      clip-path: inset(1.5px);
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      border-bottom: 1px solid;
+
+      > :where(:not(summary)) {
+        background-image: none;
+        mask-image: none;
+        clip-path: none;
+      }
+    }
+  }
+}

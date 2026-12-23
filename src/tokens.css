@@ -1,0 +1,97 @@
+/*
+ * Runtime tokens live on :root as --tp-color-*, so dark mode and consumers can change them.
+ * `@theme inline` only aliases them, which is what creates bg-tp-ink, text-tp-muted and so on.
+ */
+@layer theme {
+  :root,
+  :host {
+    --tp-color-ground: #d3dad8;
+    --tp-color-sheet: #f4f6f6;
+    --tp-color-tray: #e2e7e6;
+    --tp-color-field: #ffffff;
+    --tp-color-scrap: #ffffff;
+    --tp-color-ink: #1a2036;
+    --tp-color-muted: #2b3348;
+    --tp-color-placeholder: #5c6579;
+    --tp-color-line: #6b7388;
+    --tp-color-action: #124aa8;
+    --tp-color-on-action: #ffffff;
+    --tp-color-danger: #9a220a;
+    --tp-color-info-tint: #d2e3f8;
+    --tp-color-ok-tint: #d3eacb;
+    --tp-color-warn-tint: #ffeda6;
+    --tp-color-danger-tint: #fbd8ce;
+    --tp-color-error: #a3260c; /* the paper under a wrong answer, in both modes */
+    --tp-color-on-error: #ffffff;
+    --tp-color-head: #1a2036;
+    --tp-color-on-head: #ffffff;
+    --tp-crease-light: 0.7;
+    --tp-color-scheme: light;
+    --tp-none: linear-gradient(#0000 0 0);
+    --tp-shadow: 26 32 54; /* rgb channels */
+    --tp-font-display: "Archivo Variable", "Archivo", "Arial Narrow", Arial, sans-serif;
+    --tp-font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+    --tp-image-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E");
+    --tp-image-dot: radial-gradient(circle, #fff 0 4px, #0000 4.5px);
+    --tp-image-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%231a2036' stroke-width='2'/%3E%3C/svg%3E");
+    --tp-crumple-ground: 36%;
+    --tp-crumple-sheet: 35%;
+    --tp-crumple-action: 60%;
+    --tp-crumple-pressed: 90%;
+    --tp-image-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M0 5C8 1 13 1 20 4.5S33 7.5 41 4 55 1 62 4.5 74 7.5 82 4 97 .5 103 4s11 3 17 1' fill='none' stroke='%239a220a' stroke-width='2'/%3E%3C/svg%3E");
+
+    /* Small torn edges, in the order top, bottom, left, right, cut out of a solid. */
+    --tp-scrap-mask: linear-gradient(#000 0 0), var(--tp-image-scrap-tear-t), var(--tp-image-scrap-tear-b), var(--tp-image-scrap-tear-l), var(--tp-image-scrap-tear-r);
+    --tp-scrap-lips: var(--tp-image-scrap-lip-t), var(--tp-image-scrap-lip-b), var(--tp-image-scrap-lip-l), var(--tp-image-scrap-lip-r);
+    --tp-hole-lips: var(--tp-image-hole-t), var(--tp-image-hole-b), var(--tp-image-hole-l), var(--tp-image-hole-r);
+    --tp-edge-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+
+    @variant dark {
+      @media not print {
+        --tp-color-ground: #1f252f;
+        --tp-color-sheet: #333b49;
+        --tp-color-tray: #272d38;
+        --tp-color-field: #181c24;
+        --tp-color-scrap: #4a5468;
+        --tp-color-ink: #f2f4f4;
+        --tp-color-muted: #b4bcc9;
+        --tp-color-placeholder: #98a1b1;
+        --tp-color-line: #8791a3;
+        --tp-color-action: #94c0ff;
+        --tp-color-on-action: #1a2036;
+        --tp-color-danger: #ffaa96;
+        --tp-color-info-tint: #1d3b66;
+        --tp-color-ok-tint: #24472a;
+        --tp-color-warn-tint: #4d3c08;
+        --tp-color-danger-tint: #5e2014;
+        --tp-color-head: #181c24;
+        --tp-color-on-head: #f2f4f4;
+        --tp-crease-light: 0.12;
+        --tp-color-scheme: dark;
+        --tp-shadow: 0 0 0;
+        --tp-image-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%231a2036' stroke-width='2.5'/%3E%3C/svg%3E");
+        --tp-image-dot: radial-gradient(circle, #1a2036 0 4px, #0000 4.5px);
+        --tp-image-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23f2f4f4' stroke-width='2'/%3E%3C/svg%3E");
+        --tp-crumple-ground: 90%; /* folds are only visible on dark paper when they are strong */
+        --tp-crumple-sheet: 75%;
+        --tp-crumple-action: 45%;
+        --tp-crumple-pressed: 55%; /* more would swallow the dark label */
+        --tp-image-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M0 5C8 1 13 1 20 4.5S33 7.5 41 4 55 1 62 4.5 74 7.5 82 4 97 .5 103 4s11 3 17 1' fill='none' stroke='%23ffaa96' stroke-width='2'/%3E%3C/svg%3E");
+      }
+    }
+  }
+}
+
+@theme inline {
+  --color-tp-ground: var(--tp-color-ground);
+  --color-tp-sheet: var(--tp-color-sheet);
+  --color-tp-tray: var(--tp-color-tray);
+  --color-tp-field: var(--tp-color-field);
+  --color-tp-ink: var(--tp-color-ink);
+  --color-tp-muted: var(--tp-color-muted);
+  --color-tp-line: var(--tp-color-line);
+  --color-tp-action: var(--tp-color-action);
+  --color-tp-danger: var(--tp-color-danger);
+  --font-tp-display: var(--tp-font-display);
+  --font-tp-body: var(--tp-font-body);
+}

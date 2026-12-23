@@ -1,0 +1,33 @@
+/* A small scrap with a status word. */
+@utility tp-badge {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-tray);
+
+    display: inline-block;
+    max-width: 100%;
+    padding: 7px 16px 9px; /* the bottom edge shows more fibre */
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--tp-color-ink);
+    background-color: var(--tp-paper);
+    background-image: var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-paper) 65%, transparent) 0 0), var(--tp-image-crumple);
+    background-repeat: var(--tp-edge-repeat), repeat, repeat;
+    background-position: 0 0, 0 100%, 0 40px, 100% 40px, 0 0, 0 0;
+    background-size: auto 12px, auto 12px, 12px auto, 12px auto, auto, 260px; /* a small scrap has small tears */
+    background-blend-mode: normal, normal, normal, normal, normal, multiply;
+    mask-image: var(--tp-scrap-mask);
+    mask-repeat: repeat, var(--tp-edge-repeat);
+    mask-position: 0 0, 0 0, 0 100%, 0 40px, 100% 40px;
+    mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto;
+    mask-composite: subtract, add, add, add;
+    clip-path: inset(1px); /* less than elsewhere: its tears are smaller */
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      border: 1px solid;
+      background-image: none;
+      mask-image: none;
+      clip-path: none;
+    }
+  }
+}

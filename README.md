@@ -1,0 +1,200 @@
+# thorn-paper-css
+
+A design system for Tailwind CSS v4 made of crumpled, torn paper. It is only CSS, so the same classes work in React, Vue, Svelte and plain HTML.
+
+Two rules explain every component:
+
+- **What you press is a scrap.** Buttons, badges and alerts are torn on every side and lie on top of the sheet. Pressing a button crumples it.
+- **What you fill in is a hole.** Inputs, checkboxes and open accordions are torn into the sheet, with smoother paper underneath.
+
+## Install
+
+```css
+/* your main CSS file */
+@import "tailwindcss";
+@import "thorn-paper-css";
+```
+
+Requires Tailwind CSS 4. Import the package after Tailwind, and without `layer(...)`.
+
+The fonts are [Archivo](https://fonts.google.com/specimen/Archivo) (with its width axis) and [Atkinson Hyperlegible Next](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next). Load them yourself, for example from `@fontsource-variable`, or let the system fallbacks apply.
+
+## Start
+
+```html
+<body class="tp-ground">
+  <section class="tp-paper tp-torn p-8">
+    <h2 class="tp-heading text-2xl">New customer</h2>
+
+    <div class="tp-field mt-4">
+      <label class="tp-label" for="name">Name</label>
+      <input class="tp-input" id="name" />
+    </div>
+
+    <label class="tp-choice mt-2">
+      <input class="tp-check" type="checkbox" /> Send a copy by email
+    </label>
+
+    <button class="tp-btn tp-btn-primary mt-6">Save customer</button>
+  </section>
+</body>
+```
+
+In React, write `className` and `htmlFor`. Nothing else changes.
+
+`demo/components.html` shows every component in every state. Copy from there.
+
+## How the names work
+
+| Pattern | Meaning | Example |
+| --- | --- | --- |
+| `tp-<name>` | One component. Always needed. | `tp-btn`, `tp-paper`, `tp-input` |
+| `tp-<name>-<variant>` | A variant. Goes **next to** the component, never alone. | `tp-btn tp-btn-primary` |
+| `tp-tone-<status>` | A status colour for a badge or alert. | `tp-badge tp-tone-ok` |
+| `tp-paper-<colour>` | A paper colour, for sheets, buttons, badges and alerts. | `tp-btn tp-paper-emerald-200` |
+
+States are not classes. They come from HTML, so what people see and what a screen reader says cannot differ:
+
+| State | Write |
+| --- | --- |
+| Invalid | `aria-invalid="true"`, or let the browser's own validation set it |
+| Disabled | `disabled`; on a link `aria-disabled="true"`, without `href` |
+| Read-only | `readonly` |
+| Chosen row | `aria-selected="true"` on the `<tr>` |
+| Open accordion | `open` on the `<details>` |
+
+The order of the classes never matters, variants such as `md:` and `hover:` work, and your own utilities always win: `tp-btn px-10` has the padding you asked for.
+
+## Paper
+
+| Class | What it does |
+| --- | --- |
+| `tp-ground` | The crumpled page. Put it on `<body>`. |
+| `tp-paper` | A sheet. Add your own padding, at least as large as the tear. |
+| `tp-torn` | Tears all edges. Like `border`, it takes sides: `tp-torn-x`, `-y`, `-t`, `-r`, `-b`, `-l`. |
+| `tp-torn-5`, `tp-torn-[24px]` | How deep the tear is, next to one of the classes above. The default is 18px. |
+| `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text. |
+| `tp-stock-pink`, `tp-stock-blue`, `tp-stock-yellow` | Coloured sheets, with a text colour that stays readable. |
+| `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. You choose the text colour. |
+| `tp-rip` | With `tp-paper`: the page itself torn open across the full width. Use one per page. |
+
+Change the colour of paper with `tp-paper-*`, not with `bg-*`. A background would show as a rectangle behind the torn edge.
+
+## Components
+
+| Class | Notes |
+| --- | --- |
+| `tp-heading` | Display type. Set the size with `text-*`. |
+| `tp-btn` | Variants: `-primary`, `-danger`, `-ghost`. Works on `<button>` and `<a>`. |
+| `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
+| `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
+| `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
+| `tp-check` | For checkboxes and radio buttons. |
+| `tp-badge`, `tp-alert` | Take a `tp-tone-info`, `-ok`, `-warn` or `-danger`. |
+| `tp-table` | Put it inside a `tp-paper`, and inside a `tp-table-scroll` if it can be wider than a phone. |
+| `tp-fold` | On `<details>`, with one element after the `<summary>`. |
+| `tp-dialog`, `tp-dialog-body` | See below. |
+| `tp-crease`, `tp-perforation` | Dividers for `<hr>`. A perforation comes before a part that can be detached, such as a total. |
+
+A field with an error. Put `tp-error` directly after the control, so that the tear continues from it:
+
+```html
+<div class="tp-field">
+  <label class="tp-label" for="account">Account number</label>
+  <input class="tp-input" id="account" aria-invalid="true" aria-describedby="account-error" />
+  <p class="tp-error" id="account-error">Use digits only, 10 in total.</p>
+</div>
+```
+
+A table that scrolls on a phone. The `tabindex`, `role` and `aria-label` let people scroll it with the keyboard and know what it is:
+
+```html
+<div class="tp-table-scroll" tabindex="0" role="region" aria-label="Invoices">
+  <table class="tp-table min-w-140">…</table>
+</div>
+```
+
+A dialog. The torn edge stays still while long content scrolls, and focus starts on the safe choice:
+
+```html
+<dialog class="tp-dialog" aria-labelledby="title">
+  <div class="tp-paper tp-torn p-8">
+    <div class="tp-dialog-body">
+      <h2 class="tp-heading text-2xl" id="title">Delete this invoice?</h2>
+      <form method="dialog">
+        <button class="tp-btn tp-btn-danger">Delete invoice</button>
+        <button class="tp-btn" autofocus>Cancel</button>
+      </form>
+    </div>
+  </div>
+</dialog>
+```
+
+## Colours and dark mode
+
+Every colour is a CSS variable that you can override:
+
+```css
+:root {
+  --tp-color-action: #7a1fa2;
+}
+```
+
+They are also Tailwind colours: `text-tp-muted`, `bg-tp-tray`, `border-tp-line`.
+
+Dark mode follows your Tailwind `dark` variant: the system setting by default, or a class if you redefined the variant. In that case the class must be on `<html>`.
+
+Folds make paper darker in places. `text-tp-action` and `text-tp-danger` are readable on `tp-paper`, but not on `tp-ground` or `tp-alert`. Use the normal text colour or `text-tp-muted` there.
+
+## Accessibility
+
+What the library takes care of, tested in light and dark:
+
+- Text has a contrast of at least 4.5:1 (large text 3:1), measured on the folds and not only on the flat colour.
+- Buttons, fields, choices and accordions are at least 44px high.
+- Focus is visible on every control in Chromium, Firefox and WebKit.
+- The page does not scroll sideways at 320px, with text at 200%, or with a long email address in it.
+- With forced colours, increased contrast or print, the paper becomes plain with a simple border.
+- With reduced motion, buttons do not move.
+
+What is up to you:
+
+- Say the status in words. The four tones look alike without colour, so write "**Failed.** Check the address" and not only a red strip.
+- Connect hints and errors to their control with `aria-describedby`.
+- Use `readonly` for a value that people need to read, and `disabled` only for what is not available yet. Disabled fields are faded.
+- Give a button that shows only an icon an `aria-label`.
+- On phones, give a sheet its side padding in px, such as `px-[28px]`. Padding in rem grows with the text and leaves little room for the words at 200%.
+
+## Good to know
+
+- Buttons and inputs are 52px high, so the torn edge stays clear of the text. If you make them smaller, check long labels.
+- Use `<button>`, not `<input type="submit">`. An input has no pseudo-elements, so it cannot carry the paper of a button.
+- When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
+- The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.
+- `@import "tailwindcss" important` is not supported, because it reverses the order in which these styles apply.
+
+## Develop
+
+```sh
+npm install
+npx playwright install chromium firefox webkit
+npm run dev      # the demo; /demo/components.html is the catalogue; add ?theme=dark or ?theme=light
+npm test         # builds, then tests in three browser engines
+npm run assets   # redraws the paper after a change in scripts/build-assets.mjs
+```
+
+| Where | What |
+| --- | --- |
+| `src/tokens.css` | Colours, fonts, crumple strengths and the shared torn edges |
+| `src/paper.css` | Ground, sheets, tears and stocks |
+| `src/components/` | One file per component |
+| `src/assets.css` | Generated images. Do not edit. |
+| `demo/components.html` | The catalogue. The tests read it, so add new components and states here. |
+
+Inside a component, the variables have the same names everywhere: `--tp-paper` and `--tp-ink` for the colours, `--tp-crumple` and `--tp-lift` for the material, `--tp-mark` for an icon and `--tp-shift` to start the tear at another place. `docs/decisions.md` explains why things are built this way.
+
+The screenshots that the tests compare with are not in the repository, because they are large and differ per system. Create them once, before your first change, with `npm test -- --update-snapshots`.
+
+## Licence
+
+[MIT](LICENSE)

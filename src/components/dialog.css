@@ -1,0 +1,27 @@
+/* Only places the paper; the tp-paper inside it is what you see. */
+@utility tp-dialog {
+  @layer tp.base {
+    width: min(32rem, 100% - 2rem);
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    color: var(--tp-color-ink);
+    background: none;
+    border: 0;
+
+    &::backdrop {
+      background: rgb(26 32 54 / 0.62);
+    }
+  }
+}
+
+/* The scrolling part, so the torn edge stays put while long content moves. */
+@utility tp-dialog-body {
+  @layer tp.base {
+    max-height: calc(100dvh - 8rem);
+    margin: -6px;
+    padding: 6px; /* room for focus rings, which scroll containers clip */
+    overflow-y: auto;
+  }
+}

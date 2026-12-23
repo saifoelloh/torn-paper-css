@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+@import "../src/index.css";
+
+/* ?theme=dark in the demo URL sets data-theme on <html>; without it the system setting decides. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme="light"] *, [data-theme="light"]) {
+      @slot;
+    }
+  }
+  &:is([data-theme="dark"] *, [data-theme="dark"]) {
+    @slot;
+  }
+}

@@ -1,0 +1,69 @@
+# Decisions
+
+Why the library is built this way, and what was tried first.
+
+## The texture is generated
+
+Crumpled paper is drawn by `scripts/build-assets.mjs` as a height map that is lit from the top left. SVG noise looked like plaster, and shading each facet separately looked like peeling paint. The photo used as a reference is licensed stock, so it is not part of the project.
+
+## Folds only darken
+
+The texture is applied with `multiply`. A texture that also lightens the paper brought white text on pink down to 3.0:1. When folds only darken, light text never drops below the contrast of the flat colour, and only dark text has to be measured.
+
+## Contrast is measured on pixels
+
+A crumpled sheet has no single background colour, so `tests/contrast.js` hides the text, takes a screenshot and compares each text colour with the worst spot behind it. This is why links on the ground and in alerts use the ink colour instead of blue.
+
+## The ground carries the texture twice
+
+One tile repeats visibly at 1920px. The same image is laid over itself at 900px and at 1370px, two sizes that do not line up, at no extra download.
+
+## Components are paper too
+
+The first version kept buttons and inputs clean and put the effect on the page behind them. It looked like an ordinary website with a paper background. The rule is now: what you press is a scrap, what you fill in is a hole.
+
+## Torn fibre is slightly see-through
+
+Pure white edges looked like chalk outlines in dark mode. At 74% white the fibre takes the tint of its paper: white on white, pale blue on blue, grey on dark.
+
+## States look different, not only tinted
+
+People took an empty field for a filled one, tried to type in read-only fields and missed the file button. So a placeholder has its own lighter colour, a read-only value is printed on the sheet above a dotted line, a disabled control is faded as a whole, and the file button is a scrap. An invalid checkbox gets a thick rim, because a pink tint disappears without colour.
+
+## An error is a tear, not a label
+
+The first error message was a small pink slip under the field. It was flat, looked like any other website and got lost on coloured paper. Now the sheet is torn open further below the field, down to red paper that carries the message in white. It uses the same red in light and dark mode, and works on every sheet because it brings its own paper.
+
+## Screens at 125% and 150%
+
+At fractional screen scales Chrome blends the first row of a repeated image into its last row. For a torn strip that is the opaque outside edge, so a thin line ran across buttons and sheets. The strips now have an empty outer rim, which the same `clip-path` cuts off.
+
+## The table fade follows the scroll position
+
+A fixed fade on the right also covered the last column, often the amounts, after scrolling to the end. The fade is now driven by the scroll position and disappears at the end. Browsers without scroll-driven animations show no fade; the cut-off column is the hint there.
+
+## Padding is in px
+
+The depth of a tear is in px, so the padding that keeps text clear of it is too. With padding in rem, text at 200% left so little room on a phone that words broke in the middle. Heights and font sizes stay in rem and grow with the text.
+
+## No `filter`
+
+A `drop-shadow` filter would follow the torn edge, but it breaks `position: fixed` inside the paper and is costly to paint. The shadow is a `box-shadow` on a slightly smaller box instead.
+
+## Nested cascade layers
+
+Bases are in `@layer tp.base` and modifiers in `@layer tp`, inside each `@utility`. Tailwind sorts plain utilities by property, so without this `tp-btn px-8` or `tp-btn-primary` would sometimes lose to the base.
+
+## What Safari does differently
+
+- It ignores masks on `<thead>` and `<tr>`. The table head is painted per cell.
+- A mask always cuts off the outline. Focus on inputs is a frame inside the torn shape, and a focused checkbox drops its mask.
+- On a rotated sheet the edges of the mask layers left a bright hairline around the box. Ending the solid mask layer 1px early only made it fainter, and only in Chrome, so torn elements have a `clip-path` that cuts off the outermost pixels.
+
+All three were found by looking at WebKit renders. `page.spec.js` and `focus.spec.js` now cover the first two, and the page screenshots the third.
+
+## One set of variable names
+
+Every component uses `--tp-paper`, `--tp-ink`, `--tp-crumple`, `--tp-lift` and `--tp-mark` for its own parts, and each base sets them again, so nested components do not inherit them. That is also why `tp-paper-*` colours a button as well as a sheet.
+
+The painting itself is repeated in each component. `@apply` inside `@utility` breaks when Tailwind has a prefix, and CSS has no other way to share a block of declarations.

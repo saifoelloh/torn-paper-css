@@ -1,0 +1,108 @@
+/* Checkbox and radio: a small hole; ticking it shows blue paper underneath. */
+@utility tp-check {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-field);
+    --tp-mark: var(--tp-none);
+    --tp-shape: var(--tp-image-check);
+    --tp-rim: var(--tp-image-check-rim);
+
+    appearance: none;
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    margin-block: -0.125rem; /* sits on a 1.5rem line of text */
+    border: 0;
+    border-radius: 0;
+    background-color: var(--tp-paper);
+    background-image:
+      var(--tp-rim), var(--tp-mark),
+      linear-gradient(rgb(var(--tp-shadow) / 0.24), rgb(var(--tp-shadow) / 0) 50%),
+      linear-gradient(color-mix(in srgb, var(--tp-paper) 75%, transparent) 0 0),
+      var(--tp-image-crumple);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%, 1.25rem, auto, auto, 240px;
+    background-blend-mode: normal, normal, normal, normal, multiply;
+    cursor: pointer;
+    mask-image: var(--tp-shape);
+    mask-size: 100% 100%;
+
+    &[type="radio"] {
+      --tp-shape: var(--tp-image-radio);
+      --tp-rim: var(--tp-image-radio-rim);
+    }
+
+    &:checked {
+      --tp-paper: var(--tp-color-action);
+      --tp-mark: var(--tp-image-tick);
+
+      &[type="radio"] {
+        --tp-mark: var(--tp-image-dot);
+      }
+    }
+
+    &:indeterminate:not([type="radio"]) {
+      --tp-paper: var(--tp-color-action);
+      --tp-mark: linear-gradient(#0000 42%, var(--tp-color-on-action) 0 58%, #0000 0);
+    }
+
+    /* too small for a frame inside, so the mask gives way to an outline */
+    &:focus-visible {
+      mask-image: none;
+      outline: 3px solid var(--tp-focus, var(--tp-color-action));
+      outline-offset: 2px;
+
+      &[type="radio"] {
+        border-radius: 50%;
+      }
+    }
+
+    /* the thick rim says it without colour */
+    &:is([aria-invalid="true"], :user-invalid):not(:checked, :indeterminate) {
+      box-shadow: inset 0 0 0 5px var(--tp-color-danger);
+
+      &[type="radio"] {
+        border-radius: 50%;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active), print {
+      appearance: auto;
+      mask-image: none;
+    }
+
+    @media (prefers-contrast: more) and (forced-colors: none) {
+      border: 2px solid var(--tp-color-ink);
+      background-image: var(--tp-mark);
+      background-size: 1.25rem;
+      mask-image: none;
+
+      &[type="radio"] {
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+/* The label around a checkbox or radio button and its text: a row that is tall enough for a finger. */
+@utility tp-choice {
+  @layer tp.base {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 2.75rem;
+    padding-block: 0.625rem;
+    cursor: pointer;
+
+    &:has(:disabled) {
+      cursor: not-allowed;
+    }
+  }
+}

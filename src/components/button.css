@@ -1,0 +1,164 @@
+/* A scrap that lies on top of the sheet. Hovering lifts it, pressing crumples it. */
+@utility tp-btn {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-scrap);
+    --tp-ink: var(--tp-color-ink);
+    --tp-crumple: var(--tp-crumple-sheet);
+    --tp-lift: 1;
+    --tp-shift: 0px;
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-height: 3.25rem;
+    padding: 12px 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    color: var(--tp-ink);
+    cursor: pointer;
+
+    /* neighbours start elsewhere on the strip, so no two scraps are torn alike */
+    &:nth-child(even) {
+      --tp-shift: 137px;
+    }
+
+    &:nth-child(3n) {
+      --tp-shift: 71px;
+    }
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    &::before {
+      inset: 6px;
+      box-shadow:
+        0 1px 3px 2px rgb(var(--tp-shadow) / 0.34),
+        0 calc(5px * var(--tp-lift)) calc(9px * var(--tp-lift)) 1px rgb(var(--tp-shadow) / 0.36);
+    }
+
+    &::after {
+      inset: 0;
+      background-color: var(--tp-paper);
+      background-image:
+        var(--tp-scrap-lips),
+        linear-gradient(color-mix(in srgb, var(--tp-paper) calc(100% - var(--tp-crumple)), transparent) 0 0),
+        var(--tp-image-crumple);
+      background-repeat: var(--tp-edge-repeat), repeat, repeat;
+      background-position:
+        var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift),
+        0 0, var(--tp-shift) var(--tp-shift);
+      background-size: auto, auto, auto, auto, auto, 380px;
+      background-blend-mode: normal, normal, normal, normal, normal, multiply;
+      mask-image: var(--tp-scrap-mask);
+      mask-repeat: repeat, var(--tp-edge-repeat);
+      mask-position: 0 0, var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift);
+      mask-composite: subtract, add, add, add;
+      clip-path: inset(1.5px);
+    }
+
+    @variant hover {
+      --tp-lift: 2;
+    }
+
+    /* pressing it crumples it */
+    &:active {
+      --tp-lift: 0.2;
+      --tp-crumple: var(--tp-crumple-pressed);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: translate 120ms, rotate 120ms;
+
+      @variant hover {
+        translate: 0 -2px;
+        rotate: -0.6deg;
+      }
+
+      &:active {
+        translate: 0 1px;
+        rotate: 0deg;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--tp-focus, var(--tp-color-action));
+      outline-offset: 3px;
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      border: 2px solid;
+
+      &::before {
+        content: none;
+      }
+
+      &::after {
+        background-image: none;
+        mask-image: none;
+        clip-path: none;
+      }
+    }
+  }
+
+  @layer tp {
+    /* && outranks every variant, hover:tp-btn-danger included */
+    &&:is(:disabled, [aria-disabled="true"]) {
+      --tp-paper: var(--tp-color-tray);
+      --tp-ink: var(--tp-color-muted);
+      --tp-crumple: 15%;
+      cursor: not-allowed;
+      opacity: 0.6;
+      translate: none;
+      rotate: none;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+}
+
+@utility tp-btn-primary {
+  @layer tp {
+    --tp-paper: var(--tp-color-action);
+    --tp-ink: var(--tp-color-on-action);
+    --tp-crumple: var(--tp-crumple-action);
+  }
+}
+
+@utility tp-btn-danger {
+  @layer tp {
+    --tp-paper: var(--tp-color-danger);
+    --tp-ink: var(--tp-color-on-action);
+    --tp-crumple: var(--tp-crumple-action);
+  }
+}
+
+/* No paper of its own: ink on the sheet, underlined with one stroke. */
+@utility tp-btn-ghost {
+  @layer tp {
+    --tp-ink: var(--tp-link, var(--tp-color-action));
+    padding-inline: 8px;
+    text-decoration: underline 2px; /* straight: a wavy line means an error */
+    text-underline-offset: 0.35em;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+
+    &:hover {
+      text-decoration-thickness: 4px;
+    }
+  }
+}
