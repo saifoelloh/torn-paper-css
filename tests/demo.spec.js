@@ -17,14 +17,15 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await expect(field('Customer')).toBeFocused()
   await expect(field('Customer')).toHaveValue('') // not the example again
   await page.locator('#clear').click() // it says "Bring my text back" now
-  await expect(field('Customer')).toHaveValue('Harbour Cafe')
+  await expect(field('Customer')).toHaveValue('Riverside Hostel')
   await page.locator('#clear').click()
 
   await keyboard.type('mill')
   await press('ArrowDown', 'Enter')
   await expect(field('Customer')).toHaveValue('Mill Street Bakery')
   await expect(field('Email')).toHaveValue('hello@millstreet.example.com')
-  await page.locator('#clear').click()
+  await field('Customer').fill('')
+  await expect(field('Email')).toHaveValue('') // or the invoice would go to Mill Street
 
   await keyboard.type('Harbour Cafe')
   await expect(page.locator('#clear')).toHaveText('Clear the form') // the example cannot come back over it
@@ -45,7 +46,7 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await press(next)
   await keyboard.type('Olive oil')
   await press('Enter', 'Enter') // the second one, while it is saving, does nothing
-  await expect(toast).toContainText('INV-2048 saved and sent to Harbour Cafe.')
+  await expect(toast).toContainText('INV-2048 saved and sent to orders@harbour.example.com.')
   await expect(row).toHaveAttribute('aria-selected', 'true')
   await expect(row).toContainText('$12.50') // the comma was read as a point
   await expect(page.locator('#new [aria-invalid]')).toHaveCount(0)

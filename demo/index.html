@@ -32,6 +32,7 @@
           <h1 class="tp-heading max-w-[10ch] text-[clamp(2.75rem,8.4vw,6rem)]">Know who still owes you</h1>
           <p class="mt-5 max-w-md text-lg">Write an invoice in a minute, see what is late, and remind everybody with one button.</p>
           <p class="mt-3 max-w-md">Corner Grocer is not a real shop. It is an example for people who build websites with <a class="tp-link" href="./components.html">thorn-paper-css</a>. Press everything: nothing is stored or sent.</p>
+          <a class="tp-btn tp-btn-primary mt-7" href="#new">Write an invoice</a>
           <noscript><p class="mt-3 max-w-md font-bold">This demo needs JavaScript. The components do not.</p></noscript>
         </div>
         <article class="tp-paper tp-torn tp-crumple-60 rotate-[1.5deg] px-[28px] py-10" id="newest" aria-label="Newest invoice"></article>
@@ -57,7 +58,7 @@
           <div class="mt-6 grid gap-5 sm:grid-cols-2">
             <div class="tp-field">
               <label class="tp-label" for="customer">Customer</label>
-              <input class="tp-input" id="customer" name="customer" value="Harbour Cafe" maxlength="80" autocomplete="off" data-tp="combobox" aria-controls="customers" aria-required="true" aria-describedby="customer-error" />
+              <input class="tp-input" id="customer" name="customer" value="Riverside Hostel" maxlength="80" autocomplete="off" data-tp="combobox" aria-controls="customers" aria-required="true" aria-describedby="customer-error" />
               <p class="tp-error" id="customer-error" hidden></p>
               <div class="tp-paper tp-torn tp-popover p-[20px]" popover="manual">
                 <ul class="tp-menu" id="customers" aria-label="Customers"></ul>
@@ -67,7 +68,7 @@
             </div>
             <div class="tp-field">
               <label class="tp-label" for="email">Email</label>
-              <input class="tp-input" id="email" name="email" inputmode="email" autocapitalize="none" value="orders@harbour.example.com" maxlength="120" aria-required="true" aria-describedby="email-error" />
+              <input class="tp-input" id="email" name="email" inputmode="email" autocapitalize="none" value="desk@riverside.example.com" maxlength="120" aria-required="true" aria-describedby="email-error" />
               <p class="tp-error" id="email-error" hidden></p>
             </div>
             <div class="tp-field">
@@ -222,6 +223,7 @@
     <template id="receipt">
       <h2 class="tp-heading text-[min(1.5rem,10vw)] whitespace-nowrap" data-text="number"></h2>
       <p class="wrap-anywhere" data-text="who"></p>
+      <p class="wrap-anywhere" data-text="email"></p>
       <hr class="tp-crease my-4" />
       <dl class="grid gap-2 tabular-nums"></dl>
       <hr class="tp-perforation my-4" />

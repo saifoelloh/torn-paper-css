@@ -61,7 +61,7 @@ function copy(id, texts) {
 }
 
 function receipt(invoice) {
-  const { customer, sent, due, payment, remind, note } = invoice
+  const { customer, email, sent, due, payment, remind, note } = invoice
   const terms = {
     Paid: `Paid ${payment}.`,
     'Not sent': 'Not sent, because the email address is wrong.',
@@ -71,6 +71,7 @@ function receipt(invoice) {
   const part = copy('receipt', {
     number: nameOf(invoice),
     who: `${customer}, ${longDate(sent)}`,
+    email,
     total: money(totalOf(invoice)),
     terms: terms[statusOf(invoice)],
     note: note && `Note: ${note}`,
@@ -135,15 +136,11 @@ function writeList() {
   for (const tab of $('tabs').children) tab.querySelector('span').textContent = listOf(tab.id).length
 }
 
-/** The list under "Customer": everybody with an address that works. */
+/** Customer → the address of the newest invoice. */
+const addresses = () => new Map(invoices.toReversed().map(({ customer, email }) => [customer, email]))
+
 function writeCustomers() {
-  const emails = new Map(invoices.filter(({ failed }) => !failed).toReversed().map(({ customer, email }) => [customer, email]))
-  const options = [...emails].sort().map(([customer, email]) => {
-    const part = copy('customer-option', { customer, email })
-    part.firstElementChild.dataset.value = email
-    return part
-  })
-  $('customers').replaceChildren(...options)
+  $('customers').replaceChildren(...[...addresses()].sort().map(([customer, email]) => copy('customer-option', { customer, email })))
 }
 
 /** The message about the invoice that could not be sent. */
@@ -427,6 +424,7 @@ let cleared // what stood in the form, until people write in it again
 function keepCleared(fields) {
   cleared = fields
   $('clear').textContent = cleared ? 'Bring my text back' : 'Clear the form'
+  $('new-text').textContent = cleared ? 'The form is empty. The button at its end brings your text back.' : 'Fill in everything but the note.'
 }
 
 function clearForm() {
@@ -436,7 +434,6 @@ function clearForm() {
   $('number').defaultValue = nameOf({ number: nextNumber })
   $('new').reset()
   for (const field of $('new').querySelectorAll('[aria-invalid]')) tell(field, '')
-  $('new-text').textContent = 'Fill in everything but the note.'
 }
 
 $('clear').addEventListener('click', () => {
@@ -451,9 +448,13 @@ $('clear').addEventListener('click', () => {
   $('customer').focus()
 })
 $('new').addEventListener('input', () => keepCleared())
-$('customer').addEventListener('tp:select', ({ detail }) => {
-  $('email').value = detail
-  tell($('email'), '')
+// A customer brings the address along. Another name does not keep it, or the invoice would go to somebody else.
+$('customer').addEventListener('input', ({ target }) => {
+  const known = addresses()
+  const email = known.get(target.value.trim()) ?? ''
+  if (!email && ![...known.values()].includes($('email').value)) return // people wrote it themselves
+  $('email').value = email
+  tell($('email'), email && problem($('email')))
 })
 
 $('new').addEventListener('submit', (event) => {
@@ -475,7 +476,7 @@ $('new').addEventListener('submit', (event) => {
     invoices = [invoice, ...invoices]
     clearForm()
     show(invoice)
-    say(`${nameOf(invoice)} saved and sent to ${invoice.customer}.`)
+    say(`${nameOf(invoice)} saved and sent to ${invoice.email}.`)
   })
 })
 
