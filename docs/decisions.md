@@ -87,3 +87,7 @@ A second colour would mean something else on every paper and nothing without col
 ## Buttons on bright paper stay white
 
 In dark mode the dark scrap looked switched off on pink, blue and yellow. These papers keep their colour in dark mode, so the buttons on them do too.
+
+## `bg-*` does not colour a button
+
+The paper needs its colour twice, under the folds and in the veil that sets their strength, and CSS cannot read back a background. Hiding the rectangle would be worse: with `bg-blue-600 text-white` the text would be white on white without a visible cause. So it is the same rule as for sheets: `tp-paper-*`.

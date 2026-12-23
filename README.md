@@ -80,7 +80,7 @@ The order of the classes never matters, variants such as `md:` and `hover:` work
 | `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. You choose the text colour. |
 | `tp-rip` | With `tp-paper`: the page itself torn open across the full width. Use one per page. |
 
-Change the colour of paper with `tp-paper-*`, not with `bg-*`. A background would show as a rectangle behind the torn edge.
+Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `tp-btn tp-paper-emerald-200`. A background shows as a rectangle behind the torn edge.
 
 `tp-paper` and `tp-alert` work on an element with `popover`, and with `absolute`, `fixed` or `sticky`. They change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.
 
