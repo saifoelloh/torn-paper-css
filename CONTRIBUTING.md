@@ -4,12 +4,12 @@ Bug reports, fixes and new components are welcome. For a new component or a new 
 
 ## What fits
 
-A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. What people only look at is paper too: a sheet, print or a small scrap on it, folds, perforations. It must not look like something to press. The library is CSS. A script is only for what HTML and CSS cannot do. There is one, in `script/`; it stays optional, about 4 KB after gzip, and without a framework or a build step.
+A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. What people only look at is paper too: a sheet, print or a small scrap on it, folds, perforations. It must not look like something to press. The library is CSS. A script is only for what HTML and CSS cannot do. There is one, in `script/`; it stays optional, about 6 KB after gzip, and without a framework or a build step.
 
 Out of scope:
 
 - Charts, maps, data tables with filters, rich text and code editors.
-- An own date picker, or an own `<select>` for a few choices. The native one works better on phones and with screen readers.
+- A select list or date picker that replaces the native field, which works better on phones and with screen readers. The calendar and the list to search in are an addition to a field that also works without them.
 - Video, chat bubbles, device frames, mega menus, speed dials, confetti, 3D hover.
 - Rating, colour picker, QR code, tree view.
 - More button looks (dashed, soft, outline, glass) and many ready-made themes.
@@ -47,7 +47,7 @@ npm run assets       # redraws src/assets.css after a change in scripts/build-as
 | `src/paper.css` | Ground, sheets, tears and stocks |
 | `src/components/` | Component styles |
 | `script/manual.js` | The optional script, with its types in `manual.d.ts`. `index.js` only starts it. |
-| `script/combobox.js` | The part of the script for a list to search in |
+| `script/combobox.js`, `script/calendar.js` | Its two largest parts: a list to search in, and a calendar for date fields |
 | `src/assets.css` | Generated images. Do not edit. |
 | `demo/index.html`, `demo/app.js` | The demo: a small invoice app that works, without a server |
 | `demo/components.html` | The catalogue: the documentation of every component and its states. The tests read it. |
@@ -92,7 +92,7 @@ Done means:
 - Never set a class name: with a Tailwind prefix it is another one. Never remove an element that is not ours: React, Vue and Svelte fail on that.
 - Set attributes with `set()`, so that `stop()` can undo them.
 - Without the script nothing may be hidden or impossible. The README table says what is left.
-- If a new part does not fit in 4 KB, first ask whether HTML can do it.
+- If a new part adds more than a few hundred bytes, first ask whether HTML can do it.
 
 ## Tests
 

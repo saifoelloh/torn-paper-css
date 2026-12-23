@@ -845,10 +845,54 @@
         <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[12px] py-8 sm:px-[28px]" id="calendar">
           <div class="px-2">
             <h2 class="tp-heading text-2xl">Calendar</h2>
-            <p class="tp-prose mt-2">Only the look of a month, for the date script of your choice; the days here do nothing. For one date in a form <code>&lt;input type="date"&gt;</code> is better, above all on a phone. For a period, write <code>data-range</code> on every <code>&lt;td&gt;</code> of it.</p>
+            <p class="tp-prose mt-2">With the script, a month that writes the chosen day in a date field. The field stays the real one: people can type in it, it checks <code>min</code> and <code>max</code>, and the form sends it. Take it where people compare days: which weekday, which week, which period. For a date they know by heart, such as a birthday, a plain <code>&lt;input type="date"&gt;</code> is better, and on a phone the picker of the system is: add <code>pointer-coarse:hidden</code> to the button to leave only that one there.</p>
           </div>
           <div class="grid grid-cols-1 items-start gap-8 xl:grid-cols-2">
-            <div data-example="Month">
+            <div class="grid gap-8">
+              <div data-example="A day, from a field">
+                <div class="tp-field">
+                  <label class="tp-label" for="due">Due date</label>
+                  <div class="tp-input tp-input-group">
+                    <input id="due" name="due" type="date" min="2026-12-01" aria-describedby="due-hint" />
+                    <button class="tp-btn tp-btn-sm tp-btn-icon" type="button" popovertarget="due-days" aria-label="Choose the due date" hidden>▾</button>
+                  </div>
+                  <p class="tp-hint" id="due-hint">Not on a Sunday, and not on 25 December.</p>
+                </div>
+                <div class="tp-paper tp-torn tp-popover w-88 px-[18px] py-6" id="due-days" role="dialog" aria-label="Due date" popover>
+                  <table class="tp-calendar" data-tp="calendar" aria-controls="due" data-closed="7 2026-12-25">
+                    <caption>
+                      <div>
+                        <span data-tp="month" aria-live="polite"></span>
+                        <button class="tp-btn tp-btn-sm tp-btn-icon" type="button" data-tp="previous" aria-label="Previous month">‹</button>
+                        <button class="tp-btn tp-btn-sm tp-btn-icon" type="button" data-tp="next" aria-label="Next month">›</button>
+                      </div>
+                    </caption>
+                  </table>
+                </div>
+              </div>
+              <div data-example="A period, on the page">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div class="tp-field">
+                    <label class="tp-label" for="from">Invoices from</label>
+                    <input class="tp-input" id="from" name="from" type="date" value="2026-06-09" />
+                  </div>
+                  <div class="tp-field">
+                    <label class="tp-label" for="to">Up to and including</label>
+                    <input class="tp-input" id="to" name="to" type="date" value="2026-06-17" />
+                  </div>
+                </div>
+                <table class="tp-calendar mt-5" data-tp="calendar" aria-controls="from to" hidden>
+                  <caption>
+                    <div>
+                      <span data-tp="month" aria-live="polite"></span>
+                      <button class="tp-btn tp-btn-sm tp-btn-icon" type="button" data-tp="previous" aria-label="Previous month">‹</button>
+                      <button class="tp-btn tp-btn-sm tp-btn-icon" type="button" data-tp="next" aria-label="Next month">›</button>
+                    </div>
+                  </caption>
+                </table>
+              </div>
+            </div>
+            <div data-example="Only the look, for another date script">
               <table class="tp-calendar" aria-labelledby="month">
                 <caption>
                   <div>
@@ -866,24 +910,6 @@
                   <tr><td><button>14</button></td><td><button>15</button></td><td><button aria-pressed="true">16</button></td><td><button>17</button></td><td><button>18</button></td><td><button>19</button></td><td><button disabled>20</button></td></tr>
                   <tr><td><button>21</button></td><td><button>22</button></td><td><button aria-current="date">23</button></td><td><button>24</button></td><td><button disabled>25</button></td><td><button>26</button></td><td><button disabled>27</button></td></tr>
                   <tr><td><button>28</button></td><td><button>29</button></td><td><button>30</button></td><td><button>31</button></td><td></td><td></td><td></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div data-example="Period">
-              <table class="tp-calendar" aria-labelledby="range">
-                <caption>
-                  <div>
-                    <span id="range">December 2026, from 9 to 17</span>
-                    <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Previous month">‹</button>
-                    <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Next month">›</button>
-                  </div>
-                </caption>
-                <thead>
-                  <tr><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><button>7</button></td><td><button>8</button></td><td data-range="start"><button aria-pressed="true">9</button></td><td data-range="middle"><button aria-pressed="true">10</button></td><td data-range="middle"><button aria-pressed="true">11</button></td><td data-range="middle"><button aria-pressed="true">12</button></td><td data-range="middle"><button aria-pressed="true" disabled>13</button></td></tr>
-                  <tr><td data-range="middle"><button aria-pressed="true">14</button></td><td data-range="middle"><button aria-pressed="true">15</button></td><td data-range="middle"><button aria-pressed="true">16</button></td><td data-range="end"><button aria-pressed="true">17</button></td><td><button>18</button></td><td><button>19</button></td><td><button disabled>20</button></td></tr>
                 </tbody>
               </table>
             </div>

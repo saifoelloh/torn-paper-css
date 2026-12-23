@@ -26,5 +26,5 @@ Nothing has been released yet. This is what the first version will have.
 
 **Script**
 
-- An optional script without dependencies for tabs, menus, tooltips, sliders, carousels, lists to search in, closing alerts and toasts, and for dialogs in older browsers.
+- An optional script without dependencies for tabs, menus, tooltips, sliders, carousels, a list to search in, a calendar that writes a day or a period in date fields, closing alerts and toasts, and for dialogs in older browsers.
 - `thorn-paper-css/script/manual` for pages that a server renders.

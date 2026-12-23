@@ -156,5 +156,5 @@ export function combobox({ all, named, on, set, usable }) {
       if (target !== field) set(target, 'aria-expanded', 'false')
     }
   }
-  return [prepare, close]
+  return { prepare, undo: close }
 }

@@ -177,3 +177,19 @@ The script measures the field and places the list itself, in every browser. Anch
 "Only from the list" is not in the script. An attribute for it had to know when the app empties the list after a search, resets the form or sets a value. That was 90 bytes for what an app does in two lines, because most apps listen to `tp:select` anyway.
 
 "Nothing found" is CSS: the words show when no row is left. The number of results is the only thing the script writes in the page, so the sentence around it can be in any language.
+
+## The calendar writes in a native date field
+
+The field knows the date format of the reader, validates, and is what the form sends. So the calendar is an addition to it, and there is nothing to lose without the script. The two fields of a period also hold the state: when exactly one of them is filled, the next press completes the period. That is why the first press empties the end.
+
+A day is a number, midnight in UTC, from the field to the table and back. With local dates, a day becomes the one before it in half of the world. The script writes `valueAsNumber` and not `value`, because React puts its own `value` on a field and then ignores the event.
+
+It differs from the pattern of the ARIA Authoring Practices in three ways:
+
+- The table is a table and not a `grid`. A grid may hold only rows, and ours has the buttons for the month in its caption, where the holes and the perforation are. Every day is a button with its full date, so a screen reader can also walk through the table without the arrow keys.
+- A chosen day has `aria-pressed` on the button that has the focus, not `aria-selected` on the cell around it.
+- The arrow keys stop at `min` and `max`. They do stop on a closed day, or nobody would learn that it is closed.
+
+Two calendars beside one field would confuse. Chrome and Safari have a name for their button, Firefox has none: there it is cut off, and Tab still stops at it. Safari has no button and opens its calendar on every click, so the script stops that click, but only for a mouse. The styles look for `aria-haspopup`, which the script sets, so without the script the button of the browser stays. Space in the field opens ours.
+
+`step` was dropped: a closed day is a list of dates more often than a rhythm. Two months side by side and choosing a year from a list were left out; for a birthday people type.

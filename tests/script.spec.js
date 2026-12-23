@@ -43,7 +43,7 @@ const press = async (page, ...keys) => {
   for (const key of keys) await page.keyboard.press(key)
 }
 
-test('it loads without a DOM, and stays about 3 KB', async () => {
+test('it loads without a DOM, and stays about 6 KB', async () => {
   expect(typeof document).toBe('undefined')
   expect(Object.keys(await import('../script/index.js')).sort()).toEqual(['start', 'toast'])
   const { output } = await build({
@@ -51,7 +51,7 @@ test('it loads without a DOM, and stays about 3 KB', async () => {
     logLevel: 'error',
     build: { write: false, rolldownOptions: { input: 'script/index.js', preserveEntrySignatures: 'strict' } },
   })
-  expect(gzipSync(output[0].code).length).toBeLessThanOrEqual(3200)
+  expect(gzipSync(output[0].code).length).toBeLessThanOrEqual(6100)
 })
 
 for (const [dir, forward, back] of [['ltr', 'ArrowRight', 'ArrowLeft'], ['rtl', 'ArrowLeft', 'ArrowRight']]) {
@@ -239,7 +239,7 @@ test('a dialog opens and closes in a browser without command and commandfor', as
 
 test('what is added later works, start() twice is the same as once, and stop() undoes everything', async ({ page }) => {
   await open(page, '<div id="later"></div>', { script: false })
-  const html = `${tabs('b')}<input type="range" data-tp="slider" style="--tp-value: 10%;" value="60" aria-label="x" /><button data-tp="dismiss">✕</button>`
+  const html = `${tabs('b')}<input type="range" data-tp="slider" style="--tp-value: 10%;" value="60" aria-label="x" /><button data-tp="dismiss">✕</button>${dateField('2026-12-16')}`
   await page.$eval('#later', (element, html) => (element.innerHTML = html), html)
   const before = await page.$eval('#later', (element) => element.innerHTML)
   await page.$eval('#later', (element) => element.replaceChildren())
@@ -259,8 +259,8 @@ test('what is added later works, start() twice is the same as once, and stop() u
   expect(await page.$eval('#later', (element) => element.innerHTML)).toBe(before)
 })
 
-test('axe finds nothing in tabs, an open menu and a toast', async ({ page }) => {
-  await open(page, `${tabs()}${menu}${toasts('toasts')}`)
+test('axe finds nothing in tabs, an open menu, a toast and a calendar', async ({ page }) => {
+  await open(page, `${tabs()}${menu}${toasts('toasts')}${period}`)
   await page.locator('#button').press('Enter')
   await page.evaluate(() => tp.toast('Deleted', { tone: 'danger', action: { label: 'Undo', onClick() {} } }))
   await expect(page.locator('#actions')).toBeVisible()
@@ -411,4 +411,118 @@ test('combobox: stop() closes the list and undoes everything', async ({ page }) 
   await page.evaluate(() => tp.start()())
   await expect(sheet).toBeHidden()
   expect(await page.$eval('form', (form) => form.outerHTML)).toBe(before)
+})
+
+const calendar = (fields, attributes = '') => `
+  <table class="tp-calendar" data-tp="calendar" aria-controls="${fields}" ${attributes}>
+    <caption><div>
+      <span data-tp="month"></span>
+      <button type="button" data-tp="previous" aria-label="Previous month">‹</button>
+      <button type="button" data-tp="next" aria-label="Next month">›</button>
+    </div></caption>
+  </table>`
+const dateField = (value, attributes = '') => `
+  <form><label for="due">Due date</label><div class="tp-input tp-input-group">
+    <input id="due" name="due" type="date" value="${value}" min="2026-01-10" max="2028-02-29" />
+    <button class="tp-btn tp-btn-sm" type="button" id="button" popovertarget="days" aria-label="Choose a day" hidden>▾</button>
+  </div></form>
+  <div class="tp-paper tp-popover w-88 p-5" id="days" role="dialog" aria-label="Due date" popover>${calendar('due', attributes)}</div>`
+const period = `<label>From <input id="from" type="date" /></label><label>To <input id="to" type="date" /></label>${calendar('from to')}`
+const day = (page, name) => page.getByRole('button', { name, exact: true })
+/** Every event of a field, with what the form would send. React puts its own `value` on a field, and skips the event of a change that went through it. */
+const listen = (page) =>
+  page.evaluate(() => {
+    window.sent = []
+    for (const type of ['input', 'change']) document.addEventListener(type, ({ target }) => sent.push(`${type} ${target.id} ${target.value}`))
+    const { get } = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')
+    for (const field of document.querySelectorAll('input')) Object.defineProperty(field, 'value', { get, set: () => sent.push('set as React does') })
+  })
+
+for (const [dir, forward, back] of [['ltr', 'ArrowRight', 'ArrowLeft'], ['rtl', 'ArrowLeft', 'ArrowRight']]) {
+  test(`calendar by keyboard, ${dir}`, async ({ page }) => {
+    await open(page, dateField('2026-01-31', 'data-closed="7 2026-02-27"'), { dir })
+    await listen(page)
+    const focused = page.locator(':focus')
+    await page.locator('#button').focus()
+    await press(page, 'Enter')
+    await expect(focused).toHaveAccessibleName('Saturday, January 31, 2026')
+    await expect(focused).toHaveAttribute('aria-pressed', 'true')
+    for (const [key, name] of [
+      ['PageDown', 'Saturday, February 28, 2026'],
+      ['Home', 'Sunday, February 22, 2026'],
+      ['Enter', 'Sunday, February 22, 2026'], // closed
+      [forward, 'Monday, February 23, 2026'],
+      ['End', 'Saturday, February 28, 2026'],
+      [back, 'Friday, February 27, 2026'],
+      ['Enter', 'Friday, February 27, 2026'], // closed
+      [forward, 'Saturday, February 28, 2026'],
+      ['ArrowUp', 'Saturday, February 21, 2026'],
+      ['ArrowDown', 'Saturday, February 28, 2026'],
+      ['Shift+PageDown', 'Sunday, February 28, 2027'],
+      ['Shift+PageDown', 'Monday, February 28, 2028'],
+      [forward, 'Tuesday, February 29, 2028'],
+      ['PageDown', 'Tuesday, February 29, 2028'], // the last day that the field allows
+    ]) {
+      await press(page, key)
+      await expect(focused, key).toHaveAccessibleName(name)
+    }
+    await expect(page.locator('#days td [tabindex="0"]')).toHaveCount(1)
+    await expect(page.getByLabel('Next month')).toHaveAttribute('aria-disabled', 'true')
+    expect(await page.evaluate(() => sent)).toEqual([])
+    await press(page, 'Enter')
+    await expect(page.locator('#days')).toBeHidden()
+    await expect(page.locator('#button')).toBeFocused()
+    expect(await page.evaluate(() => sent)).toEqual(['input due 2028-02-29', 'change due 2028-02-29'])
+  })
+}
+
+test.describe('far from Greenwich', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' })
+  test('calendar by pointer: it opens at what is typed, and the calendar of the browser stays closed', async ({ page }) => {
+    await page.clock.setFixedTime('2026-12-24T07:30:00Z') // still the 23rd there
+    await open(page, dateField(''))
+    await page.locator('#button').click()
+    await expect(page.locator('[aria-current="date"]')).toHaveAccessibleName('Wednesday, December 23, 2026')
+    await press(page, 'Escape')
+    await page.locator('#due').fill('2026-03-08')
+    await page.locator('#due').click({ position: { x: 45, y: 20 } })
+    expect(await page.$eval('#due', (field) => CSS.supports('selector(:open)') && field.matches(':open'))).toBe(false)
+    await press(page, 'Space')
+    await expect(day(page, 'Sunday, March 8, 2026')).toBeFocused()
+    await press(page, 'Escape')
+    await page.locator('#button').click()
+    await page.getByLabel('Previous month').click()
+    await expect(page.getByRole('table', { name: 'February 2026' })).toBeVisible()
+    await page.getByLabel('Previous month').click()
+    await day(page, 'Friday, January 9, 2026').click({ force: true }) // before `min`
+    await expect(page.locator('#due')).toHaveValue('2026-03-08')
+    await day(page, 'Saturday, January 10, 2026').click()
+    await expect(page.locator('#due')).toHaveValue('2026-01-10')
+    await expect(page.locator('#days')).toBeHidden()
+    await expect(page.locator('#button')).toBeFocused() // Safari does not focus it on a click
+  })
+})
+
+test('calendar: a period in any order, on the page, in the language of the page', async ({ page }) => {
+  await page.clock.setFixedTime('2026-12-23T12:00:00Z')
+  await open(page, period, { script: false })
+  await page.evaluate(() => (document.documentElement.lang = 'de'))
+  await listen(page)
+  await start(page)
+  await expect(page.getByRole('columnheader')).toHaveText(['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'])
+  const ranges = () => page.$$eval('[data-range]', (cells) => cells.map((cell) => `${cell.textContent} ${cell.dataset.range} ${cell.firstChild.ariaPressed}`))
+  await day(page, 'Mittwoch, 16. Dezember 2026').click()
+  expect(await ranges()).toEqual([])
+  await day(page, 'Montag, 14. Dezember 2026').hover()
+  expect(await ranges()).toEqual(['14 start false', '15 middle false', '16 end true'])
+  await day(page, 'Montag, 14. Dezember 2026').click()
+  expect(await ranges()).toEqual(['14 start true', '15 middle true', '16 end true'])
+  await day(page, 'Freitag, 18. Dezember 2026').click()
+  expect(await page.evaluate(() => sent)).toEqual([
+    ...['input from 2026-12-16', 'change from 2026-12-16'],
+    ...['input from 2026-12-14', 'change from 2026-12-14', 'input to 2026-12-16', 'change to 2026-12-16'],
+    ...['input from 2026-12-18', 'change from 2026-12-18', 'input to ', 'change to '],
+  ])
+  await page.$eval('#from', (field) => (field.disabled = true))
+  await expect(page.locator('td button:not([aria-disabled])')).toHaveCount(0)
 })

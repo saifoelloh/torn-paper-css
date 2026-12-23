@@ -17,6 +17,20 @@
       outline: none;
     }
 
+    /* Beside our own button for a calendar, the one of the browser goes. The script sets aria-haspopup, so without it this one stays. */
+    & > input[type="date"]:has(~ button[aria-haspopup="dialog"]) {
+      &::-webkit-calendar-picker-indicator {
+        display: none;
+      }
+
+      /* Firefox has no name for it, so it is cut off, with as much room at the other side */
+      @supports (-moz-appearance: none) {
+        margin-inline: -32px;
+        padding-inline-start: 32px;
+        clip-path: inset(0 32px);
+      }
+    }
+
     & > span {
       display: flex;
       flex: none;

@@ -3,6 +3,7 @@
  * It listens on the document, so it does not matter when an element is added. It sets attributes, never a class, and
  * removes only its own toasts: a framework that finds one of its elements gone throws an error.
  */
+import { calendars } from './calendar.js'
 import { combobox } from './combobox.js'
 
 const usable = ':not(:disabled, [aria-disabled="true"])'
@@ -211,13 +212,11 @@ export function start(root = document) {
       for (const button of buttonsOf(carousel)) set(button, 'hidden', null)
     }
     all('[data-tp="toasts"]').forEach(open)
-    prepareComboboxes()
+    for (const part of parts) part.prepare()
   }
 
   // Before the handlers of the app, which may open a dialog or take the element away. Some of these events do not bubble.
   const on = (type, listener, target = root) => target.addEventListener(type, listener, { signal: listening.signal, capture: true })
-
-  const [prepareComboboxes, closeList] = combobox({ all, named, on, set, usable })
 
   on('click', (event) => {
     const button = event.target.closest('a, button')
@@ -229,7 +228,7 @@ export function start(root = document) {
       showTab(list, button)
     }
     closeMenu(button.closest('[data-tp="menu"]'), button)
-    if (tp === 'previous' || tp === 'next') turn(button, tp === 'next')
+    if ((tp === 'previous' || tp === 'next') && button.matches('[aria-controls]')) turn(button, tp === 'next')
     if (tp === 'dismiss' && !isInRegion(button)) dismiss(button)
     if (!('command' in HTMLButtonElement.prototype) && button.matches('[commandfor]')) command(event, button)
   })
@@ -251,18 +250,20 @@ export function start(root = document) {
   on('focusout', () => setTimeout(freeTips))
   on('hashchange', showTarget, window)
 
+  const parts = [combobox, calendars].map((part) => part({ root, all, named, on, set, usable, direction, isOpen }))
+
   const observer = new MutationObserver(prepare)
-  observer.observe(root, { subtree: true, childList: true, attributeFilter: ['data-tp', 'aria-selected', 'value', 'min', 'max'] })
+  observer.observe(root, { subtree: true, childList: true, attributeFilter: ['data-tp', 'aria-selected', 'value', 'min', 'max', 'disabled'] })
   prepare()
   showTarget()
 
   function stop() {
     running.delete(root)
-    closeList()
     listening.abort()
     observer.disconnect()
     sizes.disconnect()
     for (const { close } of toasts.values()) close()
+    for (const part of parts) part.undo()
     for (const element of all('*')) {
       sliders.get(element)?.()
       for (const [name, before] of Object.entries(changed.get(element) ?? {})) write(element, name, before)

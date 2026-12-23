@@ -10,7 +10,7 @@ for (const [theme, part] of ['light', 'dark'].flatMap((theme) => Array.from({ le
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width: 720, height: 320 }) // WebKit paints the whole window for every picture
     await page.goto(`${catalogue}?theme=${theme}`)
-    await page.locator('[data-tp=previous][aria-disabled=true]').waitFor() // the script switches it off a moment later
+    await page.locator('[data-tp=previous][aria-controls][aria-disabled=true]').waitFor() // the script switches it off a moment later
     await page.keyboard.press('Shift') // keyboard mode, so :focus-visible applies
     const weak = []
     const all = await controls(page, ':not(:disabled, a:not([href]))')

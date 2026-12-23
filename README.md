@@ -153,7 +153,7 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | `tp-avatar` | Around an `<img>`, or around two letters with `role="img"` and an `aria-label`. Set the size with `size-*`. |
 | `tp-kbd` | A key, on `<kbd>`. |
 | `tp-prose` | Around text from an editor. Put `tp-crumple-15` on the sheet. Components inside the text keep their own look. |
-| `tp-calendar` | On a `<table>` with a `<button>` per day. Only the look, for any date script. |
+| `tp-calendar` | On a `<table>`. The [script](#the-optional-script) fills it, and writes the chosen day or period in date fields. Without it, only the look for a date script of your own, with a `<button>` per day. |
 | `tp-carousel` | On a list of sheets that scrolls sideways and snaps. It needs `tabindex="0"` and an `aria-label`. |
 
 | Navigation | |
@@ -173,13 +173,13 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
 | `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
 
-Not included: a calendar that opens from a field, and sorting or filtering of tables. Try `<input type="date">` first. If you need more, take a library that has only the behaviour, and put these classes on its parts.
+Not included: sorting or filtering of tables, and choosing more than one thing from a list to search in. Take a library that has only the behaviour, and put these classes on its parts.
 
 A button opens a dialog without JavaScript with `command="show-modal"` and `commandfor`, from Chrome 135, Firefox 144 and Safari 26.2. In an older browser it does nothing, unless you load the script or call `showModal()` yourself.
 
 ## The optional script
 
-Everything above works without JavaScript, except the toasts. For what HTML cannot do there is one script, about 4 KB after gzip and without dependencies:
+Everything above works without JavaScript, except the toasts. For what HTML cannot do there is one script, about 6 KB after gzip and without dependencies:
 
 ```js
 import 'thorn-paper-css/script'
@@ -195,6 +195,7 @@ An element takes part with one attribute. The script never needs or sets a class
 | `data-tp="slider"` on an `<input type="range">` | Keeps `--tp-value` up to date, also after a form reset and when code sets `value` | The slider works; you set `--tp-value` |
 | `data-tp="carousel"` with an `id` on the scrolling list, `data-tp="previous"` and `data-tp="next"` with `aria-controls="id"` on two buttons | The buttons turn one sheet and are switched off at the ends. Give them `hidden`; the script shows them. | People swipe, scroll or use the arrow keys |
 | `data-tp="combobox"` on a `tp-input`, with `aria-controls="id"` for the list | A [list to search in](#a-list-to-search-in) under the field | A plain text field |
+| `data-tp="calendar"` on the `tp-calendar`, with the `id` of one or two date fields in `aria-controls` | Fills in the month and lets people choose a day, or a period, with the pointer or the keyboard. [More below](#a-calendar-for-a-date-field). | The date field with the calendar of the browser. Give the button that opens yours `hidden`, or the table when it lies on the page; the script shows them. |
 | `data-tp="dismiss"` on a button in a `tp-alert` | Hides the alert and moves the focus to what comes next. It first sends `tp:dismiss`; `preventDefault()` keeps the alert. | The alert stays |
 | `command="show-modal"` and `"close"` on a button for a `<dialog>` | Makes them work in browsers that do not know them | Works in current browsers |
 
@@ -230,6 +231,37 @@ const city = document.getElementById('city')
 city.addEventListener('input', () => city.setCustomValidity(city.value && 'Choose a city from the list.'))
 city.addEventListener('tp:select', () => city.setCustomValidity(''))
 ```
+
+### A calendar for a date field
+
+```html
+<div class="tp-field">
+  <label class="tp-label" for="due">Due date</label>
+  <div class="tp-input tp-input-group">
+    <input id="due" name="due" type="date" min="2026-12-01" />
+    <button class="tp-btn tp-btn-sm tp-btn-icon" type="button" popovertarget="due-days" aria-label="Choose the due date" hidden>▾</button>
+  </div>
+</div>
+<div class="tp-paper tp-torn tp-popover w-88 px-[18px] py-6" id="due-days" role="dialog" aria-label="Due date" popover>
+  <table class="tp-calendar" data-tp="calendar" aria-controls="due">
+    <caption>
+      <div>
+        <span data-tp="month" aria-live="polite"></span>
+        <button class="tp-btn tp-btn-sm tp-btn-icon" type="button" data-tp="previous" aria-label="Previous month">‹</button>
+        <button class="tp-btn tp-btn-sm tp-btn-icon" type="button" data-tp="next" aria-label="Next month">›</button>
+      </div>
+    </caption>
+  </table>
+</div>
+```
+
+- The date field stays the real one: people can type in it, and it sends `2026-12-24`. A choice sends `input` and `change`, as typing does.
+- `min`, `max`, `readonly` and `disabled` of the field count, but not `step`. For days that you are closed, write `data-closed="7 2026-12-25"` on the table: weekdays from 1, Monday, to 7, and dates. The field itself does not know them, so check what people type on your server.
+- For a period, name two fields: `aria-controls="from to"`. The first press sets the start and empties the end, the second completes it, in any order. Give both fields the same `min` and `max`.
+- Without a `popover` around it, the calendar lies open on the page. When your code sets the value of a field, an open one does not notice.
+- The names and the first day of the week follow the `lang` of the page, so write `en-GB` and not only `en`, which starts on Sunday. A browser that does not know the first day takes Monday.
+- On a phone, the picker of the system is the better one. `pointer-coarse:hidden` on the button leaves only that one there.
+- Beside your button, the calendar button of the browser is hidden. In Firefox, Tab still stops at it once.
 
 ### Toasts
 
@@ -345,7 +377,7 @@ What is up to you:
 - Prefer `<button>` to `<input type="submit">`. An input has no pseudo-elements, so it has the paper but no shadow.
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
 - `tp-paper` and `tp-alert` work on an element with `popover`, `absolute`, `fixed` or `sticky`, and change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.
-- For a period in a `tp-calendar`, write `data-range` with `start`, `middle` or `end` on every `<td>` of it, and `aria-pressed="true"` on every button. For one date in a form, `<input class="tp-input" type="date">` needs no script.
+- For a period in a `tp-calendar` without the script, write `data-range` with `start`, `middle` or `end` on every `<td>` of it, and `aria-pressed="true"` on every button. For one date in a form, `<input class="tp-input" type="date">` needs no script.
 - The script needs a browser with `popover`: Chrome 114, Firefox 125 or Safari 17.
 - The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.
 - `@import "tailwindcss" important` is not supported, because it reverses the order in which these styles apply.

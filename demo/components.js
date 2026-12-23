@@ -44,7 +44,7 @@ document.addEventListener('click', async ({ target }) => {
       toast('This browser does not let the page copy. Select the text instead.', { tone: 'warn' })
     }
   }
-  // An app does this itself. The days of the calendar stay as they are.
+  // An app does this itself. The days of a calendar are for its script.
   const toggle = target.closest('button[aria-pressed]:not(td *)')
   toggle?.setAttribute('aria-pressed', toggle.getAttribute('aria-pressed') !== 'true')
 })
