@@ -216,7 +216,7 @@ npm run assets   # redraws the paper after a change in scripts/build-assets.mjs
 | `src/paper.css` | Ground, sheets, tears and stocks |
 | `src/components/` | One file per component |
 | `src/assets.css` | Generated images. Do not edit. |
-| `demo/components.html` | The catalogue. The tests read it, so add new components and states here. |
+| `demo/components.html` | The catalogue. Add new components and states here, inside a `<section>` with a heading: the tests photograph every section, and check every control in it for focus, size and forced colours. |
 
 Inside a component, the variables have the same names everywhere: `--tp-paper` and `--tp-ink` for the colours, `--tp-crumple` and `--tp-lift` for the material, `--tp-mark` for an icon and `--tp-shift` to start the tear at another place. `docs/decisions.md` explains why things are built this way.
 

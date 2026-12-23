@@ -38,6 +38,10 @@ The first error message was a small pink slip under the field. It was flat, look
 
 At fractional screen scales Chrome blends the first row of a repeated image into its last row. For a torn strip that is the opaque outside edge, so a thin line ran across buttons and sheets. The strips now have an empty outer rim, which the same `clip-path` cuts off.
 
+## Tests walk through the catalogue
+
+Comparing whole pages allowed thousands of wrong pixels, so a checkbox without its tick passed. Each section of the catalogue is now compared alone, and six wrong pixels are too many. Focus, target size and forced colours find the controls by tag and role. A new component is therefore tested as soon as it is in the catalogue, but only while it is visible there: what sits in a closed dialog or menu is not.
+
 ## The table fade follows the scroll position
 
 A fixed fade on the right also covered the last column, often the amounts, after scrolling to the end. The fade is now driven by the scroll position and disappears at the end. Browsers without scroll-driven animations show no fade; the cut-off column is the hint there.
@@ -60,7 +64,7 @@ Bases are in `@layer tp.base` and modifiers in `@layer tp`, inside each `@utilit
 - A mask always cuts off the outline. Focus on inputs is a frame inside the torn shape, and a focused checkbox drops its mask.
 - On a rotated sheet the edges of the mask layers left a bright hairline around the box. Ending the solid mask layer 1px early only made it fainter, and only in Chrome, so torn elements have a `clip-path` that cuts off the outermost pixels.
 
-All three were found by looking at WebKit renders. `page.spec.js` and `focus.spec.js` now cover the first two, and the page screenshots the third.
+All three were found by looking at WebKit renders. `page.spec.js` and `focus.spec.js` now cover the first two, and the screenshot of the demo page the third.
 
 ## One set of variable names
 

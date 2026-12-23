@@ -1,7 +1,8 @@
 // What people run into: small screens, large text, long words, fingers, and not seeing colour.
 import { expect, test } from '@playwright/test'
+import * as walk from './catalogue.js'
 
-const catalogue = '/demo/components.html?theme=light'
+const catalogue = `${walk.catalogue}?theme=light`
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
 
 test('nothing widens the page: text at 200%, or a word that cannot be broken', async ({ page }) => {
@@ -24,9 +25,15 @@ test('nothing widens the page: text at 200%, or a word that cannot be broken', a
 test('everything you press is at least 44px high and wide', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(catalogue)
-  const small = await page.$$eval('.tp-btn, .tp-input, .tp-choice, summary', (elements) =>
-    elements.filter((element) => Math.min(element.offsetWidth, element.offsetHeight) < 44).map((element) => element.outerHTML.slice(0, 80)),
-  )
+  const small = []
+  for (const control of await walk.controls(page)) {
+    // The label around a control counts, and a link in a sentence is exempt.
+    const size = await control.evaluate((element) => {
+      const target = element.closest('label') ?? element
+      return getComputedStyle(target).display === 'inline' ? Infinity : Math.min(target.offsetWidth, target.offsetHeight)
+    })
+    if (size < 44) small.push(`${await walk.tag(control)}: ${size}px`)
+  }
   expect(small).toEqual([])
 })
 

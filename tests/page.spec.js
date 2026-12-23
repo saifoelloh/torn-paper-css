@@ -1,8 +1,11 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { catalogue } from './catalogue.js'
 import { measureText, tooFaint } from './contrast.js'
 
-const pages = { page: '/demo/', components: '/demo/components.html' }
+const pages = { page: '/demo/', components: catalogue }
+// Small enough that a missing tick or another tint fails. `threshold` is the colour difference that still counts as equal.
+const exact = { threshold: 0.05, maxDiffPixels: 5 }
 
 for (const [name, path] of Object.entries(pages)) {
   for (const theme of ['light', 'dark']) {
@@ -12,7 +15,13 @@ for (const [name, path] of Object.entries(pages)) {
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
       expect(overflow, 'horizontal overflow in px').toBe(0)
-      await expect.soft(page).toHaveScreenshot(`${name}-${theme}.png`, { fullPage: true, maxDiffPixelRatio: 0.001 })
+      if (name === 'components') {
+        expect(await page.locator('main > :not(h1, section)').count(), 'outside a <section>, so not in any picture').toBe(0)
+        for (const section of await page.locator('main > section').all()) {
+          const title = await section.evaluate((element) => element.ariaLabel ?? element.querySelector('h2').textContent)
+          await expect.soft(section).toHaveScreenshot(`${title}-${theme}.png`, exact)
+        }
+      } else if (theme === 'light') await expect.soft(page).toHaveScreenshot('page.png', { fullPage: true, ...exact })
 
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect.soft(violations.map(({ id, nodes }) => [id, nodes.map((n) => n.target).join()])).toEqual([])

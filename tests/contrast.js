@@ -1,3 +1,6 @@
+/** page.screenshot() as base64, of the whole page or of `clip` in the window. */
+export const picture = async (page, { clip } = {}) => (await page.screenshot({ clip, fullPage: !clip })).toString('base64')
+
 /**
  * Contrast measured on the pixels that were really painted, because a crumpled sheet has no single
  * background colour. Runs in the page: hides the text, then compares each text colour with the worst
@@ -40,7 +43,7 @@ export async function measureText(page) {
     return found
   })
   await page.addStyleTag({ content: '*, ::placeholder { -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important; caret-color: transparent }' })
-  const image = (await page.screenshot({ fullPage: true })).toString('base64')
+  const image = await picture(page)
   return page.evaluate(
     async ({ texts, image }) => {
       const picture = new Image()

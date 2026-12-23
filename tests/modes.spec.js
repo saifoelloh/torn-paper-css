@@ -1,28 +1,47 @@
 import { expect, test } from '@playwright/test'
+import { catalogue, changedPixels, controls, tag } from './catalogue.js'
 
-const parts = [['form.tp-paper', '::after'], ['.tp-btn', '::after'], ['#name'], ['#method'], ['.tp-error'], ['.tp-badge'], ['.tp-alert', '::after'], ['thead th', '::after'], ['body']]
-
-/** The parts that still show folds or torn edges. */
+/** The elements of the catalogue that show folds or torn edges. */
 const textured = (page) =>
-  page.evaluate(
-    (parts) =>
-      parts.filter(([selector, pseudo]) => {
-        const { content, backgroundImage, maskImage } = getComputedStyle(document.querySelector(selector), pseudo)
-        return content !== 'none' && (backgroundImage.includes('image/webp') || maskImage.includes('url('))
-      }),
-    parts,
+  page.$$eval('body, body *', (elements) =>
+    elements
+      .filter((element) => !(element.matches('input') && getComputedStyle(element).appearance === 'auto')) // the browser draws these itself
+      .filter((element) =>
+        [null, '::before', '::after', '::file-selector-button'].some((pseudo) => {
+          const { content, backgroundImage, maskImage } = getComputedStyle(element, pseudo)
+          return content !== 'none' && (backgroundImage.includes('image/webp') || maskImage.includes('url('))
+        }),
+      )
+      .map((element) => element.outerHTML.slice(0, 80)),
   )
 
 test('paper turns plain when the reader asks for it', async ({ page }) => {
-  await page.goto('/demo/?theme=light')
-  expect(await textured(page)).toHaveLength(parts.length)
+  await page.goto(`${catalogue}?theme=light`)
+  expect((await textured(page)).length).toBeGreaterThan(30)
   for (const mode of [{ forcedColors: 'active' }, { contrast: 'more' }, { media: 'print' }]) {
     await page.emulateMedia(mode)
     expect(await textured(page), JSON.stringify(mode)).toEqual([])
-    if (!mode.contrast) expect(await page.$eval('.tp-check', (element) => getComputedStyle(element).appearance)).toBe('auto')
-    expect(await page.$eval('form.tp-paper', (element) => getComputedStyle(element).borderTopWidth)).toBe('1px')
+    // Without paper only a border, or the browser's own drawing, shows where a control or a sheet is.
+    const invisible = await page.$$eval(':is(button, input, select, textarea, [role]):not([readonly], [role=region], [role=alert]), .tp-btn, .tp-paper', (elements) =>
+      elements
+        .filter((element) => !(element.matches('input') && getComputedStyle(element).appearance === 'auto') && getComputedStyle(element).borderTopWidth === '0px')
+        .map((element) => element.outerHTML.slice(0, 80)),
+    )
+    expect(invisible, JSON.stringify(mode)).toEqual([])
     await page.emulateMedia({ forcedColors: null, contrast: null, media: null })
   }
+})
+
+test('a wrong field differs from a right one with forced colours', async ({ page }) => {
+  test.fail(true, 'Issue 27: Firefox removes the mark from fields; checkboxes, radios and file inputs have none in any engine')
+  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+  await page.goto(`${catalogue}?theme=light`)
+  const unmarked = []
+  for (const field of await controls(page, ':is(input, select, textarea):not(:disabled, [readonly], [aria-invalid], :checked, :indeterminate)')) {
+    const changed = await changedPixels(page, field, () => field.evaluate((element) => element.setAttribute('aria-invalid', 'true')), 2)
+    if (changed < 40) unmarked.push(`${await tag(field)}: ${changed} px`)
+  }
+  expect(unmarked).toEqual([])
 })
 
 test('dialog is centred, keeps focus rings whole and scrolls inside the paper', async ({ page }) => {
