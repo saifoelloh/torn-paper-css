@@ -1,0 +1,60 @@
+/*
+ * What stands on the strip of paper across the top. The strip itself is a tp-paper tp-torn-b.
+ * One list for every screen: a popover behind a button on a small one, a row on the strip from `md`.
+ */
+@utility tp-nav {
+  @layer tp.base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-weight: 700;
+
+    /* the name of the site */
+    > a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+
+      &:focus-visible {
+        outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
+        outline-offset: 2px;
+      }
+    }
+
+    @variant md {
+      > [popovertarget] {
+        display: none;
+      }
+
+      > [popover] {
+        --tp-ink: inherit;
+        --tp-link: inherit;
+        --tp-focus: inherit;
+        --tp-scrap: inherit;
+        --tp-scrap-ink: inherit;
+
+        position: static;
+        display: block;
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        color: inherit;
+        border: 0;
+
+        &::before,
+        &::after {
+          content: none;
+        }
+
+        > * {
+          flex-flow: wrap;
+          max-height: none;
+          overflow: visible;
+        }
+      }
+    }
+  }
+}
