@@ -30,6 +30,10 @@ Pure white edges looked like chalk outlines in dark mode. At 74% white the fibre
 
 People took an empty field for a filled one, tried to type in read-only fields and missed the file button. So a placeholder has its own lighter colour, a read-only value is printed on the sheet above a dotted line, a disabled control is faded as a whole, and the file button is a scrap. An invalid checkbox is torn on all round, also when it is ticked, because a pink tint disappears without colour.
 
+## The head of a table is one strip
+
+Every heading used to be a dark scrap of its own. But a scrap is what you press, and a reviewer saw “six dark buttons”. Now the first heading paints one strip under all of them. In the receipts of a phone only the headings that people can press stay, and there each is a scrap again.
+
 ## An error is a tear, not a label
 
 Three versions. The first was a small pink slip under the field: flat, and like any other website. The second tore the sheet open below the field, down to a large piece of red paper with the message on it in white. In a form with five errors 36% of the area was red, and the messages looked like the red delete button.

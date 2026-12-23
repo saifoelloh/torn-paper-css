@@ -1,4 +1,4 @@
-/* Put it inside a tp-paper. Every heading is a scrap; the rows are creases in the sheet. */
+/* Put it inside a tp-paper. The headings lie on one dark strip; the rows are creases in the sheet. */
 @utility tp-table {
   @layer tp.base {
     --tp-cell: 14px 20px;
@@ -15,21 +15,20 @@
       text-align: start;
     }
 
-    /* Painted per cell, because Safari ignores masks on <thead> and <tr>. */
-    thead th {
+    :where(tr) {
+      position: relative;
+      z-index: 0;
+    }
+
+    /* The first heading paints the strip under all of them, because Safari ignores masks on <thead> and <tr>. */
+    thead tr > * {
       --tp-shift: 0px;
 
-      position: relative;
-      isolation: isolate;
       padding-block: var(--tp-cell-head);
       color: var(--tp-color-on-head);
 
-      &:nth-child(even) {
-        --tp-shift: 137px;
-      }
-
-      &:nth-child(3n) {
-        --tp-shift: 71px;
+      &:not(:first-child)::after {
+        display: none;
       }
 
       &::after {
@@ -65,11 +64,6 @@
      * What lies under a whole row is painted once, by its first cell: browsers paint the background of a row per cell,
      * which shows seams at a screen scale of 125 to 175%.
      */
-    :where(tbody tr) {
-      position: relative;
-      z-index: 0;
-    }
-
     :where(tbody tr:is(:hover, [aria-selected="true"]) > :first-child)::after {
       content: "";
       position: absolute;
@@ -114,8 +108,8 @@
       }
     }
 
-    /* A heading that sorts: the button fills the scrap, a folded corner points the way. */
-    thead th:has(> button) {
+    /* A heading that sorts: the button fills its part of the strip, a folded corner points the way. */
+    thead tr > :has(> button) {
       padding: 0;
     }
 
@@ -151,7 +145,7 @@
 
       &:focus-visible {
         outline: 3px solid;
-        outline-offset: -13px; /* on the dark scrap, inside its torn edge */
+        outline-offset: -13px; /* on the dark strip, inside its torn edge */
       }
     }
 
@@ -170,7 +164,7 @@
         border-bottom: 1px solid;
       }
 
-      thead th {
+      thead tr > * {
         color: inherit;
 
         &::after {
@@ -217,26 +211,42 @@
 }
 
 /*
- * Every row is a small receipt: the name of the column (`data-label`), then the value. Meant for small screens:
- * `max-sm:tp-table-stack`. Of the headings only those with something to press stay.
+ * Every row is a small receipt: the name of the column (`data-label`), then the value. Cells without a name stand
+ * together on its first line. Meant for small screens: `max-sm:tp-table-stack`. Of the headings only those with something
+ * to press stay, each on a scrap of its own.
  */
 @utility tp-table-stack {
   @layer tp {
     &,
     tbody,
-    tbody tr,
     caption {
       display: block;
     }
 
-    thead tr {
+    tr {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      column-gap: 0.5rem;
+    }
+
+    thead tr {
       margin-block-end: 1rem;
     }
 
-    thead th:not(:has(a, button, input, select)) {
+    thead tr > * {
+      position: relative;
+      isolation: isolate;
+
+      &:nth-child(even) {
+        --tp-shift: 137px;
+      }
+
+      &::after {
+        display: block;
+      }
+    }
+
+    thead tr > :not(:has(a, button, input, select)) {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -258,6 +268,7 @@
       --tp-ear-cut: var(--tp-none);
       --tp-veil-row: 65%;
 
+      column-gap: 1rem;
       padding: 14px 20px 18px;
       color: var(--tp-color-ink);
 
@@ -305,45 +316,56 @@
 
     tbody tr > * {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0 1rem;
-      align-items: baseline;
-      justify-content: space-between;
+      align-items: center;
+      order: -1;
+      min-width: 0;
       padding: 8px 0;
+      box-shadow: none;
+
+      &:last-child {
+        margin-inline-start: auto; /* a menu, at the end of the line */
+      }
 
       &[colspan] {
         display: block;
+        flex: 1;
         text-align: center;
       }
 
-      &:has(> input) {
-        align-items: center; /* a checkbox has no line of text to stand on */
-      }
+      &[data-label] {
+        flex: 1 0 100%;
+        flex-wrap: wrap;
+        gap: 0 1rem;
+        align-items: baseline;
+        justify-content: space-between;
+        order: 0;
 
-      &[data-label]::before {
-        content: attr(data-label);
-        font-size: 0.875rem;
-        color: var(--tp-muted);
+        &:has(> input) {
+          align-items: center; /* a checkbox has no line of text to stand on */
+        }
+
+        &::before {
+          content: attr(data-label);
+          font-size: 0.875rem;
+          color: var(--tp-muted);
+        }
+
+        /* the crease lies above it, so there is none below the last one, wherever the cells without a name are */
+        &:not(:first-child) {
+          box-shadow:
+            inset 0 1px rgb(var(--tp-shadow) / 0.34),
+            inset 0 2px rgb(255 255 255 / var(--tp-crease-light));
+        }
       }
 
       &::after {
         content: none;
       }
-
-      &:not(:last-child) {
-        box-shadow:
-          inset 0 -1px rgb(255 255 255 / var(--tp-crease-light)),
-          inset 0 -2px rgb(var(--tp-shadow) / 0.34);
-      }
-
-      &:last-child {
-        box-shadow: none;
-      }
     }
 
     @media (forced-colors: active), (prefers-contrast: more), print {
-      th,
-      tbody tr > :last-child {
+      thead tr > *,
+      tbody tr > :is(:last-child, :not([data-label])) {
         border-bottom: 0;
       }
 
