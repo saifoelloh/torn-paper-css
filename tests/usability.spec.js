@@ -58,6 +58,16 @@ for (const [name, selector, fade] of [
   })
 }
 
+test('receipts on a phone keep every heading that can be pressed, no higher than its button', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto(catalogue)
+  const headings = page.locator('#stacked-tables table').first().locator('th')
+  const sizes = () => headings.evaluateAll((all) => all.map((heading) => [heading.offsetWidth > 1, heading.offsetHeight - heading.querySelector('button')?.offsetHeight]))
+  expect(await sizes()).toEqual([[true, 0], [true, 0], [false, NaN], [true, 0]])
+  await headings.nth(2).evaluate((heading) => (heading.innerHTML = '<input class="tp-check" type="checkbox">'))
+  expect((await sizes())[2][0]).toBe(true)
+})
+
 test('states do not depend on colour alone', async ({ page }) => {
   await page.goto(catalogue)
   const style = (selector, property) => page.$eval(selector, (element, property) => getComputedStyle(element).getPropertyValue(property) || getComputedStyle(element)[property], property)

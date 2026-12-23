@@ -115,7 +115,7 @@
     }
 
     /* A heading that sorts: the button fills the scrap, a folded corner points the way. */
-    :where(th:has(> button)) {
+    thead th:has(> button) {
       padding: 0;
     }
 
@@ -218,7 +218,7 @@
 
 /*
  * Every row is a small receipt: the name of the column (`data-label`), then the value. Meant for small screens:
- * `max-sm:tp-table-stack`. Of the headings only those that sort stay.
+ * `max-sm:tp-table-stack`. Of the headings only those with something to press stay.
  */
 @utility tp-table-stack {
   @layer tp {
@@ -236,7 +236,7 @@
       margin-block-end: 1rem;
     }
 
-    thead th:not(:has(button)) {
+    thead th:not(:has(a, button, input, select)) {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -316,7 +316,11 @@
         text-align: center;
       }
 
-      &::before {
+      &:has(> input) {
+        align-items: center; /* a checkbox has no line of text to stand on */
+      }
+
+      &[data-label]::before {
         content: attr(data-label);
         font-size: 0.875rem;
         color: var(--tp-muted);
