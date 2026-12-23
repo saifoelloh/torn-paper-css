@@ -201,28 +201,9 @@ What is up to you:
 - The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.
 - `@import "tailwindcss" important` is not supported, because it reverses the order in which these styles apply.
 
-## Develop
+## Contribute
 
-```sh
-npm install
-npx playwright install chromium firefox webkit
-npm run dev      # the demo; /demo/components.html is the catalogue; add ?theme=dark or ?theme=light
-npm test         # builds, then tests in three browser engines; two to three minutes
-npm run test:quick   # Chromium only, without comparing pictures and without the search for lines at 125 to 175%
-npm run assets   # redraws the paper after a change in scripts/build-assets.mjs
-```
-
-| Where | What |
-| --- | --- |
-| `src/tokens.css` | Colours, fonts, crumple strengths and the shared torn edges |
-| `src/paper.css` | Ground, sheets, tears and stocks |
-| `src/components/` | One file per component |
-| `src/assets.css` | Generated images. Do not edit. |
-| `demo/components.html` | The catalogue. Add new components and states here, inside a `<section>` with a heading: the tests photograph every section, and check every control in it for focus, size and forced colours. |
-
-Inside a component, the variables have the same names everywhere: `--tp-paper` and `--tp-ink` for the colours, `--tp-crumple` and `--tp-lift` for the material, `--tp-mark` for an icon and `--tp-shift` to start the tear at another place. `docs/decisions.md` explains why things are built this way.
-
-The screenshots that the tests compare with are not in the repository, because they are large and differ per system. Create them once, before your first change, with `npm test -- --update-snapshots`.
+Bug reports, fixes and new components are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says what fits, how to set up and test, and how to add a component. Report a security problem as described in [SECURITY.md](SECURITY.md). Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 

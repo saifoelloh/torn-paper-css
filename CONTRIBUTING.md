@@ -1,0 +1,122 @@
+# Contributing
+
+Bug reports, fixes and new components are welcome. For a new component or a new look, open an issue before you build it, so that no work is lost if it does not fit.
+
+## What fits
+
+A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. The library is CSS. A script is only for what HTML and CSS cannot do; it stays optional, small and without a framework.
+
+Out of scope:
+
+- Charts, maps, data tables with filters, rich text and code editors.
+- An own date picker or select list that replaces the native one, which works better on phones and with screen readers.
+- Video, chat bubbles, device frames, mega menus, speed dials, confetti, 3D hover.
+- Rating, colour picker, QR code, tree view.
+- More button looks (dashed, soft, outline, glass) and many ready-made themes.
+- Layout classes (Tailwind has them), an own icon set, own React or Vue packages.
+- Classes for states, such as `tp-input-error`. States come from HTML.
+
+## Set up
+
+You need Node 20.19 or newer in the 20 line, or 22.12 or newer. In your clone:
+
+```sh
+npm ci
+npx playwright install chromium firefox webkit
+npm test -- --update-snapshots   # first time: makes your reference pictures
+npm test                         # should now pass
+```
+
+On Linux, `npx playwright install --with-deps chromium firefox webkit` also installs the system libraries.
+
+```sh
+npm run dev          # the demo; /demo/components.html is the catalogue; add ?theme=dark or ?theme=light
+npm run test:quick   # Chromium only, no picture comparison, no search for lines at 125 to 175%
+npm run assets       # redraws src/assets.css after a change in scripts/build-assets.mjs
+```
+
+## Where things are
+
+| Where | What |
+| --- | --- |
+| `src/index.css` | Imports all the other files |
+| `src/tokens.css` | Colours, fonts, crumple strengths and the shared torn edges |
+| `src/paper.css` | Ground, sheets, tears and stocks |
+| `src/components/` | Component styles |
+| `src/assets.css` | Generated images. Do not edit. |
+| `demo/components.html` | The catalogue: components and their states. The tests read it. |
+
+## How a component file is built
+
+Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
+
+1. One comment that says which paper it is.
+2. `@utility tp-badge`, so Tailwind variants work and unused components are left out.
+3. The base is in `@layer tp.base`. Variants and states go in `@layer tp`, so they win over the base, and your own utilities win over both (see [`tone.css`](src/components/tone.css)).
+4. It sets `--tp-paper` again, so it does not inherit the colour of the paper around it. All components use the same names: `--tp-paper`, `--tp-ink`, `--tp-crumple`, `--tp-lift`, `--tp-mark`, `--tp-shift`.
+5. The background is the torn edge, a veil of the paper colour, and the crumple texture. The mask cuts the tear, and `clip-path` cuts off the outer pixels.
+6. With forced colours, more contrast or print, it is plain paper with a border.
+
+[docs/decisions.md](docs/decisions.md) explains why, and what Safari does differently.
+
+## Add a component
+
+1. Search `src/` for something close. Reuse its variables and images.
+2. Write `src/components/<name>.css` and import it in `src/index.css`.
+3. Put it in `demo/components.html`, inside a `<section>` with an `<h2>` that is a direct child of `<main>`.
+4. Run the tests, then look at it yourself.
+
+The tests find controls in the catalogue by tag and role, but only visible ones: what sits in a closed dialog or menu is not tested. A new kind of paper with text on it must be added to the list in `tests/surfaces.spec.js`.
+
+Done means:
+
+- [ ] Same variable names as the others. No class name inside a selector, no `@apply` inside `@utility`.
+- [ ] Colours come from the tokens in `src/tokens.css`.
+- [ ] Every state and variant is in the catalogue, in realistic use.
+- [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left, forced colours in Firefox, more contrast, print.
+- [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
+- [ ] If it needs the user's own JavaScript to work, the README says what, in one line.
+- [ ] One row in the README table; an example only when the HTML is not obvious.
+- [ ] One commit for the component.
+
+## Tests
+
+| File | What it checks |
+| --- | --- |
+| `page.spec.js` | Pictures of the demo page and of each catalogue section; sideways scrolling, axe, text contrast |
+| `focus.spec.js` | Focus is visible on every control |
+| `modes.spec.js` | Forced colours, more contrast, print; the dialog |
+| `usability.spec.js` | Large text, long words, 44px targets, states without colour, lines across the paper |
+| `surfaces.spec.js` | Text contrast on every paper |
+| `button.spec.js` | Buttons with any brand colour, paper and state; popovers |
+| `consumer.spec.js` | A user's own Tailwind build: class order, prefix, unused components |
+| `frameworks.spec.js` | React, Vue and Svelte look like plain HTML |
+
+For a fix, first make a test fail, usually by extending one that exists.
+
+```sh
+npm test -- focus.spec.js          # one file
+npm test -- -g "44px"              # tests whose name matches
+npm test -- --project=firefox      # one project; playwright.config.js lists them
+```
+
+The tests build the demo first and serve it on port 4179, so that port must be free.
+
+### Reference pictures
+
+The pictures that the tests compare with are in `tests/screenshots/`. They are not in git, because they are large and differ per system. Make yours before your first change.
+
+When a picture differs, look at the `-expected`, `-actual` and `-diff` images in `test-results/`. If the difference is what you wanted, update only that part, for example `npm test -- page.spec.js --project=firefox --update-snapshots`. Without a filter, every difference is accepted, also the ones you did not mean. Reviewers do not have your pictures, so put before and after pictures in the pull request.
+
+A push or pull request also runs the tests on Linux, without comparing pictures.
+
+## Decisions
+
+Talk about a change in an issue or in the pull request. When it settles how something works, add a short part to [docs/decisions.md](docs/decisions.md): what was chosen, what was tried first and why it was dropped.
+
+## Commits and language
+
+- One goal per commit. Do not mix a refactor with a change in behaviour.
+- The first line is a short imperative sentence without a prefix or full stop: `Show the focus frame on a date field in Safari`. If the reason is not obvious, add it in the body.
+- No attribution lines.
+- Write everything in English: code, comments, documents, commits, issues and new catalogue text. The older catalogue text is still in Indonesian and will be translated.
