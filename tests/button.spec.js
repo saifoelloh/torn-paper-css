@@ -1,5 +1,6 @@
 // Buttons in a real product: any brand colour, any paper, any state.
 import { expect, test } from '@playwright/test'
+import { measureText } from './contrast.js'
 
 async function show(page, html, theme = 'light') {
   await page.goto(`/demo/components.html?theme=${theme}`)
@@ -7,6 +8,47 @@ async function show(page, html, theme = 'light') {
 }
 const style = (page, selector, property, pseudo) =>
   page.$eval(selector, (element, [property, pseudo]) => getComputedStyle(element, pseudo)[property], [property, pseudo])
+
+// deep, pale, almost black, and three around the point where the text on it turns from white to black
+const brands = ['#7a1fa2', '#ffd02e', '#111111', '#2277d3', '#e91e63', '#ff5722']
+
+for (const theme of ['light', 'dark']) {
+  test(`one brand colour gives readable text, links and focus, ${theme}`, async ({ page }) => {
+    const label = (name) => `<span>${`${name} `.repeat(12)}</span>`
+    const row = `<tr aria-selected="true"><td><a class="tp-btn tp-btn-ghost">${label('row')}</a></td></tr>`
+    const faint = []
+    for (const brand of brands) {
+      await show(
+        page,
+        `<style>:root { --tp-color-action: ${brand} }</style><div class="tp-paper p-8">
+          <button class="tp-btn tp-btn-primary">${label('primary')}</button>
+          <button class="tp-btn tp-btn-primary" aria-pressed="true">${label('pressed')}</button>
+          <a class="tp-btn tp-btn-ghost">${label('link')}</a><table class="tp-table">${row}</table></div>`,
+        theme,
+      )
+      expect(await style(page, '.tp-paper', '--tp-focus')).toBe(await style(page, '.tp-paper', '--tp-link')) // measured once, as a link
+      for (const { text, ratio } of await measureText(page)) if (ratio < 4.5) faint.push(`${brand} ${text.slice(0, 8)} ${ratio}`)
+    }
+    expect(faint).toEqual([])
+  })
+}
+
+test('the tick has the colour that is readable on the brand colour', async ({ page }) => {
+  await show(page, '<style>:root { --tp-color-action: #ffd02e }</style><input class="tp-check" type="checkbox" checked><button class="tp-btn tp-btn-primary">a</button>')
+  const [r, g, b, opacity] = await page.$eval('.tp-check', (element) => {
+    const context = document.createElement('canvas').getContext('2d')
+    context.fillStyle = getComputedStyle(element, '::before').backgroundColor
+    context.fillRect(0, 0, 1, 1)
+    return [...context.getImageData(0, 0, 1, 1).data]
+  })
+  expect(opacity).toBe(255)
+  expect(Math.max(r, g, b)).toBeLessThan(10)
+})
+
+test('a danger button does not take the text colour of a primary one', async ({ page }) => {
+  await show(page, '<style>:root { --tp-color-on-action: #00ff00 }</style><button class="tp-btn tp-btn-danger">a</button>')
+  expect(await style(page, '.tp-btn', 'color')).not.toBe('rgb(0, 255, 0)')
+})
 
 test('a popover made of paper stays where it is put and has no box of its own', async ({ page }) => {
   for (const paper of ['tp-paper', 'tp-alert']) {

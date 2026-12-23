@@ -67,3 +67,11 @@ All three were found by looking at WebKit renders. `page.spec.js` and `focus.spe
 Every component uses `--tp-paper`, `--tp-ink`, `--tp-crumple`, `--tp-lift` and `--tp-mark` for its own parts, and each base sets them again, so nested components do not inherit them. That is also why `tp-paper-*` colours a button as well as a sheet.
 
 The painting itself is repeated in each component. `@apply` inside `@utility` breaks when Tailwind has a prefix, and CSS has no other way to share a block of declarations.
+
+## One brand colour, and the rest follows
+
+A developer who set only `--tp-color-action` got navy text on purple in dark mode. What lies on it, links and the selected row are now derived with relative colours. The calculation uses `y` of XYZ, because that is the luminance that WCAG measures; the lightness of `oklch()` gives another contrast for every hue. `contrast-color()` would be shorter, but browsers have it only since 2026.
+
+White is used as long as it reaches 4.5:1, so some bright pinks and oranges get black text. A dark label on such a paper would drown in the folds, so the paper of a button gets calmer the closer it is to that point.
+
+Danger has the same set of names and the same calculation. A danger button no longer borrows the text colour of the primary one.

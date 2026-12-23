@@ -1,4 +1,4 @@
-/* Checkbox and radio: a small hole; ticking it shows blue paper underneath. */
+/* Checkbox and radio: a small hole; ticking it shows paper in the action colour underneath. */
 @utility tp-check {
   @layer tp.base {
     --tp-paper: var(--tp-color-field);
@@ -34,10 +34,18 @@
 
     &:checked {
       --tp-paper: var(--tp-color-action);
-      --tp-mark: var(--tp-image-tick);
 
       &[type="radio"] {
         --tp-mark: var(--tp-image-dot);
+      }
+
+      /* A background image cannot take the colour that is readable on the paper, a mask can. */
+      &:not([type="radio"])::before {
+        content: "";
+        display: block;
+        height: 100%;
+        background: var(--tp-color-on-action);
+        mask: var(--tp-image-tick) center / 1.25rem no-repeat;
       }
     }
 
@@ -49,7 +57,7 @@
     /* too small for a frame inside, so the mask gives way to an outline */
     &:focus-visible {
       mask-image: none;
-      outline: 3px solid var(--tp-focus, var(--tp-color-action));
+      outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
       outline-offset: 2px;
 
       &[type="radio"] {
@@ -74,6 +82,10 @@
     @media (forced-colors: active), print {
       appearance: auto;
       mask-image: none;
+
+      &:checked:not([type="radio"])::before {
+        content: none; /* the browser draws its own tick */
+      }
     }
 
     @media (prefers-contrast: more) and (forced-colors: none) {

@@ -134,7 +134,7 @@ A dialog. The torn edge stays still while long content scrolls, and focus starts
 
 ## Colours and dark mode
 
-Every colour is a CSS variable that you can override:
+One brand colour is enough, pale or dark. Set it on `:root`:
 
 ```css
 :root {
@@ -142,11 +142,24 @@ Every colour is a CSS variable that you can override:
 }
 ```
 
-They are also Tailwind colours: `text-tp-muted`, `bg-tp-tray`, `border-tp-line`.
+The rest follows from it, in light and dark mode. Set one of these yourself if you want another result:
+
+| Variable | Used for | Default |
+| --- | --- | --- |
+| `--tp-color-action` | The paper of a primary button and of a ticked checkbox | yours |
+| `--tp-color-on-action` | What is written on it | black or white, whichever is readable |
+| `--tp-color-action-ink` | Links, ghost buttons, focus rings | the same colour, darker or lighter until it is readable on a sheet |
+| `--tp-color-action-tint` | The selected row | a pale version, in dark mode a deep one |
+
+`--tp-color-danger` works the same way, with `--tp-color-on-danger` and `--tp-color-danger-ink`.
+
+This needs Chrome 119, Firefox 128 or Safari 18. In older versions the default colours are right, but with your own `action` you also have to set `on-action` and `action-ink`, per mode.
+
+All colours are also Tailwind colours: `text-tp-muted`, `bg-tp-tray`, `border-tp-line`.
 
 Dark mode follows your Tailwind `dark` variant: the system setting by default, or a class if you redefined the variant. In that case the class must be on `<html>`.
 
-Folds make paper darker in places. `text-tp-action` and `text-tp-danger` are readable on `tp-paper`, but not on `tp-ground` or `tp-alert`. Use the normal text colour or `text-tp-muted` there.
+Folds make paper darker in places. `text-tp-action-ink` and `text-tp-danger-ink` are readable on `tp-paper`, but not on `tp-ground` or `tp-alert`. Use the normal text colour or `text-tp-muted` there.
 
 ## Accessibility
 

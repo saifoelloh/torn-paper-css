@@ -3,7 +3,7 @@
   @layer tp.base {
     --tp-paper: var(--tp-color-info-tint);
     --tp-link: var(--tp-color-ink); /* blue is too faint in the folds of a tint */
-    --tp-focus: var(--tp-color-action);
+    --tp-focus: var(--tp-color-action-ink);
     --tp-muted: var(--tp-color-muted);
 
     isolation: isolate;

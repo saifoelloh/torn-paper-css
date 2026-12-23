@@ -16,7 +16,11 @@
     --tp-color-line: #6b7388;
     --tp-color-action: #124aa8;
     --tp-color-on-action: #ffffff;
+    --tp-color-action-ink: var(--tp-color-action);
+    --tp-color-action-tint: #d2e3f8;
     --tp-color-danger: #9a220a;
+    --tp-color-on-danger: #ffffff;
+    --tp-color-danger-ink: var(--tp-color-danger);
     --tp-color-info-tint: #d2e3f8;
     --tp-color-ok-tint: #d3eacb;
     --tp-color-warn-tint: #ffeda6;
@@ -31,14 +35,14 @@
     --tp-shadow: 26 32 54; /* rgb channels */
     --tp-font-display: "Archivo Variable", "Archivo", "Arial Narrow", Arial, sans-serif;
     --tp-font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+    /* the shape only; tp-check gives it its colour */
     --tp-image-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E");
-    --tp-image-dot: radial-gradient(circle, #fff 0 4px, #0000 4.5px);
+    --tp-image-dot: radial-gradient(circle, var(--tp-color-on-action) 0 4px, #0000 4.5px);
     --tp-image-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%231a2036' stroke-width='2'/%3E%3C/svg%3E");
     --tp-crumple-ground: 36%;
     --tp-crumple-sheet: 35%;
     --tp-crumple-action: 60%;
     --tp-crumple-pressed: 90%;
-    --tp-image-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M0 5C8 1 13 1 20 4.5S33 7.5 41 4 55 1 62 4.5 74 7.5 82 4 97 .5 103 4s11 3 17 1' fill='none' stroke='%239a220a' stroke-width='2'/%3E%3C/svg%3E");
 
     /* Small torn edges, in the order top, bottom, left, right, cut out of a solid. */
     --tp-scrap-mask: linear-gradient(#000 0 0), var(--tp-image-scrap-tear-t), var(--tp-image-scrap-tear-b), var(--tp-image-scrap-tear-l), var(--tp-image-scrap-tear-r);
@@ -58,7 +62,7 @@
         --tp-color-placeholder: #98a1b1;
         --tp-color-line: #8791a3;
         --tp-color-action: #94c0ff;
-        --tp-color-on-action: #1a2036;
+        --tp-color-action-tint: #1d3b66;
         --tp-color-danger: #ffaa96;
         --tp-color-info-tint: #1d3b66;
         --tp-color-ok-tint: #24472a;
@@ -69,14 +73,50 @@
         --tp-crease-light: 0.12;
         --tp-color-scheme: dark;
         --tp-shadow: 0 0 0;
-        --tp-image-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%231a2036' stroke-width='2.5'/%3E%3C/svg%3E");
-        --tp-image-dot: radial-gradient(circle, #1a2036 0 4px, #0000 4.5px);
         --tp-image-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23f2f4f4' stroke-width='2'/%3E%3C/svg%3E");
         --tp-crumple-ground: 90%; /* folds are only visible on dark paper when they are strong */
         --tp-crumple-sheet: 75%;
         --tp-crumple-action: 45%;
         --tp-crumple-pressed: 55%; /* more would swallow the dark label */
+
+        /* only here, because a `dark` variant can be more specific than the calculation below */
+        @supports not (color: color(from red xyz-d65 calc(x + 1) y z)) {
+          --tp-color-on-action: #1a2036;
+          --tp-color-on-danger: #1a2036;
+        }
         --tp-image-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M0 5C8 1 13 1 20 4.5S33 7.5 41 4 55 1 62 4.5 74 7.5 82 4 97 .5 103 4s11 3 17 1' fill='none' stroke='%23ffaa96' stroke-width='2'/%3E%3C/svg%3E");
+      }
+    }
+
+    /*
+     * One brand colour is enough: what is written on it and the shade that is readable as text follow from it.
+     * `y` is the luminance that WCAG measures. White needs a paper below 0.183; above it black is readable.
+     * Text on a light sheet may not be brighter than 0.08, on a dark sheet not darker than 0.5, folds included.
+     * Browsers without relative colours keep the values above, which fit the default colours.
+     */
+    @supports (color: color(from red xyz-d65 calc(x + 1) y z)) {
+      --tp-color-on-action: color(
+          from var(--tp-color-action) xyz-d65 clamp(0, (0.183 - y) * 99999, 0.9505) clamp(0, (0.183 - y) * 99999, 1) clamp(0, (0.183 - y) * 99999, 1.089)
+        );
+      --tp-color-on-danger: color(
+          from var(--tp-color-danger) xyz-d65 clamp(0, (0.183 - y) * 99999, 0.9505) clamp(0, (0.183 - y) * 99999, 1) clamp(0, (0.183 - y) * 99999, 1.089)
+        );
+      --tp-color-action-ink: color(from var(--tp-color-action) xyz-d65 calc(x * min(1, 0.08 / max(y, 0.001))) calc(y * min(1, 0.08 / max(y, 0.001))) calc(z * min(1, 0.08 / max(y, 0.001))));
+      --tp-color-danger-ink: color(from var(--tp-color-danger) xyz-d65 calc(x * min(1, 0.08 / max(y, 0.001))) calc(y * min(1, 0.08 / max(y, 0.001))) calc(z * min(1, 0.08 / max(y, 0.001))));
+      --tp-color-action-tint: oklch(from var(--tp-color-action) 0.91 min(c, 0.035) h);
+
+      @variant dark {
+        @media not print {
+          --tp-color-action-ink: color(
+              from var(--tp-color-action) xyz-d65 calc(x + (0.9505 - x) * max(0, (0.5 - y) / max(1 - y, 0.001))) calc(y + (1 - y) * max(0, (0.5 - y) / max(1 - y, 0.001)))
+                calc(z + (1.089 - z) * max(0, (0.5 - y) / max(1 - y, 0.001)))
+            );
+          --tp-color-danger-ink: color(
+              from var(--tp-color-danger) xyz-d65 calc(x + (0.9505 - x) * max(0, (0.5 - y) / max(1 - y, 0.001))) calc(y + (1 - y) * max(0, (0.5 - y) / max(1 - y, 0.001)))
+                calc(z + (1.089 - z) * max(0, (0.5 - y) / max(1 - y, 0.001)))
+            );
+          --tp-color-action-tint: oklch(from var(--tp-color-action) 0.35 min(c, 0.085) h);
+        }
       }
     }
   }
@@ -91,7 +131,12 @@
   --color-tp-muted: var(--tp-color-muted);
   --color-tp-line: var(--tp-color-line);
   --color-tp-action: var(--tp-color-action);
+  --color-tp-on-action: var(--tp-color-on-action);
+  --color-tp-action-ink: var(--tp-color-action-ink);
+  --color-tp-action-tint: var(--tp-color-action-tint);
   --color-tp-danger: var(--tp-color-danger);
+  --color-tp-on-danger: var(--tp-color-on-danger);
+  --color-tp-danger-ink: var(--tp-color-danger-ink);
   --font-tp-display: var(--tp-font-display);
   --font-tp-body: var(--tp-font-body);
 }

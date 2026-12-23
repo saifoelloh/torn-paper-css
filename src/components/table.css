@@ -62,10 +62,10 @@
       background: color-mix(in srgb, var(--tp-color-line) 16%, transparent);
     }
 
-    /* a strip of blue paper laid over the row; the bar says it without colour */
+    /* a strip of paper in the action colour laid over the row; the bar says it without colour */
     :where(tbody tr[aria-selected="true"]) {
-      --tp-link: var(--tp-color-action);
-      --tp-focus: var(--tp-color-action);
+      --tp-link: var(--tp-color-action-ink);
+      --tp-focus: var(--tp-color-action-ink);
       --tp-muted: var(--tp-color-muted);
       --tp-bar-side: 0;
 
@@ -73,8 +73,8 @@
       background:
         var(--tp-image-scrap-lip-t) 0 -1px repeat-x,
         var(--tp-image-scrap-lip-b) 0 calc(100% + 1px) repeat-x,
-        linear-gradient(var(--tp-color-action) 0 0) var(--tp-bar-side) 0 / 6px 100% no-repeat,
-        var(--tp-color-info-tint);
+        linear-gradient(var(--tp-color-action-ink) 0 0) var(--tp-bar-side) 0 / 6px 100% no-repeat,
+        var(--tp-color-action-tint);
 
       @variant rtl {
         --tp-bar-side: 100%;
@@ -103,7 +103,7 @@
     overflow-x: auto;
 
     &:focus-visible {
-      outline: 3px solid var(--tp-focus, var(--tp-color-action));
+      outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
       outline-offset: -3px; /* a scroller clips what is outside it */
     }
 
