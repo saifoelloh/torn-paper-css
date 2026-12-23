@@ -1,6 +1,6 @@
 // What a consumer's own Tailwind build does with the package.
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
 
@@ -59,4 +59,22 @@ test('works with a Tailwind prefix and leaves unused components out', async ({ p
   expect(await style(page, '#tear', 'background-size', '::after')).toMatch(/^auto 16px/)
   expect(css).toContain('.tw\\:tp-badge')
   expect(css).not.toContain('tp-table')
+})
+
+test('the README names every class, and no class that does not exist', () => {
+  const css = execFileSync('grep', ['-rhoE', '^@utility tp-[a-z-]+[*]?', 'src'], { encoding: 'utf8' })
+  const classes = css.trim().split('\n').map((line) => line.replace('@utility ', ''))
+  const exists = (name) => classes.some((known) => (known.endsWith('*') ? name.startsWith(known.slice(0, -1)) : name === known))
+  const named = new Set()
+  const wrong = []
+  for (const line of readFileSync('README.md', 'utf8').split('\n')) {
+    const full = [...line.matchAll(/(?<![\w-])tp-[a-z0-9-]*[a-z0-9](?![\w-])/g)].map(([name]) => name)
+    // a short form: `-lg` in the row of `tp-btn-sm`, or `-primary` in the row of `tp-btn`
+    const short = [...line.matchAll(/`(-[a-z]+)`/g)].map(([, end]) => full.flatMap((name) => [name + end, name.replace(/-[a-z]+$/, end)]).filter(exists))
+    if (full.length) wrong.push(...full.filter((name) => !exists(name)), ...short.filter((names) => !names.length).map(() => line))
+    for (const name of [full, short].flat(2)) named.add(name)
+  }
+
+  expect(wrong).toEqual([])
+  expect(classes.filter((name) => !name.endsWith('*') && !named.has(name))).toEqual([])
 })

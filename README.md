@@ -1,6 +1,15 @@
 # thorn-paper-css
 
-A design system for Tailwind CSS v4 made of crumpled, torn paper. It is CSS, so the same classes work in React, Vue, Svelte and plain HTML. [One small script](#the-optional-script) is optional.
+A design system for Tailwind CSS 4 made of crumpled, torn paper. It is plain CSS, so the same classes work in HTML, React, Vue and Svelte. [One small script](#the-optional-script) is optional.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/components-dark.webp" />
+  <img src="docs/images/components-light.webp" alt="Buttons, fields, alerts, a menu, tabs, a calendar and a receipt, all made of torn paper" width="1200" />
+</picture>
+
+![The demo, a small invoice app, in light and in dark mode](docs/images/demo.webp)
+
+**Not released yet.** The package is not on npm, and names may still change. You can [use it from a checkout](#install).
 
 Two rules explain every component:
 
@@ -9,15 +18,29 @@ Two rules explain every component:
 
 ## Install
 
+You need a project with Tailwind CSS 4. Clone this repository next to it, then:
+
+```sh
+cd your-project
+npm install ../thorn-paper-css
+```
+
+This only links to the checkout, so to update you pull there.
+
 ```css
 /* your main CSS file */
 @import "tailwindcss";
 @import "thorn-paper-css";
 ```
 
-Requires Tailwind CSS 4. Import the package after Tailwind, and without `layer(...)`.
+Import it after Tailwind, and without `layer(...)`.
 
-The fonts are [Archivo](https://fonts.google.com/specimen/Archivo) (with its width axis) and [Atkinson Hyperlegible Next](https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next). Load them yourself, for example from `@fontsource-variable`, or let the system fallbacks apply.
+The fonts are Archivo, with its width axis, and Atkinson Hyperlegible Next. They are not in the package. Without them the page uses Arial and its relatives. To load them, install `@fontsource-variable/archivo` and `@fontsource-variable/atkinson-hyperlegible-next` and add:
+
+```css
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+```
 
 ## Start
 
@@ -42,7 +65,7 @@ The fonts are [Archivo](https://fonts.google.com/specimen/Archivo) (with its wid
 
 In React, write `className` and `htmlFor`. Nothing else changes.
 
-`demo/components.html` shows every component in every state. Copy from there.
+**To see every component in every state, and to copy its HTML,** run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`, the catalogue. On GitHub you can read [its source](demo/components.html). `/demo/` is the invoice app from the picture above.
 
 ## How the names work
 
@@ -78,219 +101,82 @@ The order of the classes never matters, variants such as `md:` and `hover:` work
 | `tp-paper` | A sheet. Add your own padding, at least as large as the tear. |
 | `tp-torn` | Tears all edges. Like `border`, it takes sides: `tp-torn-x`, `-y`, `-t`, `-r`, `-b`, `-l`. |
 | `tp-torn-5`, `tp-torn-[24px]` | How deep the tear is, next to one of the classes above. The default is 18px. |
-| `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text. |
+| `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text, and at most 70 under dark text. |
 | `tp-stock-pink`, `tp-stock-blue`, `tp-stock-yellow` | Coloured sheets, with a text colour that stays readable. |
-| `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. You choose the text colour. |
+| `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. You choose the text colour. With dark text add `tp-crumple-45`, because dark mode makes folds stronger. |
 | `tp-rip` | With `tp-paper`: the page itself torn open across the full width. Use one per page. |
 
 Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `tp-btn tp-paper-emerald-200`. A background shows as a rectangle behind the torn edge.
 
-`tp-paper` and `tp-alert` work on an element with `popover`, and with `absolute`, `fixed` or `sticky`. They change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.
-
 ## Components
 
-| Class | Notes |
+What each class goes on, and what it needs. The [catalogue](#start) has the HTML.
+
+| Actions | |
 | --- | --- |
-| `tp-heading` | Display type. Set the size with `text-*`. |
-| `tp-btn` | Variants: `-primary`, `-danger`, `-ghost`. Works on `<button>`, `<a>` and `<input type="submit">`. |
+| `tp-btn` | On `<button>`, `<a>` or `<input type="submit">`. Variants: `-primary`, `-danger`, `-ghost`. While it is busy people can still press it, so ignore the second press in your code. |
 | `tp-btn-sm`, `tp-btn-lg` | 44px and 60px high instead of 52px. |
 | `tp-btn-icon` | A square button for one icon, in every size. Give it an `aria-label`. |
-| `tp-spinner` | Something is being worked on. Grows with the font size. |
+| `tp-group` | Around several `tp-btn`: one strip with perforations. Not for `tp-btn-ghost`, which has no paper. To choose one, put radio buttons inside labels. |
+| `tp-link` | A link in a text. Takes the readable ink of the paper it lies on. |
+
+| Forms | |
+| --- | --- |
 | `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
 | `tp-error`, `tp-warning`, `tp-success` | What is wrong, what to look at again, what was accepted. In words; each has its own torn sign. |
-| `tp-group` | Around several `tp-btn`: one strip with a perforation between the buttons. Not for `tp-btn-ghost`, which has no paper. See below. |
-| `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
+| `tp-input` | On `<input>`, `<textarea>` or `<select>`. |
 | `tp-input-sm`, `tp-input-lg` | As high as `tp-btn-sm` and `tp-btn-lg`. |
-| `tp-input-group` | With `tp-input`, on a `<div>` around one `<input>`, a `<span>` with the unit before or after it, and a `tp-btn-sm` at the end. |
-| `tp-otp` | With `tp-input`: a code from an SMS. One input, so pasting works. `--tp-length` is the number of cells, 6 by default; keep `maxlength` the same. |
-| `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
-| `tp-check` | For checkboxes and radio buttons. |
-| `tp-switch` | On a checkbox with `role="switch"`, inside a `tp-choice`. For what takes effect at once; in a form with a save button use `tp-check`. |
-| `tp-slider` | On `<input type="range">`. The slot is filled up to the scrap by [the script](#the-optional-script), or by your own code that sets `--tp-value` (`0%` to `100%`). Firefox does it by itself. |
-| `tp-badge`, `tp-alert` | Take a `tp-tone-info`, `-ok`, `-warn` or `-danger`. An alert also shows the sign of its tone. |
-| `tp-table` | Put it inside a `tp-paper`, and inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
-| `tp-table-stack` | Every row becomes a small receipt. Meant for phones: `max-sm:tp-table-stack`, with a `data-label` on every cell. |
-| `tp-fold` | On `<details>`, with one element after the `<summary>`. The same `name` on several keeps only one open. |
-| `tp-dialog`, `tp-dialog-body` | See below. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
-| `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
-| `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
-| `tp-link` | A link in a text. Takes the readable ink of the paper it lies on. |
-| `tp-breadcrumb` | On the `<ol>`, with a `tp-link` in every step and `aria-current="page"` on the last. |
-| `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small; `aria-current="page"` folds the corner. |
-| `tp-tabs`, `tp-tab` | Index tabs, right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. As links to other pages they need no script; for panels on the same page, see [below](#the-optional-script). |
-| `tp-popover` | On a `tp-paper` with `popover`: places it at its button. Without anchor positioning in the browser it opens in the middle. |
-| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`. `tp-menu-item-danger` for what cannot be undone, `aria-pressed="true"` for a tick. Tab moves through it; the script adds the arrow keys. |
-| `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. |
-| `tp-tooltip` | With `tp-badge`, right after the button that names it in `aria-describedby`. Closing it with Esc needs the script. Touch screens have no hover, so put nothing in it that people need. |
-| `tp-toasts`, `tp-toast` | Short messages at the edge of the screen. `tp-toast` goes next to `tp-alert`. They need the script, see [below](#the-optional-script). |
-| `tp-crease`, `tp-perforation` | Dividers for `<hr>`. A perforation comes before a part that can be detached, such as a total. |
-| `tp-progress` | On `<progress>`, with a label and the value in words next to it. Without `value`, holes run along it. `tp-paper-*` sets the colour. |
+| `tp-input-group` | With `tp-input`, on a `<div>` around one `<input>`, a `<span>` with the unit, and a `tp-btn-sm` at the end. |
+| `tp-otp` | With `tp-input`: a code from an SMS, in one input. `--tp-length` is the number of cells, 6 by default; keep `maxlength` the same. |
+| `tp-choice` | The `<label>` around a `tp-check` or `tp-switch` and its text. Makes the whole row 44px high and clickable. |
+| `tp-check` | On a checkbox or a radio button. |
+| `tp-switch` | On a checkbox with `role="switch"`. For what takes effect at once; in a form with a save button use `tp-check`. |
+| `tp-slider` | On `<input type="range">`. The slot fills up to the scrap when `--tp-value` is set (`0%` to `100%`), by the script or by you. Firefox does it by itself. |
+
+| Messages | |
+| --- | --- |
+| `tp-badge` | A status in a word, with a `tp-tone-info`, `-ok`, `-warn` or `-danger`. |
+| `tp-alert` | A message in the page, with a tone as above and its sign. A button with an `aria-label` directly inside goes to the corner. |
+| `tp-toasts`, `tp-toast` | Short notes at the edge of the screen. `tp-toast` goes next to `tp-alert`. They need the script. |
+| `tp-progress` | On `<progress>`, with a label, and the value in words next to it. Without `value`, holes run along it. `tp-paper-*` sets the colour. |
+| `tp-spinner` | Something is being worked on, in a line of text. Grows with the font size. |
 | `tp-skeleton` | A blank strip where something is still loading. Set its size with utilities, and `aria-busy="true"` on the region. |
+
+| Content | |
+| --- | --- |
+| `tp-heading` | Display type. Set the size with `text-*`. |
+| `tp-table` | On a `tp-paper`. Inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
+| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell. Browsers may stop announcing it as a table then; the names of the columns are still read. |
+| `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. |
+| `tp-fold` | An accordion, on `<details>` with one element after the `<summary>`. The same `name` on several keeps only one open. |
+| `tp-crease`, `tp-perforation` | On `<hr>`. A perforation comes before a part that can be detached, such as a total. |
 | `tp-avatar` | Around an `<img>`, or around two letters with `role="img"` and an `aria-label`. Set the size with `size-*`. |
 | `tp-kbd` | A key, on `<kbd>`. |
-| `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. |
 | `tp-prose` | Around text from an editor. Put `tp-crumple-15` on the sheet. Components inside the text keep their own look. |
-| `tp-calendar` | On a `<table>` with a `<button>` per day. Only the look; see below. |
-| `tp-carousel` | On a list of sheets that scrolls sideways and snaps. People swipe, scroll or use the arrow keys, so it needs `tabindex="0"` and an `aria-label`. For buttons, see [the script](#the-optional-script). |
+| `tp-calendar` | On a `<table>` with a `<button>` per day. Only the look, for any date script. |
+| `tp-carousel` | On a list of sheets that scrolls sideways and snaps. It needs `tabindex="0"` and an `aria-label`. |
 
-A button that is working keeps its width and colour, and holes are punched along its edge. CSS cannot stop a second press, so ignore it in your code. Prefer that to `disabled`, which takes the focus away; with both, the button still looks busy:
+| Navigation | |
+| --- | --- |
+| `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. |
+| `tp-tabs`, `tp-tab` | Right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. As links to other pages they need no script. |
+| `tp-breadcrumb` | On the `<ol>`, with a `tp-link` in every step and `aria-current="page"` on the last. |
+| `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small. |
 
-```html
-<button class="tp-btn tp-btn-primary" aria-busy="true">Saving</button>
-<p role="status"><span class="tp-spinner"></span> Loading invoices</p>
-```
+| Above the page | |
+| --- | --- |
+| `tp-popover` | On a `tp-paper` with `popover`: places it at its button. Without anchor positioning in the browser it opens in the middle. To open it above the button, add `[position-area:block-start_span-inline-end]`. |
+| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`. `tp-menu-item-danger` for what cannot be undone. |
+| `tp-tooltip` | With `tp-badge`, right after the control that names it in `aria-describedby`. A touch screen does not show it. |
+| `tp-dialog`, `tp-dialog-body` | On `<dialog>`, around a `tp-paper` with the scrolling part inside. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
+| `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
+| `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
 
-Choose one, with radio buttons inside the labels. For buttons that act, or that switch on and off, use `<button class="tp-btn">` with `aria-pressed` and put `role="group"` and an `aria-label` on the `tp-group`:
-
-```html
-<fieldset class="tp-field">
-  <legend class="tp-label">Show per</legend>
-  <div class="tp-group">
-    <label class="tp-btn"><input type="radio" name="period" /> Day</label>
-    <label class="tp-btn"><input type="radio" name="period" checked /> Week</label>
-  </div>
-</fieldset>
-```
-
-A unit, a code and a slider. The focus and the error of the input show on the whole group:
-
-```html
-<label class="tp-label" for="price">Price</label>
-<div class="tp-input tp-input-group">
-  <span id="unit">Rp</span>
-  <input id="price" inputmode="numeric" aria-describedby="unit" />
-</div>
-
-<input class="tp-input tp-otp" aria-label="Code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" />
-
-<input class="tp-slider" data-tp="slider" type="range" aria-label="Discount" value="60" style="--tp-value: 60%" />
-```
-
-A field with an error. `aria-invalid` tears the lower edge of the control on, down to red paper; for a checkbox or radio button the edge all round. The message can stand before or after the hint:
-
-```html
-<div class="tp-field">
-  <label class="tp-label" for="account">Account number</label>
-  <input class="tp-input" id="account" aria-invalid="true" aria-describedby="account-error" />
-  <p class="tp-error" id="account-error">Use digits only, 10 in total.</p>
-</div>
-```
-
-A table that scrolls on a phone. The `tabindex`, `role` and `aria-label` let people scroll it with the keyboard and know what it is:
-
-```html
-<div class="tp-table-scroll" tabindex="0" role="region" aria-label="Invoices">
-  <table class="tp-table min-w-140">…</table>
-</div>
-```
-
-Or a table that turns into receipts on a phone. Headings with a sort button stay, as a row of buttons. Browsers may stop announcing it as a table then; the names of the columns are still read:
-
-```html
-<table class="tp-table max-sm:tp-table-stack">
-  <thead>
-    <tr><th aria-sort="ascending"><button>Invoice</button></th><th>Amount</th></tr>
-  </thead>
-  <tbody>
-    <tr><td data-label="Invoice">INV-2041</td><td data-label="Amount">Rp1.250.000</td></tr>
-  </tbody>
-</table>
-```
-
-An alert with a title, an action and a close button. A button with an `aria-label` directly inside the alert goes to the corner; [the script](#the-optional-script) or your own code closes the alert:
-
-```html
-<div class="tp-alert tp-tone-warn">
-  <h3 class="font-bold">Three invoices are unpaid</h3>
-  <p>They are more than 14 days late.</p>
-  <div class="mt-3 flex flex-wrap gap-3"><button class="tp-btn tp-btn-sm">Send a reminder</button></div>
-  <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" data-tp="dismiss" aria-label="Close message">✕</button>
-</div>
-```
-
-A calendar, for any date script. For a period, set `data-range` to `start`, `middle` or `end` on every `<td>` of it, and `aria-pressed="true"` on every button. For one date in a form, `<input class="tp-input" type="date">` needs no script:
-
-```html
-<table class="tp-calendar" aria-labelledby="month">
-  <caption>
-    <div>
-      <span id="month">December 2026</span>
-      <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Previous month">‹</button>
-      <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Next month">›</button>
-    </div>
-  </caption>
-  <thead>…</thead>
-  <tbody>
-    <tr><td><button>22</button></td><td><button aria-current="date" aria-pressed="true">23</button></td></tr>
-  </tbody>
-</table>
-```
-
-A dialog. The torn edge stays still while long content scrolls, and focus starts on the safe choice:
-
-```html
-<button class="tp-btn" command="show-modal" commandfor="delete">Delete invoice</button>
-
-<dialog id="delete" class="tp-dialog" aria-labelledby="title">
-  <div class="tp-paper tp-torn p-8">
-    <div class="tp-dialog-body">
-      <h2 class="tp-heading text-2xl" id="title">Delete this invoice?</h2>
-      <form method="dialog">
-        <button class="tp-btn tp-btn-danger">Delete invoice</button>
-        <button class="tp-btn" autofocus>Cancel</button>
-      </form>
-    </div>
-  </div>
-</dialog>
-```
-
-A drawer opens in the same way. `command` works from Chrome 135, Firefox 144 and Safari 26.2. In an older browser the button does nothing, unless you load [the script](#the-optional-script) or call `showModal()` yourself.
-
-A menu. Every `tp-popover` works like this. To open it above its button, add `[position-area:block-start_span-inline-end]`:
-
-```html
-<button class="tp-btn" popovertarget="actions">Actions</button>
-<div class="tp-paper tp-torn tp-popover p-5" popover id="actions">
-  <ul class="tp-menu">
-    <li><a class="tp-menu-item" href="/invoices/2043">Open invoice</a></li>
-    <li><button class="tp-menu-item tp-menu-item-danger">Delete invoice</button></li>
-  </ul>
-</div>
-```
-
-The top of a page. On a small screen the list opens from the button, from `md` it lies on the strip and the button is gone:
-
-```html
-<header class="tp-paper tp-torn-b px-[20px] pt-3 pb-7">
-  <nav class="tp-nav" aria-label="Main">
-    <a class="tp-heading text-2xl" href="/">Your shop</a>
-    <button class="tp-btn tp-btn-sm" popovertarget="main-menu">Menu</button>
-    <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="main-menu">
-      <ul class="tp-menu">
-        <li><a class="tp-menu-item" href="/invoices" aria-current="page">Invoices</a></li>
-        <li><a class="tp-menu-item" href="/customers">Customers</a></li>
-      </ul>
-    </div>
-  </nav>
-</header>
-```
-
-Tabs and a tooltip:
-
-```html
-<nav class="tp-tabs" aria-label="Invoice">
-  <a class="tp-tab" href="/invoices/2043" aria-current="page">Details</a>
-  <a class="tp-tab" href="/invoices/2043/payments">Payments</a>
-</nav>
-<div class="tp-paper tp-torn-x tp-torn-b p-8">…</div>
-
-<button class="tp-btn tp-btn-icon" aria-label="Download" aria-describedby="size">↓</button>
-<span class="tp-badge tp-tooltip" role="tooltip" id="size">PDF, 240 KB</span>
-```
+A button opens a dialog without JavaScript with `command="show-modal"` and `commandfor`, from Chrome 135, Firefox 144 and Safari 26.2. In an older browser it does nothing, unless you load the script or call `showModal()` yourself.
 
 ## The optional script
 
-Everything above works without JavaScript, except where it says so. For what HTML cannot do there is one script, at most 3 KB after gzip and without dependencies:
+Everything above works without JavaScript, except the toasts. For what HTML cannot do there is one script, at most 3 KB after gzip and without dependencies:
 
 ```js
 import 'thorn-paper-css/script'
@@ -308,28 +194,7 @@ An element takes part with one attribute. The script never needs or sets a class
 | `data-tp="dismiss"` on a button in a `tp-alert` | Hides the alert and moves the focus to what comes next. It first sends `tp:dismiss`; `preventDefault()` keeps the alert. | The alert stays |
 | `command="show-modal"` and `"close"` on a button for a `<dialog>` | Makes them work in browsers that do not know them | Works in current browsers |
 
-Tabs with panels:
-
-```html
-<nav class="tp-tabs" data-tp="tabs" aria-label="Invoice">
-  <a class="tp-tab" href="#details">Details</a>
-  <a class="tp-tab" href="#payments">Payments</a>
-</nav>
-<section class="tp-paper tp-torn-x tp-torn-b p-8" id="details">…</section>
-<section class="tp-paper tp-torn-x tp-torn-b p-8" id="payments">…</section>
-```
-
-For a toast, put this once in the page, at the end of `<body>`. The script copies the hidden note, so the words and the class names are yours:
-
-```html
-<div class="tp-toasts" data-tp="toasts" popover="manual" role="status" aria-atomic="false">
-  <div class="tp-alert tp-toast" data-tp="toast" hidden>
-    <p data-tp="text"></p>
-    <button class="tp-btn tp-btn-sm" data-tp="action"></button>
-    <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" data-tp="dismiss" aria-label="Close">✕</button>
-  </div>
-</div>
-```
+For a toast the page holds one hidden note that the script copies, so the words and the class names are yours. Its HTML is under “Toasts” in the [catalogue](#start). Then:
 
 ```js
 import { toast } from 'thorn-paper-css/script'
@@ -362,24 +227,45 @@ One brand colour is enough, pale or dark. Set it on `:root`:
 }
 ```
 
-The rest follows from it, in light and dark mode. Set one of these yourself if you want another result:
+What is written on it, links and the selected row follow from it, in light and dark mode. `--tp-color-danger` works the same way. This needs Chrome 119, Firefox 128 or Safari 18. In older versions the default colours are right, but with your own `action` you also have to set `on-action` and `action-ink`, per mode.
 
-| Variable | Used for | Default |
+You can set all of these:
+
+| Variable | Used for | Default, light / dark |
 | --- | --- | --- |
-| `--tp-color-action` | The paper of a primary button and of a ticked checkbox | yours |
-| `--tp-color-on-action` | What is written on it | black or white, whichever is readable |
-| `--tp-color-action-ink` | Links, ghost buttons, focus rings | the same colour, darker or lighter until it is readable on a sheet |
-| `--tp-color-action-tint` | The selected row | a pale version, in dark mode a deep one |
+| `--tp-color-action` | A primary button, a ticked checkbox, a switch, a progress bar | `#124aa8` / `#94c0ff` |
+| `--tp-color-on-action` | What is written on it | follows: black or white |
+| `--tp-color-action-ink` | Links, ghost buttons, focus rings | follows: readable on a sheet |
+| `--tp-color-action-tint` | The selected row, the days of a period | follows: a pale / a deep version |
+| `--tp-color-danger`, `-on-danger`, `-danger-ink` | A danger button, what is written on it, errors | `#9a220a` / `#ffaa96`, the rest follows |
+| `--tp-color-ground`, `-sheet` | The page, and the sheets on it | `#d3dad8`, `#f4f6f6` / `#1f252f`, `#333b49` |
+| `--tp-color-scrap`, `-field` | Buttons, and the paper in a hole | `#ffffff`, `#ffffff` / `#4a5468`, `#181c24` |
+| `--tp-color-tray` | What lies back: a badge without a tone, a disabled control, the other tabs | `#e2e7e6` / `#272d38` |
+| `--tp-color-ink`, `-muted`, `-placeholder` | Text, hints, an example in an empty field | `#1a2036`, `#2b3348`, `#5c6579` / `#f2f4f4`, `#b4bcc9`, `#98a1b1` |
+| `--tp-color-line` | Dotted lines and perforations | `#6b7388` / `#8791a3` |
+| `--tp-color-head`, `-on-head` | The head of a table and a tooltip, and the text on them | `#1a2036`, `#ffffff` / `#4a5468`, `#f2f4f4` |
+| `--tp-color-info-tint`, `-ok-tint`, `-warn-tint`, `-danger-tint` | Badges, alerts and toasts of that tone | pale / deep |
+| `--tp-font-display`, `--tp-font-body` | Headings, and everything else | Archivo, Atkinson Hyperlegible Next |
+| `--tp-crumple-ground`, `-sheet`, `-action` | How crumpled the page, a sheet and a coloured button are | `36%`, `35%`, `60%` / `90%`, `75%`, `45%` |
+| `--tp-control-height`, `--tp-control-pad` | The size of buttons and inputs, each also with `-sm` and `-lg` | `3.25rem`, `26px` |
 
-`--tp-color-danger` works the same way, with `--tp-color-on-danger` and `--tp-color-danger-ink`. Only the thin red layer in a wrong field does not follow, because it is an image: replace `--tp-torn-edge`, `--tp-torn-check` and `--tp-torn-radio` with your own. `--tp-control-height` and `--tp-control-pad`, each also with `-sm` and `-lg`, set the size of buttons and inputs; an input has 6px less padding.
+What you set on `:root` counts in both modes. Except for `action` and `danger`, give the dark value as well, and check the contrast yourself:
 
-This needs Chrome 119, Firefox 128 or Safari 18. In older versions the default colours are right, but with your own `action` you also have to set `on-action` and `action-ink`, per mode.
+```css
+:root {
+  --tp-color-sheet: #fdf3dc;
 
-All colours are also Tailwind colours: `text-tp-muted`, `bg-tp-tray`, `border-tp-line`.
+  @variant dark {
+    --tp-color-sheet: #40392b;
+  }
+}
+```
+
+Most colours are also Tailwind colours, such as `text-tp-muted`, `bg-tp-tray` and `border-tp-line`. `text-tp-action-ink` and `text-tp-danger-ink` are readable on `tp-paper`, but not in the folds of `tp-ground` or `tp-alert`; use the normal text colour or `text-tp-muted` there.
 
 Dark mode follows your Tailwind `dark` variant: the system setting by default, or a class if you redefined the variant. In that case the class must be on `<html>`.
 
-Folds make paper darker in places. `text-tp-action-ink` and `text-tp-danger-ink` are readable on `tp-paper`, but not on `tp-ground` or `tp-alert`. Use the normal text colour or `text-tp-muted` there.
+The thin red layer in a wrong field is an image, so it does not follow `danger`. Replace `--tp-torn-edge`, `--tp-torn-check` and `--tp-torn-radio` with your own.
 
 ## Accessibility
 
@@ -405,6 +291,8 @@ What is up to you:
 - Buttons and inputs are 52px high, so the torn edge stays clear of the text. The `-sm` sizes also have a smaller tear.
 - Prefer `<button>` to `<input type="submit">`. An input has no pseudo-elements, so it has the paper but no shadow.
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
+- `tp-paper` and `tp-alert` work on an element with `popover`, `absolute`, `fixed` or `sticky`, and change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.
+- For a period in a `tp-calendar`, write `data-range` with `start`, `middle` or `end` on every `<td>` of it, and `aria-pressed="true"` on every button. For one date in a form, `<input class="tp-input" type="date">` needs no script.
 - The script needs a browser with `popover`: Chrome 114, Firefox 125 or Safari 17.
 - The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.
 - `@import "tailwindcss" important` is not supported, because it reverses the order in which these styles apply.
