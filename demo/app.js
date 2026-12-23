@@ -222,14 +222,16 @@ const undos = [] // what can be undone, the last one at the end
 function offerUndo(...undo) {
   undos.push(...undo)
   closeUndo?.()
-  const [last, earlier] = undos.toReversed()
+  const last = undos.at(-1)
   if (!last) return
   const onClick = () => {
     undos.pop()
     last.restore()
     offerUndo()
   }
-  closeUndo = toast(earlier ? `${last.text} Before that: ${earlier.text}` : last.text, { tone: last.tone, action: { label: 'Undo', onClick } })
+  const name = nameOf(last.invoice)
+  const more = undos.length > 1 ? ` After it you can undo ${undos.length - 1} more.` : ''
+  closeUndo = toast(`${name} ${last.done}.${more}`, { tone: last.tone, action: { label: `Undo ${name}`, onClick } })
 }
 
 /** Stands for a call to a server. A second press while it runs does nothing. */
@@ -341,7 +343,7 @@ const actions = {
       invoices = [...invoices, invoice].sort((a, b) => b.number - a.number)
       show(invoice)
     }
-    offerUndo({ text: `${nameOf(invoice)} deleted.`, restore })
+    offerUndo({ invoice, done: 'deleted', restore })
   },
 }
 
@@ -352,8 +354,14 @@ function markPaid(invoice, paid) {
     invoice.paid = !paid
     show(invoice)
   }
-  offerUndo({ text: `${nameOf(invoice)} marked as ${paid ? 'paid' : 'unpaid'}.`, tone: paid ? 'success' : 'info', restore })
+  offerUndo({ invoice, done: `marked as ${paid ? 'paid' : 'unpaid'}`, tone: paid ? 'success' : 'info', restore })
 }
+
+// The menu marks the part of the page that people went to.
+addEventListener('hashchange', () => {
+  const links = [...$('main-menu').querySelectorAll('a')]
+  if (links.some(({ hash }) => hash === location.hash)) for (const link of links) link.ariaCurrent = link.hash === location.hash ? 'true' : null
+})
 
 // Whoever closes the note with "Undo" by its ✕ is done with everything in it.
 document.addEventListener('click', ({ target }) => {

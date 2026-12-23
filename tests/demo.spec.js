@@ -64,9 +64,9 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await expect(row).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Actions for INV-2047' })).toBeFocused() // the row that took its place
   await chooseLast()
-  await expect(toast).toContainText('INV-2047 deleted. Before that: INV-2048 deleted.')
+  await expect(toast).toContainText('INV-2047 deleted. After it you can undo 1 more.')
 
-  const undo = toast.getByRole('button', { name: 'Undo' })
+  const undo = toast.getByRole('button', { name: /^Undo INV-/ })
   for (let i = 0; i < 12 && !(await undo.evaluate((button) => button === document.activeElement)); i++) await press(next)
   await expect(undo).toBeFocused()
   await press('Enter')
