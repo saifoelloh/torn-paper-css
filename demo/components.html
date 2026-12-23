@@ -172,6 +172,21 @@
         </div>
       </section>
 
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Sakelar</h2>
+        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2">
+          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" /> Kirim pengingat</label>
+          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked /> Terima QRIS</label>
+          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" disabled /> Mode luring</label>
+          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked disabled /> Cadangan harian</label>
+        </div>
+        <div class="tp-field">
+          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" aria-invalid="true" aria-describedby="switch-error" /> Rekening aktif</label>
+          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked aria-invalid="true" aria-describedby="switch-error" /> Tarik otomatis</label>
+          <p class="tp-error" id="switch-error">Aktifkan rekening sebelum penarikan otomatis.</p>
+        </div>
+      </section>
+
       <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan">
         <div class="tp-alert tp-tone-info"><strong>Info.</strong> Nota baru dikirim setiap pukul 08.00.</div>
         <div class="tp-alert tp-tone-ok"><strong>Terkirim.</strong> Salinan sudah sampai di pelanggan.</div>

@@ -72,6 +72,16 @@
     --tp-hole-lips: var(--tp-image-hole-t), var(--tp-image-hole-b), var(--tp-image-hole-l), var(--tp-image-hole-r);
     --tp-edge-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
 
+    /* The scrap that slides in a slot (tp-switch, tp-slider): a fold to hold it by, its torn lip, and the paper. */
+    --tp-handle:
+      linear-gradient(90deg, #0000 calc(50% - 1px), rgb(var(--tp-shadow) / 0.34) 0 50%, rgb(255 255 255 / var(--tp-crease-light)) 0 calc(50% + 1px), #0000 0),
+      var(--tp-image-handle) 0 0 / 100% 100%,
+      linear-gradient(color-mix(in srgb, var(--tp-color-scrap) calc(100% - var(--tp-crumple-sheet)), transparent) 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat,
+      var(--tp-image-crumple) center / calc(100% - 6px) calc(100% - 6px) no-repeat,
+      linear-gradient(var(--tp-color-scrap) 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat;
+    --tp-handle-blend: normal, normal, normal, multiply, normal;
+    --tp-handle-shadow: drop-shadow(0 0 0.5px rgb(var(--tp-shadow))) drop-shadow(0 2px 2px rgb(var(--tp-shadow) / 0.5));
+
     @variant dark {
       @media not print {
         --tp-color-ground: #1f252f;

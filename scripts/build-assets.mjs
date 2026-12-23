@@ -264,6 +264,22 @@ function tornEdge(seed, length = 480, depth = 16) {
   return (colour) => torn(length, depth, colour, path((x) => red(x) + 1.2 + nibble(x) ** 2 * 3), path(red))
 }
 
+/** The scrap in a slot (tp-switch, tp-slider): only its white lip and contour. The paper is a plain layer below, so nothing has to be masked and it can have a shadow. */
+function handle(seed) {
+  const next = random(seed)
+  const outline = (inset, jitter) =>
+    Array.from({ length: 40 }, (_, i) => {
+      const angle = (i / 40) * 2 * Math.PI
+      const [cos, sin] = [Math.cos(angle), Math.sin(angle)]
+      const radius = (13.4 - inset - jitter * next()) / Math.max(Math.abs(cos), Math.abs(sin))
+      return `${(14 + cos * radius).toFixed(1)} ${(14 + sin * radius).toFixed(1)}`
+    }).join('L')
+  return svgUrl(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' preserveAspectRatio='none'>` +
+      `<path fill='#fff' fill-rule='evenodd' d='M${outline(0, 1.3)}zM${outline(2.4, 1.5)}z'/></svg>`,
+  )
+}
+
 /** Checkbox and radio: torn wider all the way round, so it also shows when the box is ticked. */
 function tornRing(seed, round) {
   const next = random(seed)
@@ -292,6 +308,7 @@ function tornSign(seed, shapes) {
   return svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='20' height='22' viewBox='0 0 20 22'><path fill-rule='evenodd' d='M${shapes.map(ragged).join('zM')}z'/></svg>`)
 }
 
+lines.push(`--tp-image-handle: ${handle(3)};`)
 const edges = { 'torn-edge': tornEdge(140), 'torn-check': tornRing(9, false), 'torn-radio': tornRing(5, true) }
 for (const [name, draw] of Object.entries(edges)) for (const [mode, red] of Object.entries(RED)) lines.push(`--tp-image-${name}${mode}: ${draw(red)};`)
 const signs = {

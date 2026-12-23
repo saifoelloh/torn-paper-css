@@ -69,7 +69,11 @@ The depth of a tear is in px, so the padding that keeps text clear of it is too.
 
 ## No `filter`
 
-A `drop-shadow` filter would follow the torn edge, but it breaks `position: fixed` inside the paper and is costly to paint. The shadow is a `box-shadow` on a slightly smaller box instead.
+A `drop-shadow` filter would follow the torn edge, but it breaks `position: fixed` inside the paper and is costly to paint. The shadow is a `box-shadow` on a slightly smaller box instead. The scrap of a switch and a slider is the exception: it is small and has nothing inside.
+
+## The scrap in a slot has no mask
+
+A mask would cut off its shadow, and without a shadow a white scrap disappears in the slot. So its torn lip is an image with an empty middle (`--tp-image-handle`), and plain paper lies below it.
 
 ## Nested cascade layers
 

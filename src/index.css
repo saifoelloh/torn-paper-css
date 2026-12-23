@@ -10,6 +10,7 @@
 @import "./components/field.css";
 @import "./components/input.css";
 @import "./components/check.css";
+@import "./components/switch.css";
 @import "./components/table.css";
 @import "./components/fold.css";
 @import "./components/dialog.css";

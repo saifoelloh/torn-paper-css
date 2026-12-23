@@ -60,7 +60,7 @@ States are not classes. They come from HTML, so what people see and what a scree
 | Invalid | `aria-invalid="true"`, or let the browser's own validation set it |
 | Disabled | `disabled`; on a link `aria-disabled="true"`, without `href` |
 | Busy | `aria-busy="true"` on the button |
-| Chosen button | `aria-pressed="true"` on a toggle, `aria-current="page"` on a link |
+| Chosen button | `aria-pressed="true"` on a toggle, `aria-current="page"` on a link, `checked` on the radio button inside a label |
 | Read-only | `readonly` |
 | Chosen row | `aria-selected="true"` on the `<tr>` |
 | Open accordion | `open` on the `<details>` |
@@ -98,6 +98,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
 | `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
 | `tp-check` | For checkboxes and radio buttons. |
+| `tp-switch` | On a checkbox with `role="switch"`, inside a `tp-choice`. For what takes effect at once; in a form with a save button use `tp-check`. |
 | `tp-badge`, `tp-alert` | Take a `tp-tone-info`, `-ok`, `-warn` or `-danger`. |
 | `tp-table` | Put it inside a `tp-paper`, and inside a `tp-table-scroll` if it can be wider than a phone. |
 | `tp-fold` | On `<details>`, with one element after the `<summary>`. |
@@ -216,7 +217,7 @@ The rest follows from it, in light and dark mode. Set one of these yourself if y
 | `--tp-color-action-ink` | Links, ghost buttons, focus rings | the same colour, darker or lighter until it is readable on a sheet |
 | `--tp-color-action-tint` | The selected row | a pale version, in dark mode a deep one |
 
-`--tp-color-danger` works the same way, with `--tp-color-on-danger` and `--tp-color-danger-ink`. Only the thin red layer in a wrong field does not follow, because it is an image: replace `--tp-torn-edge`, `--tp-torn-check` and `--tp-torn-radio` with your own. `--tp-control-height` and `--tp-control-pad`, each also with `-sm` and `-lg`, set the size of buttons.
+`--tp-color-danger` works the same way, with `--tp-color-on-danger` and `--tp-color-danger-ink`. Only the thin red layer in a wrong field does not follow, because it is an image: replace `--tp-torn-edge`, `--tp-torn-check` and `--tp-torn-radio` with your own. `--tp-control-height` and `--tp-control-pad`, each also with `-sm` and `-lg`, set the size of buttons and inputs; an input has 6px less padding.
 
 This needs Chrome 119, Firefox 128 or Safari 18. In older versions the default colours are right, but with your own `action` you also have to set `on-action` and `action-ink`, per mode.
 
@@ -247,7 +248,7 @@ What is up to you:
 
 ## Good to know
 
-- Buttons and inputs are 52px high, so the torn edge stays clear of the text. For a smaller button use `tp-btn-sm`, which also has a smaller tear.
+- Buttons and inputs are 52px high, so the torn edge stays clear of the text. The `-sm` sizes also have a smaller tear.
 - Prefer `<button>` to `<input type="submit">`. An input has no pseudo-elements, so it has the paper but no shadow.
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
 - The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.
