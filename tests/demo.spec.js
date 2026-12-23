@@ -36,11 +36,11 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await press(next, next, 'ControlOrMeta+a')
   await keyboard.type('12.50')
   await press('Enter', 'Enter') // the second one, while it is saving, does nothing
-  await expect(toast).toContainText('INV-2048 saved and sent to orders@harbour.example.com.')
+  await expect(toast).toContainText('INV-2048 saved and sent to Harbour Cafe.')
   await expect(row).toHaveAttribute('aria-selected', 'true')
   await expect(row).toContainText('$12.50')
   await expect(page.locator('#new [aria-invalid]')).toHaveCount(0)
-  await expect(page.locator('#shown')).toHaveText('1 to 5 of 8 invoices')
+  await expect(page.locator('#shown')).toHaveText('8 invoices, page 1 of 2')
 
   await expect(row.getByRole('button', { name: 'INV-2048', exact: true })).toBeFocused()
   await press(next, 'Enter')

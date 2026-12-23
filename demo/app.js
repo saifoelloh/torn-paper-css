@@ -75,12 +75,7 @@ function receipt(invoice) {
     terms: terms[statusOf(invoice)],
     note: note && `Note: ${note}`,
   })
-  for (const [what, price] of invoice.items) {
-    const [term, value] = ['dt', 'dd'].map((name) => document.createElement(name))
-    term.textContent = what
-    value.textContent = money(price)
-    part.querySelector('dl').append(term, value)
-  }
+  part.querySelector('dl').append(...invoice.items.map(([what, price]) => copy('item', { what, price: money(price) })))
   return part
 }
 
@@ -112,37 +107,36 @@ function emptyRow() {
   const nothing = !invoices.length
   return copy('empty', {
     title: filters[chosenTab()][1],
-    advice: nothing ? 'Write one with the form. Load the page again to get the examples back.' : 'The other tabs have more.',
+    advice: nothing ? 'Write one with the form. Load the page again to get the examples back.' : 'Look in the other tabs.',
     action: nothing ? 'Write an invoice' : 'Show all invoices',
   })
 }
 
 function pageButton(index) {
-  const item = document.createElement('li')
-  item.innerHTML = `<button class="tp-btn" id="page-${index}" aria-label="Page ${index + 1}">${index + 1}</button>`
-  if (index === page) item.firstChild.setAttribute('aria-current', 'page')
-  return item
+  const part = copy('page', { number: index + 1 })
+  const button = part.querySelector('button')
+  button.id = `page-${index}`
+  button.setAttribute('aria-label', `Page ${index + 1}`)
+  if (index === page) button.setAttribute('aria-current', 'page')
+  return part
 }
 
-function render() {
-  const focused = document.activeElement
-  const focusedRow = [...$('rows').children].indexOf(focused.closest('tr'))
-
-  // the list
+function writeList() {
   const list = listOf(chosenTab())
   const pages = Math.max(1, Math.ceil(list.length / perPage))
   page = Math.min(page, pages - 1)
-  const from = page * perPage
-  const visible = list.slice(from, from + perPage)
+  const visible = list.slice(page * perPage, (page + 1) * perPage)
   $('rows').replaceChildren(...(visible.length ? visible.map(row) : [emptyRow()]))
   $('pages').replaceChildren(...Array.from({ length: pages }, (_, index) => pageButton(index)))
   $('paging').hidden = pages === 1
-  $('shown').textContent = pages === 1 ? plural(list.length, 'invoice') : `${from + 1} to ${from + visible.length} of ${plural(list.length, 'invoice')}`
+  $('shown').textContent = plural(list.length, 'invoice') + (pages > 1 ? `, page ${page + 1} of ${pages}` : '')
   $('download').hidden = !list.length
   $('download-tip').textContent = `CSV, ${plural(list.length, 'invoice')}`
   for (const tab of $('tabs').children) tab.querySelector('span').textContent = listOf(tab.id).length
+}
 
-  // the invoice that could not be sent
+/** The message about the invoice that could not be sent. */
+function writeFailed() {
   const failed = invoices.find((invoice) => statusOf(invoice) === 'Not sent')
   if (failed && $('failed').hidden) {
     $('failed-title').textContent = `${nameOf(failed)} was not sent`
@@ -151,28 +145,42 @@ function render() {
     tell($('failed-email'), problem($('failed-email')))
   }
   $('failed').hidden = !failed
+}
 
-  // the strip across the page; only two of the examples are late, and a new invoice is not
+/** The strip across the page. Only two of the examples are late, and a new invoice is not. */
+function writeOverdue() {
   const late = listOf('tab-overdue')
   const isReminded = late.every(({ reminded }) => reminded)
-  const oldest = Math.max(...late.map(daysLate))
+  const oldest = plural(Math.max(...late.map(daysLate)), 'day')
   $('overdue-title').textContent = `${['Nothing is', 'One invoice is', 'Two invoices are'][late.length]} overdue`
-  $('overdue-text').textContent = !late.length
-    ? 'Nobody needs a reminder today.'
-    : `${late.length > 1 ? 'The oldest' : 'It'} is ${plural(oldest, 'day')} late.${isReminded ? ' Reminders went out today, so the next ones can go tomorrow.' : ''}`
+  $('overdue-text').textContent = late.length
+    ? `${late.length > 1 ? 'The oldest' : 'It'} is ${oldest} late.${isReminded ? ' Reminders went out today, so the next ones can go tomorrow.' : ''}`
+    : 'Nobody needs a reminder today.'
   $('overdue').classList.toggle('tp-stock-pink', late.length > 0)
   $('overdue').classList.toggle('tp-stock-blue', !late.length)
   $('remind-all').hidden = !late.length
-  $('remind-all').ariaDisabled = isReminded ? 'true' : null
+  $('remind-all').ariaDisabled = isReminded ? 'true' : null // not `disabled`, which would drop the focus
   $('show-overdue').textContent = late.length ? 'Show them' : 'Show all invoices'
+}
 
-  // the two receipts
+/** The yellow sheet, and the receipt next to the title. */
+function writeSums() {
+  const sumOf = (list) => money(list.reduce((sum, invoice) => sum + totalOf(invoice), 0))
   const owed = listOf('tab-unpaid')
-  const sum = (some) => money(some.reduce((sum, invoice) => sum + totalOf(invoice), 0))
-  $('owed').textContent = sum(owed)
-  $('owed-text').textContent = owed.length ? `On ${plural(owed.length, 'invoice')}. ${late.length ? sum(late) : 'Nothing'} of it is overdue.` : 'Everybody has paid.'
+  const late = listOf('tab-overdue')
+  $('owed').textContent = sumOf(owed)
+  $('owed-text').textContent = owed.length ? `On ${plural(owed.length, 'invoice')}. ${late.length ? sumOf(late) : 'None'} of it is overdue.` : 'Everybody has paid.'
   $('newest').hidden = !invoices.length
   if (invoices.length) $('newest').replaceChildren(receipt(invoices[0]))
+}
+
+function render() {
+  const focused = document.activeElement
+  const focusedRow = [...$('rows').children].indexOf(focused.closest('tr'))
+  writeList()
+  writeFailed()
+  writeOverdue()
+  writeSums()
 
   // The button that had the focus is a new one now. If its row is gone, the same button in the row that took its place.
   if (focused.isConnected) return
@@ -183,6 +191,7 @@ function render() {
 
 /** Goes to an invoice in the list and marks it. */
 function show(invoice) {
+  if (!invoices.includes(invoice)) return render() // it was deleted in the meantime
   chosen = invoice
   if (!listOf(chosenTab()).includes(invoice)) $('tab-all').click()
   page = Math.floor(listOf(chosenTab()).indexOf(invoice) / perPage)
@@ -191,11 +200,14 @@ function show(invoice) {
   $(`open-${invoice.number}`).scrollIntoView({ block: 'center' })
 }
 
-const notes = []
-/** Not more than two notes at once, or they cover the list on a phone. */
+let closeNews = () => {}
+const undos = []
+/** News goes when the next note comes, and only two notes with "Undo" stay, or they cover the list on a phone. */
 function say(text, options) {
-  notes.push(toast(text, options))
-  if (notes.length > 2) notes.shift()()
+  closeNews()
+  const close = toast(text, options)
+  if (!options.action) closeNews = close
+  else if (undos.push(close) > 2) undos.shift()()
 }
 
 /** Stands for a call to a server. A second press while it runs does nothing. */
@@ -218,13 +230,13 @@ function work(button, label, done) {
 const amountOf = (text) => Number(text.replace(/[$,\s]/g, ''))
 
 /** A sentence that says how to fix it, or nothing when the field is right. */
-function problem({ name, value, validity }) {
+function problem({ name, value }) {
   const text = value.trim()
   if (name === 'customer' && !text) return 'Write who the invoice is for.'
   if (name === 'what' && !text) return 'Write what you sold, for example: Flour 25 kg.'
   if (name === 'email') {
     if (!text) return 'Write the address the invoice goes to.'
-    if (validity.typeMismatch || !/\.\w+$/.test(text)) return 'Check the address. It should look like name@example.com.'
+    if (!/^[^\s@,;]+@[^\s@,;.]+(\.[^\s@,;.]+)+$/.test(text)) return 'Check the address. It should look like name@example.com.'
   }
   if (name === 'amount') {
     if (!text) return 'Write the amount, for example: 120.50.'
@@ -298,7 +310,7 @@ const actions = {
   remind(invoice) {
     invoice.reminded = true
     render()
-    say(`Reminder sent to ${invoice.email}.`, { tone: 'ok' })
+    say(`Reminder sent to ${invoice.customer}.`, { tone: 'ok' })
   },
   delete(invoice) {
     invoices = invoices.filter((other) => other !== invoice)
@@ -378,7 +390,7 @@ $('failed').addEventListener('submit', (event) => {
   event.preventDefault()
   if (!isRight(event.target)) return
   const invoice = invoices.find((invoice) => statusOf(invoice) === 'Not sent')
-  const email = $('failed-email').value
+  const email = $('failed-email').value.trim()
   work($('send-again'), 'Sending', () => {
     Object.assign(invoice, { email, failed: false })
     show(invoice)
@@ -408,7 +420,7 @@ $('new').addEventListener('submit', (event) => {
     const invoice = {
       number: nextNumber++,
       customer: customer.trim(),
-      email,
+      email: email.trim(),
       sent: inDays(0),
       due: inDays(Number(days)),
       payment,
@@ -419,7 +431,7 @@ $('new').addEventListener('submit', (event) => {
     invoices = [invoice, ...invoices]
     clearForm()
     show(invoice)
-    say(`${nameOf(invoice)} saved and sent to ${email}.`, { tone: 'ok' })
+    say(`${nameOf(invoice)} saved and sent to ${invoice.customer}.`, { tone: 'ok' })
   })
 })
 

@@ -12,8 +12,8 @@
     <script type="module" src="./app.js"></script>
   </head>
   <body class="tp-ground">
-    <header class="tp-paper tp-torn-b px-[20px] pt-3 pb-7 sm:px-8">
-      <nav class="tp-nav mx-auto max-w-6xl lg:px-8" aria-label="Main">
+    <header class="tp-paper tp-torn-b pt-3 pb-7">
+      <nav class="tp-nav mx-auto max-w-6xl px-[20px] sm:px-8" aria-label="Main">
         <a class="tp-heading text-2xl" href="./">Corner Grocer</a>
         <button class="tp-btn tp-btn-sm" popovertarget="main-menu">Menu</button>
         <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="main-menu" data-tp="menu">
@@ -33,6 +33,7 @@
           <h1 class="tp-heading max-w-[10ch] text-[clamp(2.75rem,8.4vw,6rem)]">Know who still owes you</h1>
           <p class="mt-5 max-w-md text-lg">Write an invoice in a minute, see what is late, and remind everybody with one button.</p>
           <p class="mt-3 max-w-md">This is a demo of thorn-paper-css. Press everything: nothing is stored or sent.</p>
+          <noscript><p class="mt-3 max-w-md font-bold">This demo needs JavaScript. The components do not.</p></noscript>
         </div>
         <article class="tp-paper tp-torn tp-crumple-60 rotate-[1.5deg] px-[28px] py-10" id="newest" aria-label="Newest invoice"></article>
       </div>
@@ -43,16 +44,17 @@
           <p class="mt-3 max-w-md text-lg" id="overdue-text"></p>
           <div class="mt-6 flex flex-wrap gap-4">
             <button class="tp-btn" id="remind-all" aria-describedby="overdue-text">Send reminders</button>
-            <a class="tp-btn tp-btn-ghost" id="show-overdue" href="#invoices"></a>
+            <a class="tp-btn tp-btn-ghost" id="show-overdue" href="#tabs"></a>
           </div>
         </div>
       </section>
 
-      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-[20px] py-14 sm:px-8 lg:grid-cols-5 lg:py-20">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-[20px] py-14 sm:px-8 lg:grid-cols-5 lg:pt-20">
         <form class="tp-paper tp-torn scroll-mt-6 px-[28px] pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-14 lg:col-span-3" id="new" aria-labelledby="new-title" autocomplete="off" novalidate>
           <h2 class="tp-heading text-2xl" id="new-title">New invoice</h2>
           <p class="mt-1 text-tp-muted" id="new-text">Here is an example. Save it, or clear the form and write your own.</p>
 
+          <!-- No `required` and no type="email": the browser would mark those fields as well, at another moment than app.js. -->
           <div class="mt-6 grid gap-5 sm:grid-cols-2">
             <div class="tp-field">
               <label class="tp-label" for="customer">Customer</label>
@@ -61,7 +63,7 @@
             </div>
             <div class="tp-field">
               <label class="tp-label" for="email">Email</label>
-              <input class="tp-input" id="email" name="email" type="email" value="orders@harbourcafe.example.com" maxlength="120" aria-required="true" aria-describedby="email-error" />
+              <input class="tp-input" id="email" name="email" inputmode="email" autocapitalize="none" value="orders@harbourcafe.example.com" maxlength="120" aria-required="true" aria-describedby="email-error" />
               <p class="tp-error" id="email-error" hidden></p>
             </div>
             <div class="tp-field">
@@ -114,7 +116,7 @@
         <div class="grid grid-cols-1 content-start gap-10 lg:col-span-2">
           <section class="tp-paper tp-stock-yellow tp-torn -rotate-1 px-[28px] py-10 sm:px-10 sm:py-12" aria-labelledby="owed-title">
             <h2 class="tp-heading text-2xl" id="owed-title">Still owed to you</h2>
-            <p class="tp-heading mt-4 text-5xl tabular-nums wrap-anywhere" id="owed"></p>
+            <p class="tp-heading mt-4 text-[min(3rem,13vw)] leading-none tabular-nums wrap-anywhere" id="owed"></p>
             <hr class="tp-perforation my-5 border-current!" />
             <p id="owed-text"></p>
           </section>
@@ -152,14 +154,14 @@
             <div class="mt-3 flex flex-wrap items-start gap-4">
               <div class="tp-field max-w-md grow basis-60">
                 <label class="tp-label" for="failed-email" id="failed-label"></label>
-                <input class="tp-input" id="failed-email" name="email" type="email" maxlength="120" aria-required="true" aria-describedby="failed-email-error" />
+                <input class="tp-input" id="failed-email" name="email" inputmode="email" autocapitalize="none" maxlength="120" aria-required="true" aria-describedby="failed-email-error" />
                 <p class="tp-error" id="failed-email-error" hidden></p>
               </div>
               <button class="tp-btn sm:mt-7" id="send-again">Send again</button>
             </div>
           </form>
 
-          <div class="tp-tabs" id="tabs" data-tp="tabs" aria-label="Which invoices">
+          <div class="tp-tabs scroll-mt-6" id="tabs" data-tp="tabs" aria-label="Which invoices">
             <button class="tp-tab max-sm:px-3" id="tab-all" aria-controls="list" aria-selected="true">All <span class="max-sm:hidden"></span></button>
             <button class="tp-tab max-sm:px-3" id="tab-unpaid" aria-controls="list">Unpaid <span class="max-sm:hidden"></span></button>
             <button class="tp-tab max-sm:px-3" id="tab-overdue" aria-controls="list">Overdue <span class="max-sm:hidden"></span></button>
@@ -183,19 +185,24 @@
             </div>
           </div>
 
-          <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p id="shown" role="status"></p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <nav id="paging" aria-label="Pages of the list"><ul class="tp-pagination" id="pages"></ul></nav>
+            <p id="shown" role="status"></p>
           </div>
         </section>
       </div>
     </main>
 
+    <!-- The space below it is for two notes: on a phone they would cover the pages of the list. -->
+    <footer class="mx-auto max-w-6xl px-[20px] pb-56 sm:px-8 sm:pb-20">
+      <p>Made with thorn-paper-css. <a class="tp-link" href="./components.html">See all components</a></p>
+    </footer>
+
     <dialog class="tp-dialog" id="dialog" closedby="any">
       <div class="tp-paper tp-torn px-[28px] py-10 sm:px-10 sm:py-12">
         <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Close invoice">✕</button></form>
         <div class="tp-dialog-body">
-          <div class="contents" id="opened"></div>
+          <div class="contents [&>h2]:pe-11" id="opened"></div>
           <div class="mt-6 flex flex-wrap gap-4">
             <button class="tp-btn tp-btn-primary" data-do="correct">Correct the address</button>
             <button class="tp-btn tp-btn-primary" data-do="paid">Mark as paid</button>
@@ -212,11 +219,15 @@
       <h2 class="tp-heading text-2xl" data-text="number"></h2>
       <p class="wrap-anywhere" data-text="who"></p>
       <hr class="tp-crease my-4" />
-      <dl class="grid grid-cols-[1fr_auto] gap-2 tabular-nums wrap-anywhere [&>dd]:text-end"></dl>
+      <dl class="grid gap-2 tabular-nums"></dl>
       <hr class="tp-perforation my-4" />
       <p class="flex flex-wrap items-baseline justify-between"><span class="font-bold">Total</span><span class="tp-heading text-3xl" data-text="total"></span></p>
       <p class="mt-3" data-text="terms"></p>
       <p class="wrap-anywhere" data-text="note"></p>
+    </template>
+
+    <template id="item">
+      <div class="flex flex-wrap justify-between gap-x-4"><dt class="wrap-anywhere" data-text="what"></dt><dd class="ms-auto" data-text="price"></dd></div>
     </template>
 
     <!-- On a phone the list has no menus: a press on the receipt opens the invoice, with the same buttons. -->
@@ -245,12 +256,16 @@
       </tr>
     </template>
 
+    <template id="page">
+      <li><button class="tp-btn" data-text="number"></button></li>
+    </template>
+
     <template id="empty">
       <tr>
         <td class="tp-table-empty" colspan="6">
           <p class="tp-heading text-2xl" data-text="title"></p>
           <p class="mt-2" data-text="advice"></p>
-          <button class="tp-btn mt-5" data-text="action"></button>
+          <button class="tp-btn mt-5" id="empty-action" data-text="action"></button>
         </td>
       </tr>
     </template>
