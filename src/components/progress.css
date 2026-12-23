@@ -1,0 +1,99 @@
+/*
+ * A strip of paper pushed into a slot, its front end torn. For <progress>; the value also belongs in words next to it.
+ * Without `value` nobody knows how long it takes, so holes run along the slot, as in tp-spinner.
+ */
+@utility tp-progress {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-action);
+    --tp-slot: var(--tp-color-field);
+    --tp-mark: var(--tp-none), var(--tp-none);
+    --tp-front: 100%; /* the side of the torn end */
+    --tp-front-clip: inset(0 2px 0 0); /* the tear does not reach the outermost pixels */
+    --tp-front-lip: var(--tp-image-lip-r);
+    --tp-front-tear: var(--tp-image-tear-r);
+    --tp-shade: linear-gradient(rgb(var(--tp-shadow) / 0.42), rgb(var(--tp-shadow) / 0) 12px);
+
+    /* The strip has the upper and lower rim of the slot as well, at the same place, so it seems to lie below them. */
+    --tp-strip:
+      var(--tp-front-lip) var(--tp-front) -60px / 24px auto repeat-y, var(--tp-image-hole-t) 0 0 / auto 14px repeat-x,
+      var(--tp-image-hole-b) 0 100% / auto 14px repeat-x, var(--tp-shade), var(--tp-image-crumple) 0 0 / 380px, var(--tp-paper);
+    --tp-strip-mask:
+      linear-gradient(#000 0 0) calc(100% - var(--tp-front)) 0 / calc(100% - 2px) 100% no-repeat,
+      var(--tp-front-tear) var(--tp-front) -60px / 24px auto repeat-y;
+
+    display: block;
+    width: 100%;
+    height: 1.75rem;
+    appearance: none;
+    border: 0;
+    color: var(--tp-color-ink); /* of the holes */
+    background-color: var(--tp-slot);
+    background-image:
+      var(--tp-hole-lips), var(--tp-mark), var(--tp-shade), linear-gradient(color-mix(in srgb, var(--tp-slot) 84%, transparent) 0 0),
+      var(--tp-image-crumple);
+    background-repeat: var(--tp-edge-repeat), no-repeat, repeat-x, no-repeat, repeat, repeat;
+    background-position: 0 0, 0 100%, 0 0, 100% 0, var(--tp-run) 50%, 0 50%, 0 0, 0 0, 0 0;
+    background-size: auto 14px, auto 14px, 14px auto, 14px auto, 200% 6px, 10px 6px, auto, auto, auto;
+    background-blend-mode: normal, normal, normal, normal, normal, normal, normal, normal, multiply;
+    mask-image: var(--tp-scrap-mask);
+    mask-repeat: repeat, var(--tp-edge-repeat);
+    mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
+    mask-size: auto, auto 14px, auto 14px, 14px auto, 14px auto;
+    mask-composite: subtract, add, add, add;
+    clip-path: inset(1px);
+
+    @variant rtl {
+      --tp-front: 0%;
+      --tp-front-clip: inset(0 0 0 2px);
+      --tp-front-lip: var(--tp-image-lip-l);
+      --tp-front-tear: var(--tp-image-tear-l);
+    }
+
+    &::-webkit-progress-bar {
+      background: none;
+    }
+
+    /* Two rules, because a browser drops a rule with a name that it does not know. */
+    &::-webkit-progress-value {
+      background: var(--tp-strip);
+      background-blend-mode: normal, normal, normal, normal, multiply;
+      mask: var(--tp-strip-mask);
+      mask-composite: subtract;
+      clip-path: var(--tp-front-clip);
+      forced-color-adjust: none; /* or the strip would have the colour of the slot */
+    }
+
+    &::-moz-progress-bar {
+      background: var(--tp-strip);
+      background-blend-mode: normal, normal, normal, normal, multiply;
+      mask: var(--tp-strip-mask);
+      mask-composite: subtract;
+      clip-path: var(--tp-front-clip);
+      forced-color-adjust: none; /* or the strip would have the colour of the slot */
+    }
+
+    &:indeterminate {
+      --tp-strip: none;
+      --tp-mark:
+        linear-gradient(90deg, #0000 50%, color-mix(in srgb, var(--tp-slot) 80%, transparent) 0),
+        radial-gradient(circle, currentColor 2px, #0000 2.6px);
+      animation: var(--tp-punch);
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      --tp-strip: currentColor;
+      --tp-strip-mask: none;
+      --tp-front-clip: none;
+      border: 2px solid;
+      background-image: none;
+      mask-image: none;
+      clip-path: none;
+      print-color-adjust: exact;
+
+      &:indeterminate {
+        --tp-strip: none;
+        border-style: dotted;
+      }
+    }
+  }
+}
