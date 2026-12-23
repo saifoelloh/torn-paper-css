@@ -16,6 +16,22 @@ const textured = (page) =>
       .map((element) => element.outerHTML.slice(0, 80)),
   )
 
+/** Text that is too faint on white: a browser prints no backgrounds, so white ink on bright paper is gone. */
+const paleInk = (page) =>
+  page.$$eval('body *', (elements) => {
+    const context = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')
+    const contrast = (color) => {
+      context.fillStyle = color
+      context.fillRect(0, 0, 1, 1)
+      const [r, g, b] = [...context.getImageData(0, 0, 1, 1).data].map((v) => (v / 255) ** 2.2)
+      return 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05)
+    }
+    return elements
+      .filter((element) => element.checkVisibility() && [...element.childNodes].some((node) => node.nodeType === 3 && node.data.trim()))
+      .filter((element) => contrast(getComputedStyle(element).color) < 4.5)
+      .map((element) => element.outerHTML.slice(0, 80))
+  })
+
 test('paper turns plain when the reader asks for it', async ({ page }) => {
   await page.goto(`${catalogue}?theme=light`)
   expect((await textured(page)).length).toBeGreaterThan(30)
@@ -32,6 +48,7 @@ test('paper turns plain when the reader asks for it', async ({ page }) => {
         .map((element) => element.outerHTML.slice(0, 80)),
     )
     expect(invisible, JSON.stringify(mode)).toEqual([])
+    if (mode.media) expect(await paleInk(page)).toEqual([])
     await page.emulateMedia({ forcedColors: null, contrast: null, media: null })
   }
 })

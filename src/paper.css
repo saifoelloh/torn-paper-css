@@ -144,6 +144,17 @@
       }
     }
   }
+
+  /* Browsers leave out backgrounds in print, and white ink with them. && outranks the stocks. */
+  @layer tp {
+    @media print {
+      && {
+        --tp-link: #000;
+        --tp-muted: #000;
+        --tp-error: #000;
+      }
+    }
+  }
 }
 
 @utility tp-paper-* {

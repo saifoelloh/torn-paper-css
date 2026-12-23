@@ -194,6 +194,14 @@
       }
     }
 
+    /* Browsers leave out backgrounds in print, and white ink with them. */
+    @media print {
+      && {
+        --tp-paper: #fff;
+        --tp-ink: #000;
+      }
+    }
+
     /* Firefox drops gradients here, and with them the holes and the folded corner. Borders stay. */
     @media (forced-colors: active) {
       && {

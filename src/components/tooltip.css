@@ -11,6 +11,11 @@
     max-width: min(18rem, 100%);
     color: var(--tp-color-on-head);
 
+    @media print {
+      --tp-paper: #fff;
+      color: #000;
+    }
+
     &:where(:is(a, button, input, select, textarea, summary, [tabindex]) + *) {
       position: absolute; /* without anchor positioning it lies beside the control */
       z-index: 10;
