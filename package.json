@@ -16,9 +16,18 @@
     ".": {
       "style": "./src/index.css",
       "default": "./src/index.css"
+    },
+    "./script": {
+      "types": "./script/index.d.ts",
+      "default": "./script/index.js"
+    },
+    "./script/manual": {
+      "types": "./script/manual.d.ts",
+      "default": "./script/manual.js"
     }
   },
   "files": [
+    "script",
     "src"
   ],
   "scripts": {

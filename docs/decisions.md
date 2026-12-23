@@ -137,3 +137,19 @@ In dark mode the dark scrap looked switched off on pink, blue and yellow. These 
 ## `bg-*` does not colour a button
 
 The paper needs its colour twice, under the folds and in the veil that sets their strength, and CSS cannot read back a background. Hiding the rectangle would be worse: with `bg-blue-600 text-white` the text would be white on white without a visible cause. So it is the same rule as for sheets: `tp-paper-*`.
+
+## The script copies the toast from the page
+
+A class name in the script would be wrong as soon as Tailwind has a prefix, and Tailwind does not look for class names in `node_modules`. So the page holds one hidden note with its own classes, words and icons, and the script copies it. It is a `hidden` element and not a `<template>`, because React puts the children of a template where `cloneNode` of its content does not find them. The tone is written in `data-tone`, the one thing that differs per message.
+
+The region is a `popover="manual"`, to lie above an open dialog, and is open all the time, because screen readers miss a message in a region that has just appeared.
+
+## The script hides, and never removes
+
+React throws an error when it wants to remove an element that is already gone. A closed alert is therefore `hidden`. The script listens in the capture phase: a menu closes and gives the focus back before the app opens a dialog from it, and an alert passes the focus on before the app removes it.
+
+A menu keeps the roles of a list with links and buttons. With `role="menu"` Tab may no longer move through it, and what is in it could only be menu items.
+
+## A slider that code changes
+
+No event tells that code set `value`, and asking again and again costs battery. The script gives a `data-tp="slider"` element its own `value`, which calls the one it replaces and then fills the slot. Changing it for all inputs would reach elements that did not opt in. `stepUp()` and `valueAsNumber` are not covered.

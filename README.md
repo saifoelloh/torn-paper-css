@@ -1,6 +1,6 @@
 # thorn-paper-css
 
-A design system for Tailwind CSS v4 made of crumpled, torn paper. It is only CSS, so the same classes work in React, Vue, Svelte and plain HTML.
+A design system for Tailwind CSS v4 made of crumpled, torn paper. It is CSS, so the same classes work in React, Vue, Svelte and plain HTML. [One small script](#the-optional-script) is optional.
 
 Two rules explain every component:
 
@@ -117,11 +117,12 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-link` | A link in a text. Takes the readable ink of the paper it lies on. |
 | `tp-breadcrumb` | On the `<ol>`, with a `tp-link` in every step and `aria-current="page"` on the last. |
 | `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small; `aria-current="page"` folds the corner. |
-| `tp-tabs`, `tp-tab` | Index tabs, right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. Without a script they are links to other pages. |
+| `tp-tabs`, `tp-tab` | Index tabs, right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. As links to other pages they need no script; for panels on the same page, see [below](#the-optional-script). |
 | `tp-popover` | On a `tp-paper` with `popover`: places it at its button. Without anchor positioning in the browser it opens in the middle. |
-| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`. `tp-menu-item-danger` for what cannot be undone, `aria-pressed="true"` for a tick. Without a script, Tab moves through it. |
+| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`. `tp-menu-item-danger` for what cannot be undone, `aria-pressed="true"` for a tick. Tab moves through it; the script adds the arrow keys. |
 | `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. |
-| `tp-tooltip` | With `tp-badge`, right after the button that names it in `aria-describedby`. Closing it with Esc needs a script. Touch screens have no hover, so put nothing in it that people need. |
+| `tp-tooltip` | With `tp-badge`, right after the button that names it in `aria-describedby`. Closing it with Esc needs the script. Touch screens have no hover, so put nothing in it that people need. |
+| `tp-toasts`, `tp-toast` | Short messages at the edge of the screen. `tp-toast` goes next to `tp-alert`. They need the script, see [below](#the-optional-script). |
 | `tp-crease`, `tp-perforation` | Dividers for `<hr>`. A perforation comes before a part that can be detached, such as a total. |
 | `tp-progress` | On `<progress>`, with a label and the value in words next to it. Without `value`, holes run along it. `tp-paper-*` sets the colour. |
 | `tp-skeleton` | A blank strip where something is still loading. Set its size with utilities, and `aria-busy="true"` on the region. |
@@ -229,7 +230,9 @@ A calendar, for any date script. For a period, set `data-range` to `start`, `mid
 A dialog. The torn edge stays still while long content scrolls, and focus starts on the safe choice:
 
 ```html
-<dialog class="tp-dialog" aria-labelledby="title">
+<button class="tp-btn" command="show-modal" commandfor="delete">Delete invoice</button>
+
+<dialog id="delete" class="tp-dialog" aria-labelledby="title">
   <div class="tp-paper tp-torn p-8">
     <div class="tp-dialog-body">
       <h2 class="tp-heading text-2xl" id="title">Delete this invoice?</h2>
@@ -241,6 +244,8 @@ A dialog. The torn edge stays still while long content scrolls, and focus starts
   </div>
 </dialog>
 ```
+
+A drawer opens in the same way. `command` works from Chrome 135, Firefox 144 and Safari 26.2. In an older browser the button does nothing, unless you load [the script](#the-optional-script) or call `showModal()` yourself.
 
 A menu. Every `tp-popover` works like this. To open it above its button, add `[position-area:block-start_span-inline-end]`:
 
@@ -283,6 +288,70 @@ Tabs and a tooltip:
 <button class="tp-btn tp-btn-icon" aria-label="Download" aria-describedby="size">↓</button>
 <span class="tp-badge tp-tooltip" role="tooltip" id="size">PDF, 240 KB</span>
 ```
+
+## The optional script
+
+Everything above works without JavaScript, except where it says so. For what HTML cannot do there is one script, at most 3 KB after gzip and without dependencies:
+
+```js
+import 'thorn-paper-css/script'
+```
+
+An element takes part with one attribute. The script never needs or sets a class name, so it works with a Tailwind prefix. What you or a framework add to the page later works as well.
+
+| Attribute | What it adds | Without the script |
+| --- | --- | --- |
+| `data-tp="tabs"` on the `tp-tabs` | Shows one panel at a time, arrow keys, Home, End, and all the roles. Each tab names its panel with `href="#id"`. | All panels are visible and the tabs are links to them |
+| `data-tp="menu"` on the element with `popover` | Arrow keys, Home, End and first letter. Closes after a choice and gives the focus back to the button. | Tab moves through it, Esc closes it |
+| `data-tp="tooltip"` on the `tp-tooltip` | Esc hides it until the pointer or the focus leaves | It shows, but Esc does not hide it |
+| `data-tp="slider"` on an `<input type="range">` | Keeps `--tp-value` up to date, also after a form reset and when code sets `value` | The slider works; you set `--tp-value` |
+| `data-tp="carousel"` with an `id` on the scrolling list, `data-tp="previous"` and `data-tp="next"` with `aria-controls="id"` on two buttons | The buttons turn one sheet and are switched off at the ends. Give them `hidden`; the script shows them. | People swipe, scroll or use the arrow keys |
+| `data-tp="dismiss"` on a button in a `tp-alert` | Hides the alert and moves the focus to what comes next. It first sends `tp:dismiss`; `preventDefault()` keeps the alert. | The alert stays |
+| `command="show-modal"` and `"close"` on a button for a `<dialog>` | Makes them work in browsers that do not know them | Works in current browsers |
+
+Tabs with panels:
+
+```html
+<nav class="tp-tabs" data-tp="tabs" aria-label="Invoice">
+  <a class="tp-tab" href="#details">Details</a>
+  <a class="tp-tab" href="#payments">Payments</a>
+</nav>
+<section class="tp-paper tp-torn-x tp-torn-b p-8" id="details">…</section>
+<section class="tp-paper tp-torn-x tp-torn-b p-8" id="payments">…</section>
+```
+
+For a toast, put this once in the page, at the end of `<body>`. The script copies the hidden note, so the words and the class names are yours:
+
+```html
+<div class="tp-toasts" data-tp="toasts" popover="manual" role="status" aria-atomic="false">
+  <div class="tp-alert tp-toast" data-tp="toast" hidden>
+    <p data-tp="text"></p>
+    <button class="tp-btn tp-btn-sm" data-tp="action"></button>
+    <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" data-tp="dismiss" aria-label="Close">✕</button>
+  </div>
+</div>
+```
+
+```js
+import { toast } from 'thorn-paper-css/script'
+
+toast('Invoice saved', { tone: 'ok' }) // or 'info', 'warn', 'danger'
+const close = toast('Invoice deleted', { action: { label: 'Undo', onClick: restore } })
+```
+
+- It goes away after 8 seconds; `time` sets other milliseconds, and `0` lets it stay. The time starts again after the pointer or the focus was on a toast, or the window was hidden. With an `action` it always stays until someone closes it.
+- A screen reader reads it out, and the focus stays where it is. Say nothing important only in a toast.
+- An open modal dialog blocks everything outside it. If you show toasts from inside one, put a second copy of the region in that dialog.
+
+`thorn-paper-css/script/manual` has the same `start()` and `toast()`, but does not start by itself. Use it when a server renders your React, Vue or Svelte page, and start after hydration, because the script adds attributes that the framework does not expect:
+
+```js
+import { start } from 'thorn-paper-css/script/manual'
+
+useEffect(() => start(), []) // start() returns stop(), which undoes everything
+```
+
+If a framework keeps an alert in its own state, remove it there instead of using `dismiss`. The script only hides it, because a framework fails when one of its elements is gone.
 
 ## Colours and dark mode
 
@@ -337,6 +406,7 @@ What is up to you:
 - Buttons and inputs are 52px high, so the torn edge stays clear of the text. The `-sm` sizes also have a smaller tear.
 - Prefer `<button>` to `<input type="submit">`. An input has no pseudo-elements, so it has the paper but no shadow.
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
+- The script needs a browser with `popover`: Chrome 114, Firefox 125 or Safari 17.
 - The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.
 - `@import "tailwindcss" important` is not supported, because it reverses the order in which these styles apply.
 

@@ -4,7 +4,7 @@ Bug reports, fixes and new components are welcome. For a new component or a new 
 
 ## What fits
 
-A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. The library is CSS. A script is only for what HTML and CSS cannot do; it stays optional, small and without a framework.
+A component fits if it follows the two rules of the [README](README.md): what you press is a scrap, what you fill in is a hole. The library is CSS. A script is only for what HTML and CSS cannot do. There is one, in `script/`; it stays optional, below 3 KB after gzip, and without a framework or a build step.
 
 Out of scope:
 
@@ -43,6 +43,7 @@ npm run assets       # redraws src/assets.css after a change in scripts/build-as
 | `src/tokens.css` | Colours, fonts, crumple strengths and the shared torn edges |
 | `src/paper.css` | Ground, sheets, tears and stocks |
 | `src/components/` | Component styles |
+| `script/manual.js` | The optional script, with its types in `manual.d.ts`. `index.js` only starts it. |
 | `src/assets.css` | Generated images. Do not edit. |
 | `demo/components.html` | The catalogue: components and their states. The tests read it. |
 
@@ -75,9 +76,17 @@ Done means:
 - [ ] Every state and variant is in the catalogue, in realistic use.
 - [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left, forced colours in Firefox, more contrast, print.
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
-- [ ] If it needs the user's own JavaScript to work, the README says what, in one line.
+- [ ] If it needs the script or the user's own JavaScript, the README says in one line what is missing without it.
 - [ ] One row in the README table; an example only when the HTML is not obvious.
 - [ ] One commit for the component.
+
+## Change the script
+
+- Every part starts from a `data-tp` attribute, listens on the document and touches nothing at import.
+- Never set a class name: with a Tailwind prefix it is another one. Never remove an element that is not ours: React, Vue and Svelte fail on that.
+- Set attributes with `set()`, so that `stop()` can undo them.
+- Without the script nothing may be hidden or impossible. The README table says what is left.
+- If a new part does not fit in 3 KB, first ask whether HTML can do it.
 
 ## Tests
 
@@ -89,6 +98,7 @@ Done means:
 | `usability.spec.js` | Large text, long words, 44px targets, states without colour, lines across the paper |
 | `surfaces.spec.js` | Text contrast on every paper |
 | `button.spec.js` | Buttons with any brand colour, paper and state; popovers |
+| `script.spec.js` | The optional script by keyboard: every part, elements added later, `stop()`, its size |
 | `consumer.spec.js` | A user's own Tailwind build: class order, prefix, unused components |
 | `frameworks.spec.js` | React, Vue and Svelte look like plain HTML |
 
