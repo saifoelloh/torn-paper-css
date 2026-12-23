@@ -1,0 +1,59 @@
+/* A key: a tiny scrap with a thick lower lip. */
+@utility tp-kbd {
+  @layer tp.base {
+    --tp-paper: var(--tp-scrap, var(--tp-color-scrap));
+
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    min-width: 2.25em;
+    padding: 6px 10px 11px;
+    font-family: inherit;
+    font-size: 0.875em;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    white-space: nowrap;
+    color: var(--tp-scrap-ink, var(--tp-color-ink));
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+    }
+
+    &::before {
+      inset: 4px;
+      box-shadow: 0 1px 3px 2px rgb(var(--tp-shadow) / 0.4);
+    }
+
+    &::after {
+      inset: 0;
+      background-color: var(--tp-paper);
+      background-image:
+        var(--tp-scrap-lips), linear-gradient(0deg, rgb(var(--tp-shadow) / 0.3) 6px, rgb(var(--tp-shadow) / 0) 9px),
+        linear-gradient(color-mix(in srgb, var(--tp-paper) 80%, transparent) 0 0), var(--tp-image-crumple);
+      background-repeat: var(--tp-edge-repeat), repeat, repeat, repeat;
+      background-position: 0 0, 0 100%, 0 40px, 100% 40px, 0 0, 0 0, 0 0;
+      background-size: auto 8px, auto 14px, 8px auto, 8px auto, auto, auto, 260px;
+      background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
+      mask-image: var(--tp-scrap-mask);
+      mask-repeat: repeat, var(--tp-edge-repeat);
+      mask-position: 0 0, 0 0, 0 100%, 0 40px, 100% 40px;
+      mask-size: auto, auto 8px, auto 8px, 8px auto, 8px auto;
+      mask-composite: subtract, add, add, add;
+      clip-path: inset(0.75px);
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      border: 1px solid;
+      border-bottom-width: 3px;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+  }
+}
