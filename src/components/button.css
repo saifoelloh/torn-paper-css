@@ -124,7 +124,7 @@
       &:is(input) {
         --tp-scrap-lips: var(--tp-none), var(--tp-none), var(--tp-none), var(--tp-none);
         outline-color: transparent; /* forced colours show it */
-        box-shadow: inset 0 0 0 calc(var(--tp-depth) * 0.6) var(--tp-ink);
+        box-shadow: inset 0 0 0 calc(var(--tp-depth) * 0.7) var(--tp-ink);
       }
     }
 
