@@ -1,0 +1,202 @@
+/*
+ * One month of a tear-off calendar: holes and a perforation at the top, days printed on the sheet, the chosen day is
+ * a scrap of paper in the action colour. Only the look, for a <table> with a <button> per day; any date script can
+ * drive it. The caption holds a <div> with the month, then the buttons to turn the page.
+ */
+@utility tp-calendar {
+  @layer tp.base {
+    width: 100%;
+    max-width: 28rem;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+
+    :where(caption) {
+      padding-block-end: 0.5rem;
+      font-weight: 700;
+      border-bottom: 4px dotted var(--tp-color-line);
+
+      /* the holes it hangs on: another paper shows in them */
+      &::before {
+        content: "";
+        display: block;
+        height: 16px;
+        margin-block-end: 0.75rem;
+        background:
+          radial-gradient(circle, var(--tp-color-ground) 4.5px, rgb(var(--tp-shadow) / 0.75) 5.5px 6px, #0000 6.6px) 0 0 / 40px 16px round no-repeat;
+      }
+    }
+
+    :where(caption > div) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+
+      > :first-child {
+        flex: 1 1 8rem;
+        overflow-wrap: anywhere;
+        text-align: start;
+      }
+    }
+
+    :where(th, td) {
+      padding: 0;
+    }
+
+    :where(th) {
+      padding-block: 8px;
+      font-size: min(0.875rem, 20px); /* seven names stand side by side, also with large text on a phone */
+    }
+
+    :where(td) {
+      --tp-week-l: var(--tp-none);
+      --tp-week-r: var(--tp-none);
+
+      position: relative;
+      isolation: isolate;
+
+      &:first-child {
+        --tp-week-l: var(--tp-image-scrap-tear-l);
+
+        @variant rtl {
+          --tp-week-l: var(--tp-none);
+          --tp-week-r: var(--tp-image-scrap-tear-r);
+        }
+      }
+
+      &:last-child {
+        --tp-week-r: var(--tp-image-scrap-tear-r);
+
+        @variant rtl {
+          --tp-week-l: var(--tp-image-scrap-tear-l);
+          --tp-week-r: var(--tp-none);
+        }
+      }
+    }
+
+    :where(tbody button) {
+      position: relative;
+      isolation: isolate;
+      display: block;
+      width: 100%;
+      height: 2.75rem;
+      color: inherit;
+      cursor: pointer;
+
+      &:hover {
+        background: color-mix(in srgb, var(--tp-color-line) 24%, transparent);
+      }
+
+      &:focus-visible {
+        z-index: 1;
+        outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
+        outline-offset: 0;
+      }
+
+      /* today: the corner folded over that marks a place */
+      &[aria-current="date"] {
+        font-weight: 700;
+
+        &::before {
+          content: "";
+          position: absolute;
+          top: 3px;
+          inset-inline-end: 3px;
+          width: 10px;
+          height: 10px;
+          background: currentColor;
+          clip-path: polygon(0 0, 100% 100%, 0 100%);
+          print-color-adjust: exact;
+          forced-color-adjust: none;
+        }
+      }
+
+      &:is(:disabled, [aria-disabled="true"]) {
+        color: var(--tp-muted, var(--tp-color-muted));
+        text-decoration: line-through 2px;
+        cursor: not-allowed;
+        background: none;
+      }
+    }
+
+    /* chosen */
+    :where(td:not([data-range="middle"])[aria-selected="true"] > button, td:not([data-range="middle"]) > button[aria-pressed="true"]) {
+      font-weight: 700;
+      color: var(--tp-color-on-action);
+      background: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-color: var(--tp-color-action);
+        background-image:
+          var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-color-action) 50%, transparent) 0 0), var(--tp-image-crumple);
+        background-repeat: var(--tp-edge-repeat), repeat, repeat;
+        background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0;
+        background-size: auto 12px, auto 12px, 12px auto, 12px auto, auto, 260px;
+        background-blend-mode: normal, normal, normal, normal, normal, multiply;
+        mask-image: var(--tp-scrap-mask);
+        mask-repeat: repeat, var(--tp-edge-repeat);
+        mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
+        mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto;
+        mask-composite: subtract, add, add, add;
+        clip-path: inset(1px);
+      }
+    }
+
+    /* From one day to another: a strip runs below the days, torn where the week ends. It overlaps its neighbour, so no seam shows. */
+    :where(td[data-range])::before {
+      content: "";
+      position: absolute;
+      inset: 3px -0.5px;
+      z-index: -1;
+      background-color: var(--tp-color-action-tint); /* flat, because folds would start again on every day */
+      mask-image: linear-gradient(#000 0 0), var(--tp-image-scrap-tear-t), var(--tp-image-scrap-tear-b), var(--tp-week-l), var(--tp-week-r);
+      mask-repeat: no-repeat, var(--tp-edge-repeat);
+      mask-position: 0 1px, 0 0, 0 100%, 0 0, 100% 0;
+      mask-size: 100% calc(100% - 2px), auto 12px, auto 12px, 12px auto, 12px auto;
+      mask-composite: subtract, add, add, add;
+    }
+
+    :where(td[data-range="start"])::before {
+      inset-inline-start: 50%;
+    }
+
+    :where(td[data-range="end"])::before {
+      inset-inline-end: 50%;
+    }
+
+    :where(td[data-range="middle"] > button) {
+      color: var(--tp-color-ink);
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      :where(tbody button) {
+        border: 1px solid;
+      }
+
+      :where(td[data-range])::before {
+        inset-block: 0;
+        z-index: 1;
+        background: none;
+        mask-image: none;
+        border-bottom: 6px solid;
+        pointer-events: none;
+      }
+
+      :where(td:not([data-range="middle"])[aria-selected="true"] > button, td:not([data-range="middle"]) > button[aria-pressed="true"]) {
+        color: inherit;
+        border-width: 4px;
+
+        &::after {
+          content: none;
+        }
+      }
+    }
+  }
+}
