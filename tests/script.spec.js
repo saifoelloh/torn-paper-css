@@ -189,7 +189,8 @@ test('an alert that is closed gives the focus to what comes next, and the app ca
 
 test('toast: its time stops while someone is on it, and there is none with an action', async ({ page }) => {
   await page.clock.install()
-  await open(page, `<button id="button">Save</button>${toasts('toasts')}<dialog id="dialog" aria-label="Send">${toasts('inside')}</dialog>`)
+  await open(page, `<button id="button">Save</button>${toasts('toasts')}<dialog id="dialog" aria-label="Send">${toasts('inside')}</dialog>
+    <button id="low" style="position: absolute; top: 650px">Low</button><p style="height: 200vh"></p>`)
   const notes = page.locator('.tp-toast:visible')
   await page.locator('#button').focus()
   await page.evaluate(() => {
@@ -213,6 +214,10 @@ test('toast: its time stops while someone is on it, and there is none with an ac
   await expect(notes).toHaveCount(2)
   await page.clock.runFor(200)
   await expect(notes.locator('p')).toHaveText(['Deleted'])
+  await page.locator('#low').evaluate((button) => button.focus())
+  const [low, note] = [await page.locator('#low').boundingBox(), await notes.boundingBox()]
+  expect(low.y + low.height, 'what has the focus is not left under a note').toBeLessThanOrEqual(note.y)
+  await page.locator('#button').focus()
   await page.clock.runFor(60_000)
   await page.getByText('Undo').focus()
   await press(page, 'Enter')

@@ -27,6 +27,11 @@
       &:not(:popover-open) {
         display: none;
       }
+
+      /* what gets the focus is not left under a note */
+      :root:has(&:popover-open) {
+        scroll-padding-block-end: min(11rem, 40dvh);
+      }
     }
 
     > * {
