@@ -1,4 +1,7 @@
-/* <details>. Opening it tears a hole in the sheet with the answer underneath. */
+/*
+ * <details>. The answer was folded away behind the sheet; opening it turns that flap out over the sheet. It hangs on the
+ * crease under the question, so its upper side is not torn.
+ */
 @utility tp-fold {
   @layer tp.base {
     > summary {
@@ -26,7 +29,10 @@
         flex: none;
         width: 1.125rem;
         height: 1.125rem;
-        background: linear-gradient(135deg, currentColor 50%, #0000 50%);
+        background: currentColor;
+        clip-path: polygon(0 0, 100% 0, 0 100%);
+        print-color-adjust: exact;
+        forced-color-adjust: none;
         rotate: 225deg;
         translate: 0 -0.2rem;
       }
@@ -39,16 +45,14 @@
       &:focus-visible {
         outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
         outline-offset: 3px;
+        position: relative;
+        z-index: 1; /* above the flap */
       }
     }
 
-    &[open] > summary {
-      box-shadow: none;
-
-      &::after {
-        rotate: 45deg;
-        translate: 0 0.2rem;
-      }
+    &[open] > summary::after {
+      rotate: 45deg;
+      translate: 0 0.2rem;
     }
 
     > :where(:not(summary)) {
@@ -59,32 +63,49 @@
       --tp-scrap-ink: var(--tp-color-ink);
       --tp-error: var(--tp-color-danger-ink);
 
-      margin-bottom: 0.75rem;
-      padding: 22px;
+      position: relative;
+      isolation: isolate;
+      margin: 1px 0 1rem;
+      padding: 16px 22px 24px;
       color: var(--tp-color-ink);
-      background-color: var(--tp-color-tray);
-      background-image:
-        var(--tp-hole-lips),
-        linear-gradient(rgb(var(--tp-shadow) / 0.34), rgb(var(--tp-shadow) / 0) 16px),
-        linear-gradient(color-mix(in srgb, var(--tp-color-tray) 75%, transparent) 0 0),
-        var(--tp-image-crumple);
-      background-repeat: var(--tp-edge-repeat), no-repeat, repeat, repeat;
-      background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0, 0 0;
-      background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
-      mask-image: var(--tp-scrap-mask);
-      mask-repeat: repeat, var(--tp-edge-repeat);
-      mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
-      mask-composite: subtract, add, add, add;
-      clip-path: inset(1.5px);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+      }
+
+      &::before {
+        inset: 6px;
+        box-shadow: 0 3px 8px 2px rgb(var(--tp-shadow) / 0.32);
+      }
+
+      &::after {
+        inset: 0;
+        background-color: var(--tp-color-sheet);
+        background-image:
+          var(--tp-image-scrap-lip-b), var(--tp-image-scrap-lip-l), var(--tp-image-scrap-lip-r),
+          linear-gradient(rgb(var(--tp-shadow) / 0.3), rgb(var(--tp-shadow) / 0) 14px),
+          linear-gradient(color-mix(in srgb, var(--tp-color-sheet) 75%, transparent) 0 0), var(--tp-image-crumple);
+        background-repeat: repeat-x, repeat-y, repeat-y, no-repeat, repeat, repeat;
+        background-position: 0 100%, 0 0, 100% 0, 0 0, 0 0, 0 0;
+        background-blend-mode: normal, normal, normal, normal, normal, multiply;
+        mask-image: linear-gradient(#000 0 0), var(--tp-image-scrap-tear-b), var(--tp-image-scrap-tear-l), var(--tp-image-scrap-tear-r);
+        mask-repeat: no-repeat, repeat-x, repeat-y, repeat-y;
+        mask-position: 1.6px 0, 0 100%, 0 0, 100% 0;
+        mask-size: calc(100% - 3.2px) calc(100% - 1.6px), auto, auto, auto;
+        mask-composite: subtract, add, add;
+        clip-path: inset(0 1.5px 1.5px);
+      }
     }
 
     @media (forced-colors: active), (prefers-contrast: more), print {
       border-bottom: 1px solid;
 
-      > :where(:not(summary)) {
-        background-image: none;
-        mask-image: none;
-        clip-path: none;
+      > :where(:not(summary))::before,
+      > :where(:not(summary))::after {
+        content: none;
       }
     }
   }
