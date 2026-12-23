@@ -76,7 +76,7 @@ In React, write `className` and `htmlFor`. Nothing else changes.
 | `tp-tone-<status>` | A status colour for a badge or alert. | `tp-badge tp-tone-success` |
 | `tp-paper-<colour>` | A paper colour, for sheets, buttons, badges and alerts. | `tp-btn tp-paper-emerald-200` |
 
-The plain class is the quiet version: nothing is called secondary, outline or neutral. As everywhere in Tailwind, a name that does not exist gives no warning.
+The plain class is the quiet version: nothing is called secondary, outline or neutral. As everywhere in Tailwind, a name that does not exist gives no warning, and names must be written in full in your code: a name that is put together, such as `tp-tone-${status}`, is not found and has no style.
 
 States are not classes. They come from HTML, so what people see and what a screen reader says cannot differ:
 
@@ -84,8 +84,9 @@ States are not classes. They come from HTML, so what people see and what a scree
 | --- | --- |
 | Invalid | `aria-invalid="true"`, or let the browser's own validation set it, which does not happen in a form with `novalidate`. Then `peer` on the control and `peer-not-user-invalid:hidden` on the `tp-error` show your message at the same moment. |
 | Disabled | `disabled`; on a link `aria-disabled="true"`, without `href` |
-| Busy | `aria-busy="true"` on the button |
+| Busy | `aria-busy="true"` on the button. Change its word as well, such as "Saving". |
 | Chosen button | `aria-pressed="true"` on a toggle, `aria-current="page"` on a link, `checked` on the radio button inside a label |
+| Some of a group chosen | `checkbox.indeterminate = true`, which only JavaScript can set |
 | Read-only | `readonly` |
 | Chosen row | `aria-selected="true"` on the `<tr>` |
 | Sorted column | `aria-sort="ascending"` or `"descending"` on the `<th>`, with a `<button>` directly inside |
