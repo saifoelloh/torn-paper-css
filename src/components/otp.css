@@ -1,0 +1,26 @@
+/*
+ * Next to tp-input: a code from an SMS, in one hole with a perforation between the digits, like the boxes on a bank form.
+ * It is one input, so pasting, the suggestion of the phone and the arrow keys work. The digits have a fixed width and the
+ * space after each one fills up its cell.
+ */
+@utility tp-otp {
+  @layer tp {
+    --tp-cell: min(2.75rem, (100vw - 112px) / (var(--tp-length, 6) + 0.7)); /* fits a sheet on a phone, also with large text */
+    --tp-height: var(--tp-control-height-lg);
+    --tp-arrow: radial-gradient(circle, var(--tp-color-line) 1.5px, #0000 2px);
+    --tp-arrow-at: calc(var(--tp-cell) * -0.15) 50%;
+    --tp-arrow-size: var(--tp-cell) 8px;
+    --tp-arrow-repeat: repeat;
+
+    width: calc(var(--tp-cell) * (var(--tp-length, 6) + 0.7)); /* the edge takes 0.35 at both ends */
+    max-width: 100%;
+    padding: 0;
+    padding-inline-start: calc(var(--tp-cell) * 0.85 - 0.5ch);
+    font-family: ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+    font-size: calc(var(--tp-cell) * 0.64);
+    font-weight: 700;
+    text-overflow: clip;
+    letter-spacing: calc(var(--tp-cell) - 1ch);
+    direction: ltr;
+  }
+}

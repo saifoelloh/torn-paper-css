@@ -98,6 +98,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
 | `tp-input-sm`, `tp-input-lg` | As high as `tp-btn-sm` and `tp-btn-lg`. |
 | `tp-input-group` | With `tp-input`, on a `<div>` around one `<input>`, a `<span>` with the unit before or after it, and a `tp-btn-sm` at the end. |
+| `tp-otp` | With `tp-input`: a code from an SMS. One input, so pasting works. `--tp-length` is the number of cells, 6 by default; keep `maxlength` the same. |
 | `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
 | `tp-check` | For checkboxes and radio buttons. |
 | `tp-switch` | On a checkbox with `role="switch"`, inside a `tp-choice`. For what takes effect at once; in a form with a save button use `tp-check`. |
@@ -123,6 +124,21 @@ A button that is working keeps its width and colour, and holes are punched along
 ```html
 <button class="tp-btn tp-btn-primary" aria-busy="true">Saving</button>
 <p role="status"><span class="tp-spinner"></span> Loading invoices</p>
+```
+
+A unit, a code and a slider. The focus and the error of the input show on the whole group:
+
+```html
+<label class="tp-label" for="price">Price</label>
+<div class="tp-input tp-input-group">
+  <span id="unit">Rp</span>
+  <input id="price" inputmode="numeric" aria-describedby="unit" />
+</div>
+
+<input class="tp-input tp-otp" aria-label="Code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" />
+
+<input class="tp-slider" type="range" aria-label="Discount" value="60" style="--tp-value: 60%"
+  oninput="this.style.setProperty('--tp-value', (100 * (this.value - this.min)) / ((this.max || 100) - this.min) + '%')" />
 ```
 
 A field with an error. `aria-invalid` tears the lower edge of the control on, down to red paper; for a checkbox or radio button the edge all round. The message can stand before or after the hint:

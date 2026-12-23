@@ -251,6 +251,25 @@
         </form>
       </section>
 
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Kode sekali pakai</h2>
+        <div class="mt-4 grid grid-cols-1 gap-5">
+          <div class="tp-field">
+            <label class="tp-label" for="code">Kode dari SMS, 6 angka</label>
+            <input class="tp-input tp-otp" id="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="408" />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="code-wrong">Kode salah</label>
+            <input class="tp-input tp-otp" id="code-wrong" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="408152" aria-invalid="true" aria-describedby="code-error" />
+            <p class="tp-error" id="code-error">Kode ini sudah dipakai. Minta kode baru.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="pin">PIN, 4 angka</label>
+            <input class="tp-input tp-otp" id="pin" type="password" inputmode="numeric" maxlength="4" value="1234" style="--tp-length: 4" />
+          </div>
+        </div>
+      </section>
+
       <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan">
         <div class="tp-alert tp-tone-info"><strong>Info.</strong> Nota baru dikirim setiap pukul 08.00.</div>
         <div class="tp-alert tp-tone-ok"><strong>Terkirim.</strong> Salinan sudah sampai di pelanggan.</div>

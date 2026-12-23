@@ -77,6 +77,10 @@ A mask would cut off its shadow, and without a shadow a white scrap disappears i
 
 In Firefox and Safari a range input has no `::before`, so the slot of a slider is the input itself. Its mask also cuts the scrap, which is why that scrap is only as high as the slot, while the one of a switch is higher.
 
+## One code, one input
+
+Six inputs need a script for pasting, deleting and the code that the phone suggests. One input does all that. It has a fixed-width font, and the space after each digit fills up its cell.
+
 ## Nested cascade layers
 
 Bases are in `@layer tp.base` and modifiers in `@layer tp`, inside each `@utility`. Tailwind sorts plain utilities by property, so without this `tp-btn px-8` or `tp-btn-primary` would sometimes lose to the base.
