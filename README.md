@@ -106,7 +106,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
 | `tp-check` | For checkboxes and radio buttons. |
 | `tp-switch` | On a checkbox with `role="switch"`, inside a `tp-choice`. For what takes effect at once; in a form with a save button use `tp-check`. |
-| `tp-slider` | On `<input type="range">`. Set `--tp-value` (`0%` to `100%`) to fill the slot up to the scrap; Firefox does that by itself. |
+| `tp-slider` | On `<input type="range">`. The slot is filled up to the scrap by [the script](#the-optional-script), or by your own code that sets `--tp-value` (`0%` to `100%`). Firefox does it by itself. |
 | `tp-badge`, `tp-alert` | Take a `tp-tone-info`, `-ok`, `-warn` or `-danger`. An alert also shows the sign of its tone. |
 | `tp-table` | Put it inside a `tp-paper`, and inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
 | `tp-table-stack` | Every row becomes a small receipt. Meant for phones: `max-sm:tp-table-stack`, with a `data-label` on every cell. |
@@ -131,7 +131,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. |
 | `tp-prose` | Around text from an editor. Put `tp-crumple-15` on the sheet. Components inside the text keep their own look. |
 | `tp-calendar` | On a `<table>` with a `<button>` per day. Only the look; see below. |
-| `tp-carousel` | On a list of sheets that scrolls sideways and snaps. No buttons yet: people swipe, scroll or use the arrow keys, so it needs `tabindex="0"` and an `aria-label`. |
+| `tp-carousel` | On a list of sheets that scrolls sideways and snaps. People swipe, scroll or use the arrow keys, so it needs `tabindex="0"` and an `aria-label`. For buttons, see [the script](#the-optional-script). |
 
 A button that is working keeps its width and colour, and holes are punched along its edge. CSS cannot stop a second press, so ignore it in your code. Prefer that to `disabled`, which takes the focus away; with both, the button still looks busy:
 
@@ -163,8 +163,7 @@ A unit, a code and a slider. The focus and the error of the input show on the wh
 
 <input class="tp-input tp-otp" aria-label="Code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" />
 
-<input class="tp-slider" type="range" aria-label="Discount" value="60" style="--tp-value: 60%"
-  oninput="this.style.setProperty('--tp-value', (100 * (this.value - this.min)) / ((this.max || 100) - this.min) + '%')" />
+<input class="tp-slider" data-tp="slider" type="range" aria-label="Discount" value="60" style="--tp-value: 60%" />
 ```
 
 A field with an error. `aria-invalid` tears the lower edge of the control on, down to red paper; for a checkbox or radio button the edge all round. The message can stand before or after the hint:
@@ -198,14 +197,14 @@ Or a table that turns into receipts on a phone. Headings with a sort button stay
 </table>
 ```
 
-An alert with a title, an action and a close button. A button with an `aria-label` directly inside the alert goes to the corner; closing is up to your code:
+An alert with a title, an action and a close button. A button with an `aria-label` directly inside the alert goes to the corner; [the script](#the-optional-script) or your own code closes the alert:
 
 ```html
 <div class="tp-alert tp-tone-warn">
   <h3 class="font-bold">Three invoices are unpaid</h3>
   <p>They are more than 14 days late.</p>
   <div class="mt-3 flex flex-wrap gap-3"><button class="tp-btn tp-btn-sm">Send a reminder</button></div>
-  <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" aria-label="Close message">✕</button>
+  <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" data-tp="dismiss" aria-label="Close message">✕</button>
 </div>
 ```
 
