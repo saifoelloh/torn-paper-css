@@ -1,0 +1,139 @@
+/* The rows of a menu. They lie on the sheet of a tp-popover, or in a tp-nav. */
+@utility tp-menu {
+  @layer tp.base {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px; /* not in rem: at 200% that is wider than a phone */
+    max-height: 70dvh;
+    overflow-y: auto;
+    list-style: none;
+  }
+}
+
+/* The row under the pointer is pressed into the sheet. The current one is a scrap with a folded corner, as in tp-btn. */
+@utility tp-menu-item {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-tray);
+    --tp-lips: var(--tp-hole-lips);
+    --tp-shade: linear-gradient(rgb(var(--tp-shadow) / 0.34), rgb(var(--tp-shadow) / 0) 14px);
+    --tp-ear: var(--tp-none);
+    --tp-ear-cut: var(--tp-none);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 8px 18px;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--tp-paper);
+      background-image:
+        var(--tp-ear), var(--tp-lips), var(--tp-shade),
+        linear-gradient(color-mix(in srgb, var(--tp-paper) 75%, transparent) 0 0), var(--tp-image-crumple);
+      background-repeat: no-repeat, var(--tp-edge-repeat), no-repeat, repeat, repeat;
+      background-position: 100% 0, 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0, 0 0;
+      background-size: 15px 15px, auto 12px, auto 12px, 12px auto, 12px auto, auto, auto, 380px;
+      background-blend-mode: normal, normal, normal, normal, normal, normal, normal, multiply;
+      mask-image: var(--tp-scrap-mask), var(--tp-ear-cut);
+      mask-repeat: repeat, var(--tp-edge-repeat), no-repeat;
+      mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, 100% 0;
+      mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto, 15px 15px;
+      mask-composite: subtract, add, add, add, add;
+      clip-path: inset(1.2px);
+    }
+
+    &:hover:not(:disabled, [aria-disabled="true"]),
+    &[aria-current]:not([aria-current="false"]) {
+      color: var(--tp-color-ink);
+
+      &::before {
+        content: "";
+      }
+    }
+
+    &[aria-current]:not([aria-current="false"]) {
+      --tp-paper: var(--tp-scrap, var(--tp-color-scrap));
+      --tp-lips: var(--tp-scrap-lips);
+      --tp-shade: var(--tp-none);
+      --tp-ear: linear-gradient(to top right, currentColor 50%, #0000 0);
+      --tp-ear-cut: linear-gradient(to top right, #0000 50%, #000 0);
+      color: var(--tp-scrap-ink, var(--tp-color-ink));
+      font-weight: 700;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 5px;
+        z-index: -2;
+        box-shadow: 0 1px 3px 2px rgb(var(--tp-shadow) / 0.34);
+      }
+    }
+
+    &:is([aria-checked="true"], [aria-pressed="true"])::after {
+      content: "";
+      flex: none;
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-inline-start: auto;
+      background: currentColor;
+      mask: var(--tp-image-tick) center / contain no-repeat;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
+      outline-offset: -3px; /* the list scrolls and clips what is outside it */
+    }
+
+    &:is(:disabled, [aria-disabled="true"]) {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      border: 1px solid;
+
+      &:hover {
+        text-decoration: underline 2px;
+      }
+
+      &[aria-current]:not([aria-current="false"]) {
+        border-bottom-width: 6px;
+
+        &::after {
+          content: none;
+        }
+      }
+
+      &::before {
+        background-image: none;
+        mask-image: none;
+        clip-path: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      &::after {
+        forced-color-adjust: none; /* or the tick would take the colour of the background */
+      }
+    }
+  }
+}
+
+@utility tp-menu-item-danger {
+  @layer tp {
+    &,
+    &:hover {
+      color: var(--tp-error, var(--tp-color-danger-ink));
+    }
+  }
+}
