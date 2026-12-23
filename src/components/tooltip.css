@@ -1,0 +1,45 @@
+/*
+ * A tp-badge in dark paper, right after the control it explains. It is shown while the pointer or the focus is on that
+ * control. Needs no script; closing it with Esc does (set `hidden`).
+ */
+@utility tp-tooltip {
+  @layer tp {
+    --tp-paper: var(--tp-color-head);
+    --tp-link: var(--tp-color-on-head);
+
+    width: max-content;
+    max-width: min(18rem, 100%);
+    color: var(--tp-color-on-head);
+
+    &:where(:is(a, button, input, select, textarea, summary, [tabindex]) + *) {
+      position: absolute; /* without anchor positioning it lies beside the control */
+      z-index: 10;
+      display: none;
+      max-width: min(18rem, 100vw - 2rem);
+
+      @supports (position-area: block-end) {
+        position-anchor: --tp-tip;
+        position-area: block-start;
+        position-try-fallbacks: flip-block;
+
+        /* The gap is a border that is not painted, so that the pointer can cross it. A pseudo-element would be masked. */
+        @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+          border-block: 8px solid transparent;
+          background-clip: padding-box;
+          mask-origin: padding-box;
+          clip-path: none;
+        }
+      }
+    }
+
+    :is(:hover, :focus-visible) + &,
+    &:hover {
+      display: block;
+    }
+
+    :is(:hover, :focus-visible):has(+ &),
+    :has(+ &:hover) {
+      anchor-name: --tp-tip;
+    }
+  }
+}
