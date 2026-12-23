@@ -87,8 +87,12 @@ for (const scale of [1, 1.25, 1.5, 1.75, 2]) {
           content: `*, ::before, ::after, ::placeholder { box-shadow: none !important; -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important }
             hr { visibility: hidden }`,
         })
-        const image = await picture(page, { scale })
-        expect.soft(await page.evaluate(straightLines, { image, scale }), path).toEqual([])
+        const height = await page.evaluate(() => document.documentElement.scrollHeight)
+        // In parts, because WebKit cannot read a picture of the whole catalogue at 200%. They overlap, for a line across the cut.
+        for (let y = 0; y < height; y += 8000) {
+          const image = await picture(page, { scale, fullPage: true, clip: { x: 0, y, width: 1280, height: Math.min(8100, height - y) } })
+          expect.soft(await page.evaluate(straightLines, { image, scale }), `${path} below ${y}px`).toEqual([])
+        }
       }
       await page.close()
     })

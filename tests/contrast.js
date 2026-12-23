@@ -1,13 +1,14 @@
 /**
- * page.screenshot() as base64, of the whole page or of `clip` in the window. Chromium can make the same
- * picture in less than half the time.
+ * page.screenshot() as base64: the whole page, `clip` in the window, or with `fullPage` `clip` in the page.
+ * Chromium can make the same picture in less than half the time.
  */
-export async function picture(page, { clip, scale = 1 } = {}) {
-  if (page.context().browser().browserType().name() !== 'chromium') return (await page.screenshot({ clip, fullPage: !clip })).toString('base64')
+export async function picture(page, { clip, fullPage = !clip, scale = 1 } = {}) {
+  if (page.context().browser().browserType().name() !== 'chromium') return (await page.screenshot({ clip, fullPage })).toString('base64')
   const [x, y, height] = await page.evaluate(() => [scrollX, scrollY, document.documentElement.scrollHeight])
-  const area = clip ? { ...clip, x: clip.x + x, y: clip.y + y } : { x: 0, y: 0, width: page.viewportSize().width, height }
+  const area = { x: 0, y: 0, width: page.viewportSize().width, height, ...clip }
+  if (!fullPage) Object.assign(area, { x: area.x + x, y: area.y + y })
   const session = await page.context().newCDPSession(page)
-  const { data } = await session.send('Page.captureScreenshot', { optimizeForSpeed: true, captureBeyondViewport: !clip, clip: { ...area, scale } })
+  const { data } = await session.send('Page.captureScreenshot', { optimizeForSpeed: true, captureBeyondViewport: fullPage, clip: { ...area, scale } })
   await session.detach()
   return data
 }
