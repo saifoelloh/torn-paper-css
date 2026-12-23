@@ -81,6 +81,8 @@
       linear-gradient(var(--tp-color-scrap) 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat;
     --tp-handle-blend: normal, normal, normal, multiply, normal;
     --tp-handle-shadow: drop-shadow(0 0 0.5px rgb(var(--tp-shadow))) drop-shadow(0 2px 2px rgb(var(--tp-shadow) / 0.5));
+    /* a mask that leaves only a frame of 3px */
+    --tp-image-frame: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E");
 
     @variant dark {
       @media not print {

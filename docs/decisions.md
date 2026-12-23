@@ -75,6 +75,8 @@ A `drop-shadow` filter would follow the torn edge, but it breaks `position: fixe
 
 A mask would cut off its shadow, and without a shadow a white scrap disappears in the slot. So its torn lip is an image with an empty middle (`--tp-image-handle`), and plain paper lies below it.
 
+In Firefox and Safari a range input has no `::before`, so the slot of a slider is the input itself. Its mask also cuts the scrap, which is why that scrap is only as high as the slot, while the one of a switch is higher.
+
 ## Nested cascade layers
 
 Bases are in `@layer tp.base` and modifiers in `@layer tp`, inside each `@utility`. Tailwind sorts plain utilities by property, so without this `tp-btn px-8` or `tp-btn-primary` would sometimes lose to the base.

@@ -187,6 +187,29 @@
         </div>
       </section>
 
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Geser</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4">
+          <div class="tp-field">
+            <div class="flex justify-between"><label class="tp-label" for="discount">Potongan</label><output for="discount">60%</output></div>
+            <input class="tp-slider" id="discount" type="range" value="60" style="--tp-value: 60%" />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="volume">Volume, tanpa skrip</label>
+            <input class="tp-slider" id="volume" type="range" value="30" />
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="reserve">Stok cadangan</label>
+            <input class="tp-slider" id="reserve" type="range" value="80" style="--tp-value: 80%" aria-invalid="true" aria-describedby="reserve-error" />
+            <p class="tp-error" id="reserve-error">Paling banyak 50% dari stok.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="locked">Batas harian, terkunci</label>
+            <input class="tp-slider" id="locked" type="range" value="40" style="--tp-value: 40%" disabled />
+          </div>
+        </div>
+      </section>
+
       <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan">
         <div class="tp-alert tp-tone-info"><strong>Info.</strong> Nota baru dikirim setiap pukul 08.00.</div>
         <div class="tp-alert tp-tone-ok"><strong>Terkirim.</strong> Salinan sudah sampai di pelanggan.</div>

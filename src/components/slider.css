@@ -1,0 +1,115 @@
+/*
+ * A long slot with a scrap that slides in it; up to the scrap there is blue paper in the slot. Firefox knows how far that
+ * is, the others need --tp-value (0% to 100%). An input of this type has no pseudo-elements of its own in Safari and
+ * Firefox, so it carries the slot itself, and its mask cuts the scrap off at the edges of the slot.
+ */
+@utility tp-slider {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-tray); /* as in tp-switch */
+    --tp-fill: var(--tp-value, 0%);
+    --tp-end: left;
+
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 2.75rem;
+    padding-block: 0.5rem; /* the slot is narrower than a finger */
+    background-color: var(--tp-paper);
+    background-image:
+      var(--tp-hole-lips),
+      linear-gradient(rgb(var(--tp-shadow) / 0.42), rgb(var(--tp-shadow) / 0) 14px),
+      linear-gradient(color-mix(in srgb, var(--tp-color-action) 85%, transparent) 0 0),
+      linear-gradient(color-mix(in srgb, var(--tp-paper) 50%, transparent) 0 0), var(--tp-image-crumple);
+    background-clip: content-box;
+    background-origin: content-box;
+    background-repeat: var(--tp-edge-repeat), repeat, no-repeat, repeat, repeat;
+    background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0, var(--tp-end) 0 top 0, 0 0, 0 0;
+    background-size: auto 14px, auto 14px, 14px auto, 14px auto, auto, var(--tp-fill) 100%, auto, 240px;
+    background-blend-mode: normal, normal, normal, normal, normal, normal, normal, multiply;
+    cursor: pointer;
+    mask-image: var(--tp-none), var(--tp-scrap-mask); /* the first layer is the frame under focus */
+    mask-origin: border-box, content-box, content-box, content-box, content-box, content-box;
+    mask-clip: border-box, content-box, content-box, content-box, content-box, content-box;
+    mask-repeat: no-repeat, repeat, var(--tp-edge-repeat);
+    mask-position: 0 0, 0 0, 0 0, 0 100%, 0 0, 100% 0;
+    mask-size: auto, auto, auto 14px, auto 14px, 14px auto, 14px auto;
+    mask-composite: add, subtract, add, add, add;
+
+    @variant rtl {
+      --tp-end: right;
+    }
+
+    /* Twice the same, because a browser drops the whole rule when it does not know one of the two names. */
+    &::-webkit-slider-thumb {
+      appearance: none;
+      width: 2rem;
+      height: 1.75rem;
+      background: var(--tp-handle);
+      background-blend-mode: var(--tp-handle-blend);
+      filter: var(--tp-handle-shadow);
+    }
+
+    &::-moz-range-thumb {
+      width: 2rem;
+      height: 1.75rem;
+      border: 0;
+      border-radius: 0;
+      background: var(--tp-handle);
+      background-blend-mode: var(--tp-handle-blend);
+      filter: var(--tp-handle-shadow);
+    }
+
+    @supports selector(::-moz-range-progress) {
+      --tp-fill: 0%;
+
+      &::-moz-range-progress {
+        height: 1.75rem;
+        background-color: color-mix(in srgb, var(--tp-color-action) 85%, transparent);
+        background-image: var(--tp-hole-lips), linear-gradient(rgb(var(--tp-shadow) / 0.42), rgb(var(--tp-shadow) / 0) 14px);
+        background-repeat: var(--tp-edge-repeat), repeat;
+        background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0;
+        background-size: auto 14px, auto 14px, 14px auto, 14px auto, auto;
+      }
+    }
+
+    &:is([aria-invalid="true"], :user-invalid) {
+      --tp-hole-lips: var(--tp-image-hole-t), var(--tp-torn-edge), var(--tp-image-hole-l), var(--tp-image-hole-r);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
+      outline-offset: -3px;
+      mask-image: var(--tp-image-frame), var(--tp-scrap-mask);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      appearance: auto;
+      background: none;
+      accent-color: var(--tp-color-action-ink);
+      mask-image: none;
+
+      &::-webkit-slider-thumb {
+        appearance: auto;
+      }
+
+      /* Firefox draws its own slider only when no part has a background */
+      &::-moz-range-thumb {
+        all: revert;
+      }
+
+      &::-moz-range-progress {
+        all: revert;
+      }
+
+      &:is([aria-invalid="true"], :user-invalid):not(:focus-visible) {
+        outline: 3px double var(--tp-color-danger-ink); /* the browser's own slider has no border */
+      }
+    }
+  }
+}

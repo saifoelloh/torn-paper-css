@@ -99,6 +99,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
 | `tp-check` | For checkboxes and radio buttons. |
 | `tp-switch` | On a checkbox with `role="switch"`, inside a `tp-choice`. For what takes effect at once; in a form with a save button use `tp-check`. |
+| `tp-slider` | On `<input type="range">`. Set `--tp-value` (`0%` to `100%`) to fill the slot up to the scrap; Firefox does that by itself. |
 | `tp-badge`, `tp-alert` | Take a `tp-tone-info`, `-ok`, `-warn` or `-danger`. |
 | `tp-table` | Put it inside a `tp-paper`, and inside a `tp-table-scroll` if it can be wider than a phone. |
 | `tp-fold` | On `<details>`, with one element after the `<summary>`. |
