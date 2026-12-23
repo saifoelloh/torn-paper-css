@@ -1,0 +1,131 @@
+/*
+ * Index tabs cut from the sheet that lies right below them, a tp-paper that is not torn at the top.
+ * The others are tray paper behind that sheet; the current one is higher and runs on into it without an edge.
+ */
+@utility tp-tabs {
+  @layer tp.base {
+    --tp-paper: var(--tp-color-sheet);
+    --tp-ink: var(--tp-color-ink);
+    --tp-focus: var(--tp-color-action-ink);
+    --tp-crumple: var(--tp-crumple-sheet);
+
+    position: relative;
+    z-index: 1; /* over the edge of the sheet */
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    margin-bottom: -2px;
+    padding-inline: 20px; /* beside the torn edge of the sheet */
+    overflow: auto hidden;
+    scrollbar-width: none; /* it would lie between the tab and its sheet */
+
+    /* the far side fades while there is more to see, as in tp-table-scroll */
+    @supports (animation-timeline: scroll()) {
+      mask: linear-gradient(to right, #000 calc(100% - 4.5rem), #0000) 0 0 / calc(100% + 4.5rem) 100% no-repeat;
+      animation: tp-fade-out linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: calc(100% - 4.5rem) 100%;
+
+      @variant rtl {
+        mask-image: linear-gradient(to left, #000 calc(100% - 4.5rem), #0000);
+        mask-position: 100% 0;
+      }
+    }
+  }
+}
+
+@utility tp-tab {
+  @layer tp.base {
+    --tp-behind: var(--tp-color-tray);
+    --tp-shade: linear-gradient(0deg, rgb(var(--tp-shadow) / 0.4), rgb(var(--tp-shadow) / 0) 12px); /* the sheet lies in front */
+    --tp-shift: 0px;
+
+    position: relative;
+    isolation: isolate;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 2.75rem;
+    min-height: 2.875rem;
+    padding: 10px 24px 8px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--tp-color-ink);
+    text-decoration: none;
+    cursor: pointer;
+
+    &:nth-child(even) {
+      --tp-shift: 137px;
+    }
+
+    &:nth-child(3n) {
+      --tp-shift: 71px;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 1px; /* 1px over the sheet, or the ground shines through at a screen scale of 175% */
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--tp-behind);
+      background-image:
+        var(--tp-image-scrap-lip-t), var(--tp-image-scrap-lip-l), var(--tp-image-scrap-lip-r), var(--tp-shade),
+        linear-gradient(color-mix(in srgb, var(--tp-behind) calc(100% - var(--tp-crumple)), transparent) 0 0),
+        var(--tp-image-crumple);
+      background-repeat: repeat-x, repeat-y, repeat-y, no-repeat, repeat, repeat;
+      background-position: var(--tp-shift) 0, 0 var(--tp-shift), 100% var(--tp-shift), 0 0, 0 0, var(--tp-shift) 0;
+      background-size: auto, auto, auto, auto, auto, 640px;
+      background-blend-mode: normal, normal, normal, normal, normal, multiply;
+      mask-image: var(--tp-image-solid), var(--tp-image-scrap-tear-t), var(--tp-image-scrap-tear-l), var(--tp-image-scrap-tear-r);
+      mask-repeat: no-repeat, repeat-x, repeat-y, repeat-y;
+      mask-position: 0 0, var(--tp-shift) 0, 0 var(--tp-shift), 100% var(--tp-shift);
+      mask-size: 100% calc(100% + 4px), auto, auto, auto; /* the lower side is not torn */
+      mask-composite: subtract, add, add;
+      clip-path: inset(3px 1.5px 0); /* the solid is stretched, so it is rounded less exactly than elsewhere */
+    }
+
+    &:hover:not([aria-disabled="true"], :disabled) {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.35em;
+    }
+
+    &:focus-visible {
+      outline: 4px solid var(--tp-color-action-ink);
+      outline-offset: -10px; /* inside the tear; the row clips what is outside it */
+    }
+
+    &:is([aria-selected="true"], [aria-current]:not([aria-current="false"])) {
+      --tp-behind: var(--tp-paper);
+      --tp-shade: var(--tp-none);
+      min-height: 3.25rem;
+      color: var(--tp-ink);
+      outline-color: var(--tp-focus);
+
+      &::after {
+        bottom: 0;
+      }
+    }
+
+    &:is(:disabled, [aria-disabled="true"]) {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      border: 2px solid;
+
+      &:is([aria-selected="true"], [aria-current]:not([aria-current="false"])) {
+        border-top-width: 8px;
+        border-bottom-width: 0;
+      }
+
+      &::after {
+        background-image: none;
+        mask-image: none;
+        clip-path: none;
+      }
+    }
+  }
+}
