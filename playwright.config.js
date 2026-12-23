@@ -19,9 +19,9 @@ export default defineConfig({
     { name: 'desktop', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
     // The catalogue has a maximum width, so at 1920px it looks exactly as at 1280px.
     { name: 'wide', testMatch: 'page.spec.js', grep: /page, /, use: { ...chromium, viewport: { width: 1920, height: 1080 } } },
-    { name: 'chromium', testMatch: /(frameworks|surfaces|focus|button|consumer|modes|navigation|script|usability)\.spec\.js/, use: chromium },
-    { name: 'firefox', testMatch: /(page|frameworks|surfaces|focus|button|modes|navigation|script)\.spec\.js/, use: { browserName: 'firefox' } },
-    { name: 'webkit', testMatch: /(page|frameworks|surfaces|focus|button|navigation|script)\.spec\.js/, use: { browserName: 'webkit' } },
+    { name: 'chromium', testMatch: /(frameworks|surfaces|focus|button|consumer|demo|modes|navigation|script|usability)\.spec\.js/, use: chromium },
+    { name: 'firefox', testMatch: /(page|frameworks|surfaces|focus|button|demo|modes|navigation|script)\.spec\.js/, use: { browserName: 'firefox' } },
+    { name: 'webkit', testMatch: /(page|frameworks|surfaces|focus|button|demo|navigation|script)\.spec\.js/, use: { browserName: 'webkit' } },
     // Safari draws other lines than Chrome. Its screens have no scale between 100% and 200%.
     { name: 'webkit-lines', testMatch: 'usability.spec.js', grep: /straight line.*(100|200)%/, use: { browserName: 'webkit' } },
   ],

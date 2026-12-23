@@ -1,0 +1,59 @@
+// The demo is an app in which every control does what it says. This goes through it by keyboard only.
+import { expect, test } from '@playwright/test'
+
+test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brought back', async ({ page, browserName }) => {
+  const next = browserName === 'webkit' ? 'Alt+Tab' : 'Tab' // Safari skips buttons and links with Tab alone
+  const { keyboard } = page
+  const press = async (...keys) => {
+    for (const key of keys) await keyboard.press(key)
+  }
+  const field = (name) => page.locator('#new').getByLabel(name, { exact: true })
+  const row = page.getByRole('row').filter({ hasText: 'INV-2048' })
+  const toast = page.locator('[data-tp="toasts"]')
+
+  await page.goto('/demo/?theme=light')
+  await page.locator('#clear').focus()
+  await press('Enter')
+  await expect(field('Customer')).toBeFocused()
+  await expect(field('Customer')).toHaveValue('') // not the example again
+
+  await keyboard.type('Harbour Cafe')
+  await press(next)
+  await keyboard.type('orders@harbour')
+  await press(next)
+  await expect(field('Email')).toHaveAccessibleDescription('Check the address. It should look like name@example.com.')
+  await keyboard.type('Olive oil')
+  await press(next)
+  await keyboard.type('12,50')
+  await press('Enter')
+  await expect(field('Email')).toBeFocused() // the first one that is wrong
+  await expect(field('Amount')).toHaveAttribute('aria-invalid', 'true')
+
+  await press('End')
+  await keyboard.type('.example.com')
+  await expect(field('Email')).not.toHaveAttribute('aria-invalid') // right, so the message is gone at once
+  await expect(field('Email')).toHaveAccessibleDescription('')
+  await press(next, next, 'ControlOrMeta+a')
+  await keyboard.type('12.50')
+  await press('Enter', 'Enter') // the second one, while it is saving, does nothing
+  await expect(toast).toContainText('INV-2048 saved and sent to orders@harbour.example.com.')
+  await expect(row).toHaveAttribute('aria-selected', 'true')
+  await expect(row).toContainText('$12.50')
+  await expect(page.locator('#new [aria-invalid]')).toHaveCount(0)
+  await expect(page.locator('#shown')).toHaveText('1 to 5 of 8 invoices')
+
+  await expect(row.getByRole('button', { name: 'INV-2048', exact: true })).toBeFocused()
+  await press(next, 'Enter')
+  await expect(page.getByRole('button', { name: 'Open invoice' })).toBeFocused()
+  await press('End', 'Enter')
+  await expect(toast).toContainText('INV-2048 deleted.')
+  await expect(row).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Actions for INV-2047' })).toBeFocused() // the row that took its place
+
+  const undo = toast.getByRole('button', { name: 'Undo' })
+  for (let i = 0; i < 12 && !(await undo.evaluate((button) => button === document.activeElement)); i++) await press(next)
+  await expect(undo).toBeFocused()
+  await press('Enter')
+  await expect(row).toContainText('Harbour Cafe')
+  await expect(row.getByRole('button', { name: 'INV-2048', exact: true })).toBeFocused()
+})
