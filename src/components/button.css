@@ -246,6 +246,7 @@
 /* Square, for a button that shows only an icon. */
 @utility tp-btn-icon {
   @layer tp {
+    --tp-stroke: none; /* a line under an icon looks like a part of it */
     flex: none;
     width: var(--tp-height);
     padding: 0;
@@ -288,7 +289,7 @@
 
     &:not([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
       --tp-ink: var(--tp-link, var(--tp-color-action-ink));
-      text-decoration: underline 2px; /* straight: a wavy line means an error */
+      text-decoration: var(--tp-stroke, underline) 2px; /* straight: a wavy line means an error */
       text-underline-offset: 0.35em;
 
       &::before,
@@ -303,7 +304,7 @@
       }
 
       &:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) {
-        text-decoration-thickness: 4px;
+        text-decoration: underline 4px;
       }
 
       /* the holes take the place of the line */
