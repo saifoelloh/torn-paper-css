@@ -31,6 +31,7 @@ On Linux, `npx playwright install --with-deps chromium firefox webkit` also inst
 
 ```sh
 npm run dev          # the demo; /demo/components.html is the catalogue; add ?theme=dark or ?theme=light
+npm run pictures     # makes the pictures in the README again, after the demo or the look has changed
 npm run test:quick   # Chromium only, no picture comparison, no search for lines at 125 to 175%
 npm run assets       # redraws src/assets.css after a change in scripts/build-assets.mjs
 ```
@@ -45,7 +46,9 @@ npm run assets       # redraws src/assets.css after a change in scripts/build-as
 | `src/components/` | Component styles |
 | `script/manual.js` | The optional script, with its types in `manual.d.ts`. `index.js` only starts it. |
 | `src/assets.css` | Generated images. Do not edit. |
-| `demo/components.html` | The catalogue: components and their states. The tests read it. |
+| `demo/index.html`, `demo/app.js` | The demo: a small invoice app that works, without a server |
+| `demo/components.html` | The catalogue: the documentation of every component and its states. The tests read it. |
+| `demo/components.js` | Shows the HTML of the examples in the catalogue, lists its sections and switches the theme. |
 
 ## How a component file is built
 
@@ -64,7 +67,7 @@ Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
 
 1. Search `src/` for something close. Reuse its variables and images.
 2. Write `src/components/<name>.css` and import it in `src/index.css`.
-3. Put it in `demo/components.html`, inside a `<section>` with an `<h2>` that is a direct child of `<main>`.
+3. Put it in `demo/components.html`: a `<section>` with an `id` and an `<h2>`, as a direct child of `<main>`. Say in one or two sentences what it is for and what people get wrong. Put the HTML that they should copy in an element with `data-example="Name"`; the page shows its code by itself. What is only a test case gets no `data-example`.
 4. Run the tests, then look at it yourself.
 
 The tests find controls in the catalogue by tag and role, but only visible ones: what sits in a closed dialog or menu is not tested. A new kind of paper with text on it must be added to the list in `tests/surfaces.spec.js`.
@@ -77,7 +80,7 @@ Done means:
 - [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left, forced colours in Firefox, more contrast, print.
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
 - [ ] If it needs the script or the user's own JavaScript, the README says in one line what is missing without it.
-- [ ] One row in the README table; an example only when the HTML is not obvious.
+- [ ] One row in the README table. The example is in the catalogue.
 - [ ] One commit for the component.
 
 ## Change the script
@@ -98,8 +101,10 @@ Done means:
 | `usability.spec.js` | Large text, long words, 44px targets, states without colour, lines across the paper |
 | `surfaces.spec.js` | Text contrast on every paper |
 | `button.spec.js` | Buttons with any brand colour, paper and state; popovers |
+| `navigation.spec.js` | What opens above the page, and the contents and code of the catalogue |
+| `demo.spec.js` | The demo by keyboard, from a mistake in an invoice to undo |
 | `script.spec.js` | The optional script by keyboard: every part, elements added later, `stop()`, its size |
-| `consumer.spec.js` | A user's own Tailwind build: class order, prefix, unused components |
+| `consumer.spec.js` | A user's own Tailwind build: class order, prefix, unused components; every class is in the README |
 | `frameworks.spec.js` | React, Vue and Svelte look like plain HTML |
 
 For a fix, first make a test fail, usually by extending one that exists.
@@ -129,4 +134,4 @@ Talk about a change in an issue or in the pull request. When it settles how some
 - One goal per commit. Do not mix a refactor with a change in behaviour.
 - The first line is a short imperative sentence without a prefix or full stop: `Show the focus frame on a date field in Safari`. If the reason is not obvious, add it in the body.
 - No attribution lines.
-- Write everything in English: code, comments, documents, commits, issues and new catalogue text. The older catalogue text is still in Indonesian and will be translated.
+- Write everything in English: code, comments, documents, commits, issues, and the text of the catalogue. The catalogue tells about one small Indonesian shop that sends invoices, so the names and the amounts are Indonesian: Toko Sinar, Rp1.250.000.
