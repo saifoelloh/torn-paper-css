@@ -270,6 +270,40 @@
         </div>
       </section>
 
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Deret tombol</h2>
+        <div class="mt-4 grid grid-cols-1 gap-5">
+          <div class="tp-group" role="group" aria-label="Nota ini">
+            <button class="tp-btn tp-btn-primary">Simpan</button>
+            <button class="tp-btn tp-btn-primary tp-btn-icon" aria-label="Pilihan lain">▾</button>
+          </div>
+          <div class="tp-group" role="group" aria-label="Gaya tulisan">
+            <button class="tp-btn tp-btn-sm" aria-pressed="true">Tebal</button>
+            <button class="tp-btn tp-btn-sm" aria-pressed="false">Miring</button>
+            <button class="tp-btn tp-btn-sm" aria-pressed="false" disabled>Coret</button>
+          </div>
+          <fieldset class="tp-field">
+            <legend class="tp-label">Tampilkan nota per</legend>
+            <div class="tp-group">
+              <label class="tp-btn"><input type="radio" name="period" /> Hari</label>
+              <label class="tp-btn"><input type="radio" name="period" checked /> Minggu</label>
+              <label class="tp-btn"><input type="radio" name="period" /> Bulan</label>
+              <label class="tp-btn"><input type="radio" name="period" /> Triwulan</label>
+              <label class="tp-btn"><input type="radio" name="period" disabled /> Tahun</label>
+            </div>
+          </fieldset>
+          <fieldset class="tp-field">
+            <legend class="tp-label">Ukuran</legend>
+            <div class="tp-group">
+              <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> S</label>
+              <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> M</label>
+              <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> L</label>
+            </div>
+            <p class="tp-error" id="size-error">Pilih satu ukuran.</p>
+          </fieldset>
+        </div>
+      </section>
+
       <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan">
         <div class="tp-alert tp-tone-info"><strong>Info.</strong> Nota baru dikirim setiap pukul 08.00.</div>
         <div class="tp-alert tp-tone-ok"><strong>Terkirim.</strong> Salinan sudah sampai di pelanggan.</div>

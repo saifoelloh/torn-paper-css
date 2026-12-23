@@ -90,6 +90,35 @@ test('three sizes, and a square one for an icon', async ({ page }) => {
   for (const [width, height] of [boxes[1], boxes[3], boxes[5]]) expect(width).toBe(height)
 })
 
+test('an input is as high as a button of the same size, alone and in a group', async ({ page }) => {
+  await show(page, ['-sm', '', '-lg'].map((size) => {
+    const [button, input] = [`tp-btn ${size && `tp-btn${size}`}`, `tp-input ${size && `tp-input${size}`}`]
+    return `<button class="${button}">a</button><input class="${input}"><select class="${input}"></select><div class="${input} tp-input-group"><span>Rp</span><input><button class="tp-btn tp-btn-sm">a</button></div>`
+  }).join(''))
+  const heights = await page.$$eval('body > *', (all) => all.map((element) => element.offsetHeight))
+  expect(heights).toEqual([44, 44, 44, 44, 52, 52, 52, 52, 60, 60, 60, 60])
+})
+
+test('a complete code stays in its cells', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 })
+  await show(page, '<div class="tp-paper px-[48px]"><input class="tp-input tp-otp" maxlength="6"></div>')
+  await page.focus('input')
+  await page.keyboard.type('4081529')
+  expect(await page.$eval('input', (input) => [input.value, input.scrollLeft])).toEqual(['408152', 0])
+})
+
+test('what the browser finds wrong is torn on, also around the input and the button that show it', async ({ page }) => {
+  const parts = ['<div class="tp-input tp-input-group"><input required></div>', '<input class="tp-switch" type="checkbox" required>', '<div class="tp-group"><label class="tp-btn"><input type="radio" name="a" required>a</label></div>']
+  await show(page, `<form>${parts.join('')}<button>send</button></form>`)
+  const torn = () =>
+    page.$$eval('.tp-input-group, .tp-switch, .tp-group > label', (all) =>
+      all.map((one) => [null, '::before', '::after'].some((pseudo) => getComputedStyle(one, pseudo).backgroundImage.includes(encodeURIComponent('#9a220a')))),
+    )
+  expect(await torn()).toEqual([false, false, false])
+  await page.click('form > button')
+  expect(await torn()).toEqual([true, true, true])
+})
+
 test('chosen and busy are visible without colour, also with forced colours', async ({ page }) => {
   for (const variant of ['', 'tp-btn-primary', 'tp-btn-ghost']) {
     const states = ['', 'aria-pressed="false"', 'aria-current="false"', 'aria-pressed="true"', 'aria-current="page"', 'aria-busy="true"']

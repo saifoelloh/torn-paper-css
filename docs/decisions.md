@@ -77,6 +77,10 @@ A mask would cut off its shadow, and without a shadow a white scrap disappears i
 
 In Firefox and Safari a range input has no `::before`, so the slot of a slider is the input itself. Its mask also cuts the scrap, which is why that scrap is only as high as the slot, while the one of a switch is higher.
 
+## A strip of buttons may wrap
+
+CSS cannot know where a row ends. Every inner side is therefore perforated: next to another button the two halves make round holes, at the end of a row it looks like a strip that was torn off there.
+
 ## One code, one input
 
 Six inputs need a script for pasting, deleting and the code that the phone suggests. One input does all that. It has a fixed-width font, and the space after each digit fills up its cell.

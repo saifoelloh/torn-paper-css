@@ -1,4 +1,7 @@
-/* A scrap that lies on top of the sheet. Hovering lifts it, pressing crumples it. */
+/*
+ * A scrap that lies on top of the sheet. Hovering lifts it, pressing crumples it.
+ * Every `:has(>` is for a <label> around a radio button or checkbox, see tp-group.
+ */
 @utility tp-btn {
   @layer tp.base {
     --tp-paper: var(--tp-scrap, var(--tp-color-scrap));
@@ -116,7 +119,7 @@
       }
     }
 
-    &:focus-visible {
+    &:is(:focus-visible, :has(> :focus-visible)) {
       outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
       outline-offset: 3px;
 
@@ -154,7 +157,7 @@
     }
 
     /* Chosen, or where you are: it stays pressed, and a corner is folded over to mark the place. */
-    &&:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+    &&:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> :checked)) {
       --tp-lift: 0.2;
       --tp-crumple: var(--tp-crumple-pressed);
       --tp-ear: linear-gradient(to top right, currentColor 50%, #0000 0);
@@ -177,7 +180,7 @@
       }
     }
 
-    &&:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+    &&:is(:disabled, [aria-disabled="true"], :has(> :disabled)):not([aria-busy="true"]) {
       --tp-paper: var(--tp-color-tray);
       --tp-ink: var(--tp-ink-off, var(--tp-color-muted));
       --tp-crumple: 15%;
@@ -202,7 +205,7 @@
         border-style: dotted;
       }
 
-      &&:is([aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
+      &&:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> :checked)) {
         border-bottom-width: 8px;
       }
     }

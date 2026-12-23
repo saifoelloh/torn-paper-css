@@ -1,0 +1,96 @@
+/*
+ * Around several tp-btn: one strip of paper, torn at its ends and perforated between the buttons. A strip that is too
+ * long for the screen has been torn off along a perforation and goes on below.
+ * For "choose one", each button is a <label class="tp-btn"> with a radio button inside.
+ */
+@utility tp-group {
+  @layer tp.base {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    padding-inline-start: 4px; /* gives back what the first button of a row overlaps */
+
+    & > * {
+      flex: auto;
+    }
+  }
+
+  @layer tp {
+    & > * {
+      --tp-shift: 0px; /* a multiple of the distance between the holes, in all three sizes */
+      --tp-tear-l: var(--tp-image-punch-l);
+      --tp-tear-r: var(--tp-image-punch-r);
+      --tp-lip-l: var(--tp-none);
+      --tp-lip-r: var(--tp-none);
+      --tp-scrap-mask: var(--tp-image-solid), var(--tp-image-scrap-tear-t), var(--tp-image-scrap-tear-b), var(--tp-tear-l), var(--tp-tear-r);
+      --tp-scrap-lips: var(--tp-image-scrap-lip-t), var(--tp-image-scrap-lip-b), var(--tp-lip-l), var(--tp-lip-r);
+
+      margin-inline-start: -4px; /* the paper ends 1.6px before the edge of each button */
+      translate: none;
+      rotate: none;
+    }
+
+    & > :nth-child(even) {
+      --tp-shift: 120px;
+    }
+
+    & > :nth-child(3n) {
+      --tp-shift: 240px;
+    }
+
+    & > :first-child {
+      --tp-tear-l: var(--tp-image-scrap-tear-l);
+      --tp-lip-l: var(--tp-image-scrap-lip-l);
+
+      @variant rtl {
+        --tp-tear-l: var(--tp-image-punch-l);
+        --tp-lip-l: var(--tp-none);
+        --tp-tear-r: var(--tp-image-scrap-tear-r);
+        --tp-lip-r: var(--tp-image-scrap-lip-r);
+      }
+    }
+
+    & > :last-child {
+      --tp-tear-r: var(--tp-image-scrap-tear-r);
+      --tp-lip-r: var(--tp-image-scrap-lip-r);
+
+      @variant rtl {
+        --tp-tear-r: var(--tp-image-punch-r);
+        --tp-lip-r: var(--tp-none);
+        --tp-tear-l: var(--tp-image-scrap-tear-l);
+        --tp-lip-l: var(--tp-image-scrap-lip-l);
+      }
+    }
+
+    /* the frame lies on top of the neighbours */
+    & > :is(:focus-visible, :has(> :focus-visible)) {
+      z-index: 1;
+    }
+
+    /* It covers its button, so that a screen reader and a finger find it there. */
+    & > label > input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: inherit;
+      opacity: 0;
+    }
+
+    /* torn on down to red paper, like a field */
+    & > :has(> :is([aria-invalid="true"], :user-invalid)) {
+      --tp-scrap-lips: var(--tp-image-scrap-lip-t), var(--tp-torn-edge), var(--tp-lip-l), var(--tp-lip-r);
+
+      @media (forced-colors: active), (prefers-contrast: more), print {
+        border-block-end: 8px double var(--tp-color-danger-ink);
+      }
+
+      @media (forced-colors: active) {
+        border-color: currentColor;
+      }
+    }
+  }
+}

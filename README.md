@@ -95,6 +95,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-spinner` | Something is being worked on. Grows with the font size. |
 | `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
 | `tp-error`, `tp-warning`, `tp-success` | What is wrong, what to look at again, what was accepted. In words; each has its own torn sign. |
+| `tp-group` | Around several `tp-btn`: one strip with a perforation between the buttons. Not for `tp-btn-ghost`, which has no paper. See below. |
 | `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
 | `tp-input-sm`, `tp-input-lg` | As high as `tp-btn-sm` and `tp-btn-lg`. |
 | `tp-input-group` | With `tp-input`, on a `<div>` around one `<input>`, a `<span>` with the unit before or after it, and a `tp-btn-sm` at the end. |
@@ -124,6 +125,18 @@ A button that is working keeps its width and colour, and holes are punched along
 ```html
 <button class="tp-btn tp-btn-primary" aria-busy="true">Saving</button>
 <p role="status"><span class="tp-spinner"></span> Loading invoices</p>
+```
+
+Choose one, with radio buttons inside the labels. For buttons that act, or that switch on and off, use `<button class="tp-btn">` with `aria-pressed` and put `role="group"` and an `aria-label` on the `tp-group`:
+
+```html
+<fieldset class="tp-field">
+  <legend class="tp-label">Show per</legend>
+  <div class="tp-group">
+    <label class="tp-btn"><input type="radio" name="period" /> Day</label>
+    <label class="tp-btn"><input type="radio" name="period" checked /> Week</label>
+  </div>
+</fieldset>
 ```
 
 A unit, a code and a slider. The focus and the error of the input show on the whole group:
