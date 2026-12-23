@@ -146,8 +146,8 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | --- | --- |
 | `tp-heading` | Display type. Set the size with `text-*`. |
 | `tp-table` | On a `tp-paper`. Inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
-| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell whose value needs one. Cells without it share the first line: a checkbox, a name, a menu. Only headings with something to press stay visible. Your utilities on the cells can make it shorter still; the [demo](demo/index.html) has receipts of two lines. Browsers may stop announcing it as a table then; the names of the columns are still read. |
-| `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. |
+| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell whose value needs one. Cells without it share the first line: a checkbox, a name, a menu. Only headings with something to press stay visible; a checkbox there needs words, such as `<span class="sm:hidden">All</span>`. Your utilities on the cells can make it shorter still; the [demo](demo/index.html) has receipts of two lines. Browsers may stop announcing it as a table then; the names of the columns are still read. |
+| `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. If your code changes `start` later, make the list again: Chrome and Safari keep the old numbers. |
 | `tp-fold` | An accordion, on `<details>` with one element after the `<summary>`. The same `name` on several keeps only one open. |
 | `tp-crease`, `tp-perforation` | On `<hr>`. A perforation comes before a part that can be detached, such as a total. |
 | `tp-avatar` | Around an `<img>`, or around two letters with `role="img"` and an `aria-label`. Set the size with `size-*`. |
