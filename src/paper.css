@@ -37,6 +37,8 @@
     --tp-link: var(--tp-color-action-ink);
     --tp-focus: var(--tp-color-action-ink);
     --tp-muted: var(--tp-color-muted);
+    --tp-scrap: var(--tp-color-scrap);
+    --tp-scrap-ink: var(--tp-color-ink);
     --tp-crumple: var(--tp-crumple-sheet);
     --tp-depth: 18px;
     --tp-lift: 1;
@@ -229,7 +231,10 @@
   }
 }
 
-/* Stocks keep their colour in dark mode. Pink is the loud one; blue and yellow support it. */
+/*
+ * Stocks keep their colour in dark mode, and so do the buttons on them: a dark scrap on bright paper looks switched off.
+ * Pink is the loud one; blue and yellow support it.
+ */
 @utility tp-stock-pink {
   @layer tp {
     --tp-paper: #d3186f;
@@ -237,6 +242,8 @@
     --tp-link: #fff;
     --tp-focus: #fff;
     --tp-muted: #fff;
+    --tp-scrap: #fff;
+    --tp-scrap-ink: #1a2036;
     --tp-crumple: 70%;
   }
 }
@@ -248,6 +255,8 @@
     --tp-link: #fff;
     --tp-focus: #fff;
     --tp-muted: #fff;
+    --tp-scrap: #fff;
+    --tp-scrap-ink: #1a2036;
     --tp-crumple: 70%;
   }
 }
@@ -259,6 +268,8 @@
     --tp-link: #1a2036;
     --tp-focus: #1a2036;
     --tp-muted: #1a2036;
+    --tp-scrap: #fff;
+    --tp-scrap-ink: #1a2036;
     --tp-crumple: 45%;
   }
 }

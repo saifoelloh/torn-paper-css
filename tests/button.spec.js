@@ -60,3 +60,15 @@ test('a popover made of paper stays where it is put and has no box of its own', 
     expect(await style(page, '#paper', 'borderTopWidth')).toBe('0px')
   }
 })
+
+test('in dark mode a button on coloured paper is light, and one on a dark strip inside it is not', async ({ page }) => {
+  await show(page, '<div class="tp-paper tp-stock-pink"><button id="on" class="tp-btn">a</button><div class="tp-alert"><button id="in" class="tp-btn">a</button></div></div>', 'dark')
+  expect(await style(page, '#on', 'backgroundColor', '::after')).toBe('rgb(255, 255, 255)')
+  expect(await style(page, '#in', 'backgroundColor', '::after')).toBe('rgb(74, 84, 104)')
+})
+
+test('a disabled ghost button does not react to hover', async ({ page }) => {
+  await show(page, '<button class="tp-btn tp-btn-ghost" disabled>a</button>')
+  await page.hover('.tp-btn', { force: true })
+  expect(await style(page, '.tp-btn', 'textDecorationThickness')).toBe('2px')
+})

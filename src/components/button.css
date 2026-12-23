@@ -1,8 +1,8 @@
 /* A scrap that lies on top of the sheet. Hovering lifts it, pressing crumples it. */
 @utility tp-btn {
   @layer tp.base {
-    --tp-paper: var(--tp-color-scrap);
-    --tp-ink: var(--tp-color-ink);
+    --tp-paper: var(--tp-scrap, var(--tp-color-scrap));
+    --tp-ink: var(--tp-scrap-ink, var(--tp-color-ink));
     --tp-crumple: var(--tp-crumple-sheet);
     --tp-lift: 1;
     --tp-shift: 0px;
@@ -128,7 +128,7 @@
 
     &&:is(:disabled, [aria-disabled="true"]) {
       --tp-paper: var(--tp-color-tray);
-      --tp-ink: var(--tp-color-muted);
+      --tp-ink: var(--tp-ink-off, var(--tp-color-muted));
       --tp-crumple: 15%;
       cursor: not-allowed;
       opacity: 0.6;
@@ -161,6 +161,7 @@
 /* No paper of its own: ink on the sheet, underlined with one stroke. */
 @utility tp-btn-ghost {
   @layer tp {
+    --tp-ink-off: var(--tp-muted, var(--tp-color-muted)); /* it has no paper, so it must be readable on the sheet */
     padding-inline: 8px;
 
     --tp-ink: var(--tp-link, var(--tp-color-action-ink));
@@ -172,7 +173,7 @@
       content: none;
     }
 
-    &:hover {
+    &:hover:not(:disabled, [aria-disabled="true"]) {
       text-decoration-thickness: 4px;
     }
   }

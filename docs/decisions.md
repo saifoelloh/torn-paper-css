@@ -75,3 +75,7 @@ A developer who set only `--tp-color-action` got navy text on purple in dark mod
 White is used as long as it reaches 4.5:1, so some bright pinks and oranges get black text. A dark label on such a paper would drown in the folds, so the paper of a button gets calmer the closer it is to that point.
 
 Danger has the same set of names and the same calculation. A danger button no longer borrows the text colour of the primary one.
+
+## Buttons on bright paper stay white
+
+In dark mode the dark scrap looked switched off on pink, blue and yellow. These papers keep their colour in dark mode, so the buttons on them do too.

@@ -67,6 +67,8 @@
       --tp-link: var(--tp-color-action-ink);
       --tp-focus: var(--tp-color-action-ink);
       --tp-muted: var(--tp-color-muted);
+      --tp-scrap: var(--tp-color-scrap);
+      --tp-scrap-ink: var(--tp-color-ink);
       --tp-bar-side: 0;
 
       color: var(--tp-color-ink);
