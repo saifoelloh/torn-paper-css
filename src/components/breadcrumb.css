@@ -1,0 +1,45 @@
+/* Words on the sheet with a small crease between them. On the <ol>, with a tp-link in every step. */
+@utility tp-breadcrumb {
+  @layer tp.base {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 14px;
+    list-style: none;
+
+    > li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      min-height: 2.75rem;
+    }
+
+    :where(a) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+
+    > li:not(:last-child)::after {
+      content: "";
+      flex: none;
+      width: 3px;
+      height: 1.5rem;
+      rotate: 14deg;
+      background: linear-gradient(90deg, rgb(var(--tp-shadow) / 0.5) 60%, rgb(255 255 255 / var(--tp-crease-light)) 0);
+
+      @variant rtl {
+        rotate: -14deg;
+      }
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      > li:not(:last-child)::after {
+        width: 0;
+        border-inline-start: 2px solid;
+      }
+    }
+  }
+}
