@@ -33,6 +33,7 @@
   "scripts": {
     "dev": "vite --open /demo/",
     "assets": "node scripts/build-assets.mjs",
+    "pictures": "node scripts/build-pictures.mjs",
     "test": "playwright test",
     "test:quick": "playwright test --project=chromium --project=desktop --ignore-snapshots --grep-invert \"straight line\""
   },
