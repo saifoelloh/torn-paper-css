@@ -34,9 +34,14 @@ People took an empty field for a filled one, tried to type in read-only fields a
 
 The first error message was a small pink slip under the field. It was flat, looked like any other website and got lost on coloured paper. Now the sheet is torn open further below the field, down to red paper that carries the message in white. It uses the same red in light and dark mode, and works on every sheet because it brings its own paper.
 
-## Screens at 125% and 150%
+## Screens at 125%, 150% and 175%
 
-At fractional screen scales Chrome blends the first row of a repeated image into its last row. For a torn strip that is the opaque outside edge, so a thin line ran across buttons and sheets. The strips now have an empty outer rim, which the same `clip-path` cuts off.
+At fractional screen scales thin straight lines ran across the paper, in Chrome only. An element then starts between two pixels, and Chrome blends the first row of a repeated image into its last row. For a torn strip that is the outside edge, so what was drawn there came back at the inner side of the strip.
+
+- The outer rim of every strip is empty, at least one screen pixel wide at 125% for the sizes we use. The contour of a hole used to run along that rim as well; now it only follows the tear.
+- The rim has to be cut off, because the paper is not torn there. A `clip-path` alone left a line at the outside: Chrome rounds the images to whole pixels, but not the clip. So the solid layer of the mask ends early too (`--tp-image-solid`, and `--tp-rim` for sheets), and is rounded together with the strips.
+
+`usability.spec.js` looks for straight lines on both demo pages at the three scales. One is left out: a chosen table row shows a seam between its cells, because browsers paint the colour of a row per cell.
 
 ## Tests walk through the catalogue
 
@@ -62,7 +67,7 @@ Bases are in `@layer tp.base` and modifiers in `@layer tp`, inside each `@utilit
 
 - It ignores masks on `<thead>` and `<tr>`. The table head is painted per cell.
 - A mask always cuts off the outline. Focus on inputs is a frame inside the torn shape, and a focused checkbox drops its mask.
-- On a rotated sheet the edges of the mask layers left a bright hairline around the box. Ending the solid mask layer 1px early only made it fainter, and only in Chrome, so torn elements have a `clip-path` that cuts off the outermost pixels.
+- On a rotated sheet the edges of the mask layers left a bright hairline around the box. Ending the solid mask layer 1px early only made it fainter, and only in Chrome, so torn elements also have a `clip-path` that cuts off the outermost pixels.
 
 All three were found by looking at WebKit renders. `page.spec.js` and `focus.spec.js` now cover the first two, and the screenshot of the demo page the third.
 

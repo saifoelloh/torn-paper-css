@@ -60,8 +60,13 @@
     }
     --tp-image-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M0 5C8 1 13 1 20 4.5S33 7.5 41 4 55 1 62 4.5 74 7.5 82 4 97 .5 103 4s11 3 17 1' fill='none' stroke='%239a220a' stroke-width='2'/%3E%3C/svg%3E");
 
-    /* Small torn edges, in the order top, bottom, left, right, cut out of a solid. */
-    --tp-scrap-mask: linear-gradient(#000 0 0), var(--tp-image-scrap-tear-t), var(--tp-image-scrap-tear-b), var(--tp-image-scrap-tear-l), var(--tp-image-scrap-tear-r);
+    /*
+     * Small torn edges, in the order top, bottom, left, right, cut out of a solid. The solid ends 1.6px early, because
+     * the strips are empty there. It is a mask layer and not only a clip-path, so that it is rounded to whole
+     * pixels together with the strips.
+     */
+    --tp-image-solid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1.6' y='1.6' style='width:calc(100%25 - 3.2px);height:calc(100%25 - 3.2px)'/%3E%3C/svg%3E");
+    --tp-scrap-mask: var(--tp-image-solid), var(--tp-image-scrap-tear-t), var(--tp-image-scrap-tear-b), var(--tp-image-scrap-tear-l), var(--tp-image-scrap-tear-r);
     --tp-scrap-lips: var(--tp-image-scrap-lip-t), var(--tp-image-scrap-lip-b), var(--tp-image-scrap-lip-l), var(--tp-image-scrap-lip-r);
     --tp-hole-lips: var(--tp-image-hole-t), var(--tp-image-hole-b), var(--tp-image-hole-l), var(--tp-image-hole-r);
     --tp-edge-repeat: repeat-x, repeat-x, repeat-y, repeat-y;

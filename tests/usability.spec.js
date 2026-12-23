@@ -1,6 +1,7 @@
 // What people run into: small screens, large text, long words, fingers, and not seeing colour.
 import { expect, test } from '@playwright/test'
 import * as walk from './catalogue.js'
+import { picture } from './contrast.js'
 
 const catalogue = `${walk.catalogue}?theme=light`
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
@@ -58,26 +59,57 @@ test('states do not depend on colour alone', async ({ page }) => {
   expect(await style('#select', 'appearance')).toBe('auto') // the browser draws an arrow that stays visible
 })
 
-test('no line runs across the paper at a screen scale of 150%', async ({ browser, baseURL }) => {
-  const page = await browser.newPage({ baseURL, deviceScaleFactor: 1.5, viewport: { width: 480, height: 300 } })
-  await page.goto('/demo/?theme=dark')
-  // It only shows when the button starts at a fraction of a pixel and its strip is shifted.
-  await page.evaluate(() => (document.body.innerHTML = '<button class="tp-btn tp-btn-primary" style="--tp-shift:71px;position:absolute;top:24.6875px;left:24px;width:420px"></button>'))
-  const image = (await page.screenshot({ clip: { x: 54, y: 30, width: 360, height: 42 } })).toString('base64')
-  const lines = await page.evaluate(async (image) => {
-    const picture = new Image()
-    picture.src = `data:image/png;base64,${image}`
-    await picture.decode()
-    const { width, height } = picture
-    const context = Object.assign(document.createElement('canvas'), { width, height }).getContext('2d')
-    context.drawImage(picture, 0, 0)
-    const { data } = context.getImageData(0, 0, width, height)
-    const light = (x, y) => data[(y * width + x) * 4] + data[(y * width + x) * 4 + 1] + data[(y * width + x) * 4 + 2]
-    // a line: a row that is darker than both of its neighbours over nearly the whole width
-    const columns = Array.from({ length: width }, (_, x) => x)
-    const isLine = (y) => columns.filter((x) => Math.min(light(x, y - 1), light(x, y + 1)) - light(x, y) >= 3).length > width * 0.9
-    return Array.from({ length: height - 2 }, (_, i) => i + 1).filter(isLine)
-  }, image)
-  expect(lines).toEqual([])
-  await page.close()
-})
+for (const scale of [1.25, 1.5, 1.75]) {
+  for (const theme of ['light', 'dark']) {
+    test(`no straight line runs across the paper at a screen scale of ${scale * 100}%, ${theme}`, async ({ browser, baseURL }) => {
+      const page = await browser.newPage({ baseURL, deviceScaleFactor: scale, viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' })
+      for (const path of ['/demo/', walk.catalogue]) {
+        await page.goto(`${path}?theme=${theme}`)
+        await page.evaluate(() => document.fonts.ready)
+        // Straight on purpose: text, underlines, creases and dividers. The colour of a chosen row shows a seam between
+        // its cells at these scales; that has another cause, in table.css.
+        await page.addStyleTag({
+          content: `*, ::placeholder { box-shadow: none !important; -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important }
+            hr { visibility: hidden } tr[aria-selected] { background-color: transparent !important }`,
+        })
+        const image = await picture(page, { scale })
+        expect.soft(await page.evaluate(straightLines, { image, scale }), path).toEqual([])
+      }
+      await page.close()
+    })
+  }
+}
+
+/**
+ * Runs in the page. A line: 48px or more in one row or column, all lighter or all darker than both neighbours.
+ * A shorter one can be a straight bit of the torn edge itself.
+ */
+async function straightLines({ image, scale }) {
+  const picture = new Image()
+  picture.src = `data:image/png;base64,${image}`
+  await picture.decode()
+  const { width, height } = picture
+  const context = Object.assign(document.createElement('canvas'), { width, height }).getContext('2d')
+  context.drawImage(picture, 0, 0)
+  const { data } = context.getImageData(0, 0, width, height)
+  const light = new Int16Array(width * height)
+  for (let i = 0; i < light.length; i++) light[i] = data[i * 4] + data[i * 4 + 1] + data[i * 4 + 2]
+  const found = []
+  const scan = (name, lines, length, across, along) => {
+    for (const sign of [1, -1]) {
+      const runs = new Uint16Array(lines) // how long the line in each row or column is so far
+      // Along the rows in memory for both directions, because jumping between rows is slow.
+      const visit = (line, i) => {
+        const at = line * across + i * along
+        if (sign * (light[at] - light[at - across]) >= 24 && sign * (light[at] - light[at + across]) >= 24) {
+          if (++runs[line] === Math.ceil(48 * scale)) found.push(`${name} ${Math.round(line / scale)}px, near ${Math.round(i / scale)}px`)
+        } else runs[line] = 0
+      }
+      if (along === 1) for (let line = 1; line < lines - 1; line++) for (let i = 0; i < length; i++) visit(line, i)
+      else for (let i = 0; i < length; i++) for (let line = 1; line < lines - 1; line++) visit(line, i)
+    }
+  }
+  scan('row', height, width, width, 1)
+  scan('column', width, height, 1, width)
+  return found
+}

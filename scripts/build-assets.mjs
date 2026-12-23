@@ -159,10 +159,10 @@ const FIBRES =
  * One torn edge as two strips of the same length: `tear` is the area that is gone (used as a mask),
  * `lip` is the same area plus the white core of the paper (painted on top of the sheet).
  * Lengths are whole multiples of the depth, so a strip scaled to any whole-pixel depth tiles without gaps.
- * The outermost `rim` stays empty: at a screen scale such as 150% Chrome blends it into the opposite side of
- * the strip, which drew a line across the paper. The components clip that rim off.
+ * The outermost `rim` stays empty: at a screen scale such as 150% Chrome blends the outer pixels into the opposite
+ * side of the strip, which drew a line across the paper. The mask of the components cuts that rim off.
  */
-function edge(side, seed, { length, depth, waves, wander, rough, core, fine = 2, step = 4, rim = 1.1, fibrous }) {
+function edge(side, seed, { length, depth, waves, wander, rough, core, fine = 2, step = 4, rim = 1.4, fibrous }) {
   const vertical = side === 'l' || side === 'r'
   const per = (n) => Math.max(3, Math.round((n * length) / 960))
   const slow = noise(seed, length, [[per(waves), 1], [per(waves * 2.6), 0.6]])
@@ -173,11 +173,12 @@ function edge(side, seed, { length, depth, waves, wander, rough, core, fine = 2,
   const [w, h] = vertical ? [depth, length] : [length, depth]
   const place = (x, d) => ({ t: [x, d], b: [x, depth - d], l: [d, x], r: [depth - d, x] })[side]
   const path = (at) => {
-    // One step past both ends, so the contour of a hole draws no line where two strips meet.
+    // One step past both ends, so the contour of a hole draws no line where two strips meet. Not closed, or it
+    // would run back along the rim. It stays half its own width away from the rim as well.
     const points = [place(-step, rim)]
-    for (let x = -step; x <= length + step; x += step) points.push(place(x, Math.max(rim, depth * Math.tanh(at((x + length) % length) / depth)))) // eases off instead of ending flat at the full depth
+    for (let x = -step; x <= length + step; x += step) points.push(place(x, Math.max(rim + 0.5, depth * Math.tanh(at((x + length) % length) / depth)))) // eases off instead of ending flat at the full depth
     points.push(place(length + step, rim))
-    return `M${points.map((p) => p.map((n) => +n.toFixed(1)).join(' ')).join('L')}z`
+    return `M${points.map((p) => p.map((n) => +n.toFixed(1)).join(' ')).join('L')}`
   }
   const tear = (x) => 0.5 + slow(x) * wander + ragged(x) * rough + teeth(x) * fine
   const lip = (x) => tear(x) + 0.6 + Math.max(0, lift(x) - (fibrous ? 0.12 : 0.28)) ** 2 * core + nibble(x) * fine
@@ -227,7 +228,7 @@ for (const [i, side] of ['t', 'r', 'b', 'l'].entries()) {
   lines.push(`--tp-image-tear-${side}: ${tear};`, `--tp-image-lip-${side}: ${lip};`)
 }
 for (const [i, side] of ['t', 'r', 'b', 'l'].entries()) {
-  const small = { length: i % 2 ? 240 : 480, depth: 16, waves: 14, wander: 4, rough: 2.6, core: { t: 12, r: 26, b: 32, l: 8 }[side], fine: 1.4, step: 2, rim: 0.8 }
+  const small = { length: i % 2 ? 240 : 480, depth: 16, waves: 14, wander: 4, rough: 2.6, core: { t: 12, r: 26, b: 32, l: 8 }[side], fine: 1.4, step: 2, rim: 0.9 }
   const { tear, lip, hole } = edge(side, 401 + i * 31, small)
   lines.push(`--tp-image-scrap-tear-${side}: ${tear};`, `--tp-image-scrap-lip-${side}: ${lip};`, `--tp-image-hole-${side}: ${hole};`)
 }

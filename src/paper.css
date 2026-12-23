@@ -41,6 +41,7 @@
     --tp-scrap-ink: var(--tp-color-ink);
     --tp-crumple: var(--tp-crumple-sheet);
     --tp-depth: 18px;
+    --tp-rim: calc(var(--tp-depth) * 0.08);
     --tp-lift: 1;
     --tp-crumple-size: 640px;
     --tp-tear-t: var(--tp-none);
@@ -104,16 +105,19 @@
         auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto,
         auto calc(var(--tp-depth) * 1.5), auto, var(--tp-crumple-size);
       background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
+      /* The outside of every torn side, where the strips are empty. */
+      --t: calc(var(--tp-rim) * var(--tp-cut-t));
+      --r: calc(var(--tp-rim) * var(--tp-cut-r));
+      --b: calc(var(--tp-rim) * var(--tp-cut-b));
+      --l: calc(var(--tp-rim) * var(--tp-cut-l));
       mask-image: linear-gradient(#000 0 0), var(--tp-tear-t), var(--tp-tear-b), var(--tp-tear-l), var(--tp-tear-r);
-      mask-repeat: repeat, repeat-x, repeat-x, repeat-y, repeat-y;
-      mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
-      mask-size: auto, auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto;
+      mask-repeat: no-repeat, repeat-x, repeat-x, repeat-y, repeat-y;
+      mask-position: var(--l) var(--t), 0 0, 0 100%, 0 0, 100% 0;
+      mask-size:
+        calc(100% - var(--l) - var(--r)) calc(100% - var(--t) - var(--b)),
+        auto var(--tp-depth), auto var(--tp-depth), var(--tp-depth) auto, var(--tp-depth) auto;
       mask-composite: subtract, add, add, add;
-      /* Cuts off the empty rim of the strips, and the hairline that a rotated sheet would show there. */
-      --rim: min(var(--tp-depth) * 0.08, 2px);
-      clip-path: inset(
-        calc(var(--rim) * var(--tp-cut-t)) calc(var(--rim) * var(--tp-cut-r)) calc(var(--rim) * var(--tp-cut-b)) calc(var(--rim) * var(--tp-cut-l))
-      );
+      clip-path: inset(var(--t) var(--r) var(--b) var(--l)); /* hides the hairline that a rotated sheet shows there */
     }
 
     @media (forced-colors: active), (prefers-contrast: more), print {
@@ -278,6 +282,7 @@
 @utility tp-rip {
   @layer tp {
     --tp-depth: 32px;
+    --tp-rim: 2px;
     --tp-lift: 0;
     --tp-crumple-size: 1100px;
     --tp-tear-t: var(--tp-image-rip-tear-t);
