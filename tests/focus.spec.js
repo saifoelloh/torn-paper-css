@@ -12,7 +12,7 @@ for (const theme of ['light', 'dark']) {
     await page.locator('[data-tp=previous][aria-disabled=true]').waitFor() // the script switches it off a moment later
     await page.keyboard.press('Shift') // keyboard mode, so :focus-visible applies
     const weak = []
-    for (const control of await controls(page, ':not(:disabled, [aria-disabled=true])')) {
+    for (const control of await controls(page, ':not(:disabled, a:not([href]))')) {
       await page.evaluate(() => document.activeElement.blur())
       const framed = await control.evaluateHandle((element) => (element.matches('.tp-input-group > input') ? element.parentElement : element))
       const changed = await changedPixels(page, framed, () => control.focus())

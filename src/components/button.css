@@ -192,6 +192,10 @@
       &::before {
         content: none;
       }
+
+      &:focus-visible {
+        opacity: 1; /* the frame would be too pale */
+      }
     }
 
     /* Browsers leave out backgrounds in print, and white ink with them. */
