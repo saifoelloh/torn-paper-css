@@ -63,6 +63,7 @@ Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
 4. It sets `--tp-paper` again, so it does not inherit the colour of the paper around it. All components use the same names: `--tp-paper`, `--tp-ink`, `--tp-crumple`, `--tp-lift`, `--tp-mark`, `--tp-shift`.
 5. The background is the torn edge, a veil of the paper colour, and the crumple texture. The mask cuts the tear, and `clip-path` cuts off the outer pixels.
 6. With forced colours, more contrast or print, it is plain paper with a border.
+7. Right to left it is mirrored: `margin-inline-start` and not `margin-left`. What has a side anyway, such as an image, gets a `@variant rtl` around the `&::before`. Inside it, the rule is left out without a warning, because nothing may follow a pseudo-element in a selector.
 
 [docs/decisions.md](docs/decisions.md) explains why, and what Safari does differently.
 
@@ -80,10 +81,10 @@ Done means:
 - [ ] Same variable names as the others. No class name inside a selector, no `@apply` inside `@utility`.
 - [ ] Colours come from the tokens in `src/tokens.css`.
 - [ ] Every state and variant is in the catalogue, in realistic use.
-- [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left, forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
+- [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left (`?dir=rtl`), forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
 - [ ] If it needs the script or the user's own JavaScript, the README says in one line what is missing without it.
-- [ ] One row in the README table. The example is in the catalogue. One line in `CHANGELOG.md`, for a fix that people notice as well.
+- [ ] One row in the README table. The example is in the catalogue. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
 - [ ] One commit for the component.
 
 ## Change the script
@@ -98,7 +99,7 @@ Done means:
 
 | File | What it checks |
 | --- | --- |
-| `page.spec.js` | Pictures of the demo page and of each catalogue section; sideways scrolling, axe, text contrast |
+| `page.spec.js` | Pictures of the demo page and of each catalogue section, also right to left; sideways scrolling, axe, text contrast |
 | `focus.spec.js` | Focus is visible on every control |
 | `modes.spec.js` | Forced colours, more contrast, print; the dialog |
 | `usability.spec.js` | Large text, long words, 44px targets, states without colour, lines across the paper |

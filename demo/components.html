@@ -6,8 +6,9 @@
     <title>Components, thorn-paper-css</title>
     <link rel="stylesheet" href="./style.css" />
     <script>
-      const theme = new URLSearchParams(location.search).get('theme')
-      if (theme) document.documentElement.dataset.theme = theme
+      const query = new URLSearchParams(location.search)
+      if (query.has('theme')) document.documentElement.dataset.theme = query.get('theme')
+      if (query.has('dir')) document.documentElement.dir = query.get('dir')
     </script>
     <script type="module" src="./components.js"></script>
   </head>

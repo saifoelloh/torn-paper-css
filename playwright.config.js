@@ -17,6 +17,7 @@ export default defineConfig({
     { name: 'mobile', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 375, height: 812 } } },
     { name: 'tablet', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 768, height: 1024 } } },
     { name: 'desktop', testMatch: 'page.spec.js', use: { ...chromium, viewport: { width: 1280, height: 800 } } },
+    { name: 'right-to-left', testMatch: 'page.spec.js', grep: /, light/, use: { ...chromium, viewport: { width: 375, height: 812 } } },
     // The catalogue has a maximum width, so at 1920px it looks exactly as at 1280px.
     { name: 'wide', testMatch: 'page.spec.js', grep: /page, /, use: { ...chromium, viewport: { width: 1920, height: 1080 } } },
     // A new test file runs in all three engines.

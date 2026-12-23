@@ -9,9 +9,9 @@ const exact = { threshold: 0.05, maxDiffPixels: 5 }
 
 for (const [name, path] of Object.entries(pages)) {
   for (const theme of ['light', 'dark']) {
-    test(`${name}, ${theme}`, async ({ page }) => {
+    test(`${name}, ${theme}`, async ({ page }, { project }) => {
       await page.clock.setFixedTime('2026-12-23T12:00:00') // the demo counts from today, and its picture must not change
-      await page.goto(`${path}?theme=${theme}`)
+      await page.goto(`${path}?theme=${theme}${project.name === 'right-to-left' ? '&dir=rtl' : ''}`)
       await page.evaluate(() => document.fonts.ready)
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
