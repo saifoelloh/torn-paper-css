@@ -136,6 +136,19 @@
       padding-inline-end: 44px;
     }
 
+    /* Several of a list. The colour is an image, because Chrome paints its own grey over a background colour. */
+    &[multiple] > option {
+      padding: 6px 10px;
+
+      @media (forced-colors: none) {
+        &:checked {
+          font-weight: 700;
+          -webkit-text-fill-color: var(--tp-color-ink); /* Chrome does not let `color` change it */
+          background: linear-gradient(var(--tp-color-action-tint) 0 0);
+        }
+      }
+    }
+
     @media (forced-colors: active), (prefers-contrast: more), print {
       border: 2px solid;
       background-image: var(--tp-arrow);
