@@ -65,7 +65,7 @@ The fonts are Archivo, with its width axis, and Atkinson Hyperlegible Next. They
 
 In React, write `className` and `htmlFor`. Nothing else changes.
 
-**To see every component in every state, and to copy its HTML,** run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`, the catalogue. On GitHub you can read [its source](demo/components.html). `/demo/` is the invoice app from the picture above.
+**To see every component in every state, and to copy its HTML,** run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`, the catalogue. On GitHub, [docs/components.md](docs/components.md) has the same HTML. `/demo/` is the invoice app from the picture above.
 
 ## How the names work
 
@@ -75,6 +75,8 @@ In React, write `className` and `htmlFor`. Nothing else changes.
 | `tp-<name>-<variant>` | A variant. Goes **next to** the component, never alone. | `tp-btn tp-btn-primary` |
 | `tp-tone-<status>` | A status colour for a badge or alert. | `tp-badge tp-tone-success` |
 | `tp-paper-<colour>` | A paper colour, for sheets, buttons, badges and alerts. | `tp-btn tp-paper-emerald-200` |
+
+The plain class is the quiet version: nothing is called secondary, outline or neutral. As everywhere in Tailwind, a name that does not exist gives no warning.
 
 States are not classes. They come from HTML, so what people see and what a screen reader says cannot differ:
 
@@ -110,7 +112,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 
 ## Components
 
-What each class goes on, and what it needs. The [catalogue](#start) has the HTML.
+What each class goes on, and what it needs. The HTML is in [docs/components.md](docs/components.md).
 
 | Actions | |
 | --- | --- |
@@ -161,13 +163,13 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. |
 | `tp-tabs`, `tp-tab` | Right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. As links to other pages, or as filters with `aria-pressed`, they need no script. |
 | `tp-breadcrumb` | On the `<ol>`, with a `tp-link` in every step and `aria-current="page"` on the last. |
-| `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small. Seven fit next to each other on a phone only if you hide some, with `max-sm:hidden` on the `<li>`. |
+| `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small. Six fit next to each other on a phone, more only if you hide some, with `max-sm:hidden` on the `<li>`. |
 | `tp-steps` | On the `<ol>` of a task in several steps, with `aria-current="step"` on the `<li>` where people are. The steps before it get a tick. |
 
 | Above the page | |
 | --- | --- |
 | `tp-popover` | On a `tp-paper` with `popover`: places it at its button. Without anchor positioning in the browser it opens in the middle. To open it above the button, add `[position-area:block-start_span-inline-end]`. |
-| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`. Also the list under a field [to search in](#a-list-to-search-in). `tp-menu-item-danger` for what cannot be undone. |
+| `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`, or on a sheet beside the page. Also the list under a field [to search in](#a-list-to-search-in). `tp-menu-item-danger` for what cannot be undone. |
 | `tp-tooltip` | With `tp-badge`, right after the control that names it in `aria-describedby`. A touch screen does not show it. |
 | `tp-dialog`, `tp-dialog-body` | On `<dialog>`, around a `tp-paper` with the scrolling part inside. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
 | `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |

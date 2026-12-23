@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
+import { componentsMarkdown } from '../scripts/build-docs.mjs'
+import { catalogue } from './catalogue.js'
 
 function build(html, tailwind = '"tailwindcss"') {
   const folder = test.info().outputPath('consumer')
@@ -59,6 +61,11 @@ test('works with a Tailwind prefix and leaves unused components out', async ({ p
   expect(await style(page, '#tear', 'background-size', '::after')).toMatch(/^auto 16px/)
   expect(css).toContain('.tw\\:tp-badge')
   expect(css).not.toContain('tp-table')
+})
+
+test('docs/components.md is what the catalogue shows', async ({ page }) => {
+  await page.goto(catalogue)
+  expect(readFileSync('docs/components.md', 'utf8'), 'npm run docs writes it again').toBe(await componentsMarkdown(page))
 })
 
 test('the README names every class, and no class that does not exist', () => {

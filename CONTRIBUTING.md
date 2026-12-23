@@ -34,6 +34,7 @@ On Linux, `npx playwright install --with-deps chromium firefox webkit` also inst
 ```sh
 npm run dev          # the demo; /demo/components.html is the catalogue; add ?theme=dark or ?theme=light
 npm run pictures     # makes the pictures in the README again, after the demo or the look has changed
+npm run docs         # writes docs/components.md again, after a change in the catalogue
 npm run test:quick   # Chromium only, no picture comparison, no search for lines at 125 to 175%
 npm run assets       # redraws src/assets.css after a change in scripts/build-assets.mjs
 ```
@@ -51,6 +52,7 @@ npm run assets       # redraws src/assets.css after a change in scripts/build-as
 | `src/assets.css` | Generated images. Do not edit. |
 | `demo/index.html`, `demo/app.js` | The demo: a small invoice app that works, without a server |
 | `demo/components.html` | The catalogue: the documentation of every component and its states. The tests read it. |
+| `docs/components.md` | The same HTML, to read on GitHub. Do not edit: `npm run docs` makes it. |
 | `demo/components.js` | Shows the HTML of the examples in the catalogue, lists its sections and switches the theme. |
 
 ## How a component file is built
@@ -84,7 +86,7 @@ Done means:
 - [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left (`?dir=rtl`), forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
 - [ ] If it needs the script or the user's own JavaScript, the README says in one line what is missing without it.
-- [ ] One row in the README table. The example is in the catalogue. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
+- [ ] One row in the README table. The example is in the catalogue, and `npm run docs` has copied it to `docs/components.md`. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
 - [ ] One commit for the component.
 
 ## Change the script
