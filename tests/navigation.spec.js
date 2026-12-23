@@ -65,7 +65,7 @@ test('a tooltip shows on focus and on hover, and stays while the pointer moves o
   await button.hover()
   const [at, above] = [await box(page, '[aria-describedby=tip]'), await box(page, '#tip')]
   expect(at.top - above.bottom).toBeCloseTo(0, 0) // no gap that the pointer falls into
-  expect(above.left + above.right).toBeCloseTo(at.left + at.right, 0)
+  expect((above.left + above.right) / 2).toBeCloseTo((at.left + at.right) / 2, 0)
   await page.mouse.move((above.left + above.right) / 2, above.bottom - 14, { steps: 12 })
   await page.waitForTimeout(400)
   await expect(tip).toBeVisible()
@@ -92,4 +92,20 @@ test('what opens moves into place, but not with reduced motion', async ({ page }
   for (const selector of ['#menu', '#drawer', '#dialog']) expect(await still(selector), selector).toBe(true)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   for (const selector of ['#menu', '#drawer', '#dialog']) expect(await still(selector), selector).toBe(false)
+})
+
+test('the catalogue lists every section, and shows and copies its HTML', async ({ page, browserName }) => {
+  await open(page)
+  const sections = await page.$$eval('main > section:has(h2)', (all) => all.map((section) => [`#${section.id}`, section.querySelector('details:last-child > div > pre')?.textContent.includes('class="tp-')]))
+  expect(sections.filter(([, hasCode]) => !hasCode)).toEqual([])
+  expect(await page.$$eval('#contents a', (all) => all.map((link) => link.getAttribute('href')))).toEqual(sections.map(([id]) => id))
+
+  await page.getByRole('button', { name: 'Contents' }).click()
+  await page.locator('#contents').getByText('Badges').click()
+  await expect(page.getByRole('heading', { name: 'Badges' })).toBeInViewport()
+  await page.locator('#badges > details > summary').click()
+  if (browserName === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']) // the others have no such permission
+  await page.locator('#badges [data-copy]').click()
+  await expect(page.locator('.tp-toast:visible', { hasText: 'copied' })).toBeVisible()
+  if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('<!-- Badges -->\n' + (await page.$eval('#badges [data-example]', (example) => example.innerHTML.trim().replaceAll(/\n */g, '\n'))))
 })

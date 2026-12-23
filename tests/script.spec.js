@@ -1,10 +1,9 @@
-// The optional script, used by keyboard in a real page. The page is the built catalogue with other content.
+// The optional script, used by keyboard in a built page that does not load it itself.
 import { readFileSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { build } from 'vite'
-import { catalogue } from './catalogue.js'
 
 const tabs = (id = 'a') => `
   <nav class="tp-tabs" data-tp="tabs" aria-label="Invoice">
@@ -29,11 +28,11 @@ const start = (page) => page.evaluate(async () => void (window.tp = await import
 async function open(page, html, { dir = 'ltr', script = true } = {}) {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.route('**/script/*.js', (route) => route.fulfill({ contentType: 'text/javascript', body: readFileSync(`script/${route.request().url().split('/').pop()}`) }))
-  await page.goto(`${catalogue}?theme=light`)
+  await page.goto('/tests/frameworks/html.html')
   await page.evaluate(
     ([html, dir]) => {
       document.documentElement.dir = dir
-      document.querySelector('main').innerHTML = `<h1>Test</h1>${html}`
+      document.body.innerHTML = `<main><h1>Test</h1>${html}</main>`
     },
     [html, dir],
   )

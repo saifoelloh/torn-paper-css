@@ -1,831 +1,1117 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Katalog komponen, thorn-paper-css</title>
+    <title>Components, thorn-paper-css</title>
     <link rel="stylesheet" href="./style.css" />
     <script>
       const theme = new URLSearchParams(location.search).get('theme')
       if (theme) document.documentElement.dataset.theme = theme
     </script>
+    <script type="module" src="./components.js"></script>
   </head>
-  <!-- Every component in every state. The tests read this page too, so add new components here. -->
+  <!--
+    The documentation of every component, and what the tests walk through. A part is a <section> with an `id` and an <h2>;
+    components.js puts it in the list of contents, under the last `data-group`. It shows the HTML inside each
+    `data-example`, with that name above it. An example without the attribute is there for the tests or for the eye only.
+  -->
   <body class="tp-ground">
-    <main class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-[20px] py-10 sm:px-8 lg:grid-cols-2">
-      <h1 class="tp-heading text-4xl lg:col-span-2">Katalog komponen</h1>
+    <div class="mx-auto max-w-7xl px-[20px] py-8 sm:px-8 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
+      <!-- on a touch screen the button stays in view, because the way back up is long -->
+      <nav class="top-2 z-20 max-lg:float-end max-lg:pointer-coarse:sticky" aria-label="Components">
+        <button class="tp-btn tp-btn-sm lg:hidden" popovertarget="contents">Contents</button>
+        <div class="tp-paper tp-torn tp-popover p-5 lg:sticky lg:inset-auto lg:top-6 lg:m-0 lg:block lg:w-auto lg:p-4 lg:py-6" data-tp="menu" popover id="contents">
+          <ul class="tp-menu lg:max-h-[calc(100dvh-6rem)]"></ul>
+        </div>
+      </nav>
 
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Tombol</h2>
-        <div class="mt-4 flex flex-wrap gap-4">
-          <button class="tp-btn">Batal</button>
-          <button class="tp-btn tp-btn-primary">Simpan</button>
-          <button class="tp-btn tp-btn-danger">Hapus</button>
-          <a class="tp-btn tp-btn-ghost" href="#isian">Lihat isian</a>
-          <button class="tp-btn tp-btn-icon" aria-label="Tutup">✕</button>
-          <input class="tp-btn" type="submit" value="Kirim" />
-        </div>
-        <div class="mt-4 flex flex-wrap items-center gap-4">
-          <button class="tp-btn tp-btn-sm">Kecil</button>
-          <button class="tp-btn">Biasa</button>
-          <button class="tp-btn tp-btn-lg">Besar</button>
-          <button class="tp-btn tp-btn-icon tp-btn-sm" aria-label="Tutup, kecil">✕</button>
-          <button class="tp-btn tp-btn-icon tp-btn-lg" aria-label="Tutup, besar">✕</button>
-        </div>
-        <div class="mt-4 flex flex-wrap gap-4" role="group" aria-label="Saring nota">
-          <button class="tp-btn" aria-pressed="true">Semua</button>
-          <button class="tp-btn" aria-pressed="false">Lunas</button>
-          <button class="tp-btn" aria-pressed="false">Gagal</button>
-        </div>
-        <nav class="mt-4 flex flex-wrap gap-4" aria-label="Contoh menu">
-          <a class="tp-btn tp-btn-ghost" href="#isian" aria-current="page">Nota</a>
-          <a class="tp-btn tp-btn-ghost" href="#isian">Pelanggan</a>
-        </nav>
-        <div class="mt-4 flex flex-wrap items-center gap-4">
-          <button class="tp-btn" aria-busy="true">Memuat</button>
-          <button class="tp-btn tp-btn-primary" aria-busy="true">Menyimpan</button>
-          <button class="tp-btn tp-btn-ghost" aria-busy="true">Mengirim</button>
-          <span role="status"><span class="tp-spinner"></span> Memuat nota</span>
-        </div>
-        <div class="mt-4 flex flex-wrap gap-4">
-          <button class="tp-btn" disabled>Batal</button>
-          <button class="tp-btn tp-btn-primary" disabled>Simpan</button>
-          <a class="tp-btn" role="link" aria-disabled="true">Tautan mati</a>
-          <button class="tp-btn tp-btn-ghost" disabled>Lihat</button>
-        </div>
-        <button class="tp-btn tp-btn-primary mt-4 w-full">Simpan perubahan dan kirim salinannya ke pelanggan</button>
-      </section>
+      <main class="space-y-8">
+        <h1 class="tp-heading min-h-11 text-4xl">Components</h1>
 
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Pilihan</h2>
-        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2">
-          <label class="tp-choice"><input class="tp-check" type="checkbox" /> Belum dipilih</label>
-          <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Dipilih</label>
-          <label class="tp-choice"><input class="tp-check" type="checkbox" id="mixed" /> Sebagian</label>
-          <label class="tp-choice"><input class="tp-check" type="checkbox" aria-invalid="true" /> Wajib dicentang</label>
-          <label class="tp-choice"><input class="tp-check" type="checkbox" disabled /> Mati</label>
-          <label class="tp-choice"><input class="tp-check" type="checkbox" checked disabled /> Dipilih, mati</label>
-        </div>
-        <fieldset class="tp-field mt-4">
-          <legend class="tp-label">Jatuh tempo</legend>
-          <div class="flex flex-wrap gap-x-6">
-            <label class="tp-choice"><input class="tp-check" type="radio" name="due" checked /> 14 hari</label>
-            <label class="tp-choice"><input class="tp-check" type="radio" name="due" /> 30 hari</label>
-            <label class="tp-choice"><input class="tp-check" type="radio" name="due" disabled /> 60 hari</label>
-          </div>
-        </fieldset>
-        <fieldset class="tp-field mt-4">
-          <legend class="tp-label">Cara kirim</legend>
-          <div class="flex flex-wrap gap-x-6">
-            <label class="tp-choice"><input class="tp-check" type="radio" name="send" aria-invalid="true" aria-describedby="send-error" /> Diantar</label>
-            <label class="tp-choice"><input class="tp-check" type="radio" name="send" checked aria-invalid="true" aria-describedby="send-error" /> Diambil</label>
-            <label class="tp-choice"><input class="tp-check" type="checkbox" checked aria-invalid="true" aria-describedby="send-error" /> Dengan asuransi</label>
-          </div>
-          <p class="tp-error" id="send-error">Asuransi hanya untuk nota yang diantar.</p>
-        </fieldset>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10 lg:col-span-2" id="isian">
-        <h2 class="tp-heading text-2xl">Isian</h2>
-        <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div class="tp-field">
-            <label class="tp-label" for="filled">Terisi</label>
-            <input class="tp-input" id="filled" value="Ilham Baskara" aria-describedby="filled-hint" />
-            <p class="tp-hint" id="filled-hint">Sesuai kartu identitas.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="empty">Kosong</label>
-            <input class="tp-input" id="empty" placeholder="Contoh: Ilham Baskara" />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="invalid">Salah</label>
-            <input class="tp-input" id="invalid" value="0O1l 8820" aria-invalid="true" aria-describedby="invalid-error" />
-            <p class="tp-error" id="invalid-error">Isi dengan angka saja, 10 digit.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="invalid-select">Pilihan salah</label>
-            <select class="tp-input" id="invalid-select" aria-invalid="true" aria-describedby="invalid-select-error">
-              <option>Pilih metode</option>
-            </select>
-            <p class="tp-error" id="invalid-select-error">Pilih salah satu.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="invalid-note">Alasan salah</label>
-            <textarea class="tp-input" id="invalid-note" rows="2" aria-invalid="true" aria-describedby="invalid-note-hint invalid-note-error">Batal</textarea>
-            <p class="tp-hint" id="invalid-note-hint">Dibaca oleh bagian keuangan.</p>
-            <p class="tp-error" id="invalid-note-error">Tulis paling sedikit 10 huruf.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="invalid-file">Berkas salah</label>
-            <input class="tp-input" id="invalid-file" type="file" aria-invalid="true" aria-describedby="invalid-file-error" />
-            <p class="tp-error" id="invalid-file-error">Pilih foto nota, paling besar 5 MB.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="warned">Perlu dicek</label>
-            <input class="tp-input" id="warned" value="ilham@gmial.com" aria-describedby="warned-text" />
-            <p class="tp-warning" id="warned-text">Mungkin maksudnya gmail.com?</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="accepted">Diterima</label>
-            <input class="tp-input" id="accepted" value="HEMAT10" aria-describedby="accepted-text" />
-            <p class="tp-success" id="accepted-text">Kode dipakai, potongan Rp10.000.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="readonly">Hanya baca</label>
-            <input class="tp-input" id="readonly" value="PLG-0118" readonly />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="disabled">Mati</label>
-            <input class="tp-input" id="disabled" value="Belum tersedia" disabled />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="select">Pilihan</label>
-            <select class="tp-input" id="select">
-              <option>Transfer bank ke rekening virtual atas nama toko</option>
-              <option>Tunai</option>
-            </select>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="file">Berkas</label>
-            <input class="tp-input" id="file" type="file" />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="date">Tanggal</label>
-            <input class="tp-input" id="date" type="date" value="2026-12-23" />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="number">Jumlah</label>
-            <input class="tp-input" id="number" type="number" value="12" />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="note">Catatan</label>
-            <textarea class="tp-input" id="note" rows="3">Barang diambil sendiri.</textarea>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="multiple">Pilih beberapa</label>
-            <select class="tp-input" id="multiple" multiple size="3">
-              <option selected>Beras</option>
-              <option>Minyak goreng</option>
-              <option>Gula</option>
-            </select>
-          </div>
-        </div>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Sakelar</h2>
-        <div class="mt-2 grid grid-cols-1 sm:grid-cols-2">
-          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" /> Kirim pengingat</label>
-          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked /> Terima QRIS</label>
-          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" disabled /> Mode luring</label>
-          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked disabled /> Cadangan harian</label>
-        </div>
-        <div class="tp-field">
-          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" aria-invalid="true" aria-describedby="switch-error" /> Rekening aktif</label>
-          <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked aria-invalid="true" aria-describedby="switch-error" /> Tarik otomatis</label>
-          <p class="tp-error" id="switch-error">Aktifkan rekening sebelum penarikan otomatis.</p>
-        </div>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Geser</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4">
-          <div class="tp-field">
-            <div class="flex justify-between"><label class="tp-label" for="discount">Potongan</label><output for="discount">60%</output></div>
-            <input class="tp-slider" id="discount" type="range" value="60" style="--tp-value: 60%" />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="volume">Volume, tanpa skrip</label>
-            <input class="tp-slider" id="volume" type="range" value="30" />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="reserve">Stok cadangan</label>
-            <input class="tp-slider" id="reserve" type="range" value="80" style="--tp-value: 80%" aria-invalid="true" aria-describedby="reserve-error" />
-            <p class="tp-error" id="reserve-error">Paling banyak 50% dari stok.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="locked">Batas harian, terkunci</label>
-            <input class="tp-slider" id="locked" type="range" value="40" style="--tp-value: 40%" disabled />
-          </div>
-        </div>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10 lg:col-span-2">
-        <h2 class="tp-heading text-2xl">Isian gabungan</h2>
-        <div class="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <div class="tp-field">
-            <label class="tp-label" for="price">Harga</label>
-            <div class="tp-input tp-input-group"><span id="price-unit">Rp</span><input id="price" inputmode="numeric" value="1.250.000" aria-describedby="price-unit" /></div>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="weight">Berat</label>
-            <div class="tp-input tp-input-group"><input id="weight" type="number" value="25" aria-describedby="weight-unit" /><span id="weight-unit">kg</span></div>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="fee">Ongkos salah</label>
-            <div class="tp-input tp-input-group"><span id="fee-unit">Rp</span><input id="fee" value="lima ribu" aria-invalid="true" aria-describedby="fee-unit fee-error" /></div>
-            <p class="tp-error" id="fee-error">Isi dengan angka, contoh 5.000.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="voucher">Kode promo</label>
-            <div class="tp-input tp-input-group"><input id="voucher" placeholder="Contoh: HEMAT10" /><button class="tp-btn tp-btn-sm">Pakai</button></div>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="share">Tautan nota</label>
-            <div class="tp-input tp-input-group"><input id="share" value="toko.id/n/2041" readonly /><button class="tp-btn tp-btn-sm">Salin</button></div>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="tax">Pajak, mati</label>
-            <div class="tp-input tp-input-group"><input id="tax" value="11" disabled aria-describedby="tax-unit" /><span id="tax-unit">%</span></div>
-          </div>
-        </div>
-        <form class="mt-6 flex flex-wrap gap-3" aria-label="Ukuran kecil">
-          <input class="tp-input tp-input-sm w-44" aria-label="Cari nota" value="INV-2041" />
-          <select class="tp-input tp-input-sm w-36" aria-label="Status"><option>Lunas</option></select>
-          <button class="tp-btn tp-btn-sm">Cari</button>
-        </form>
-        <form class="mt-4 flex flex-wrap gap-3" aria-label="Ukuran besar">
-          <div class="tp-input tp-input-lg tp-input-group w-64"><span id="pay-unit">Rp</span><input aria-label="Jumlah bayar" value="50.000" aria-describedby="pay-unit" /></div>
-          <input class="tp-input tp-input-lg w-44" aria-label="Nama singkat" value="Rani" aria-invalid="true" />
-          <button class="tp-btn tp-btn-lg">Bayar</button>
-        </form>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Kode sekali pakai</h2>
-        <div class="mt-4 grid grid-cols-1 gap-5">
-          <div class="tp-field">
-            <label class="tp-label" for="code">Kode dari SMS, 6 angka</label>
-            <input class="tp-input tp-otp" id="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="408" />
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="code-wrong">Kode salah</label>
-            <input class="tp-input tp-otp" id="code-wrong" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="408152" aria-invalid="true" aria-describedby="code-error" />
-            <p class="tp-error" id="code-error">Kode ini sudah dipakai. Minta kode baru.</p>
-          </div>
-          <div class="tp-field">
-            <label class="tp-label" for="pin">PIN, 4 angka</label>
-            <input class="tp-input tp-otp" id="pin" type="password" inputmode="numeric" maxlength="4" value="1234" style="--tp-length: 4" />
-          </div>
-        </div>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Deret tombol</h2>
-        <div class="mt-4 grid grid-cols-1 gap-5">
-          <div class="tp-group" role="group" aria-label="Nota ini">
-            <button class="tp-btn tp-btn-primary">Simpan</button>
-            <button class="tp-btn tp-btn-primary tp-btn-icon" aria-label="Pilihan lain">▾</button>
-          </div>
-          <div class="tp-group" role="group" aria-label="Gaya tulisan">
-            <button class="tp-btn tp-btn-sm" aria-pressed="true">Tebal</button>
-            <button class="tp-btn tp-btn-sm" aria-pressed="false">Miring</button>
-            <button class="tp-btn tp-btn-sm" aria-pressed="false" disabled>Coret</button>
-          </div>
+        <section class="tp-prose" aria-label="About this page">
+          <p>Every component in every state, with its HTML. Two rules explain them all: what you press is a scrap that lies on the sheet, and what you fill in is a hole torn into it.</p>
+          <p>States have no classes of their own. They come from HTML, such as <code>disabled</code> or <code>aria-invalid</code>, so what people see and what a screen reader says cannot differ. The README says how to install the library and set your colours. <a href="./">A small invoice app</a> shows the components at work.</p>
           <fieldset class="tp-field">
-            <legend class="tp-label">Tampilkan nota per</legend>
+            <legend class="tp-label">Show this page in</legend>
             <div class="tp-group">
-              <label class="tp-btn"><input type="radio" name="period" /> Hari</label>
-              <label class="tp-btn"><input type="radio" name="period" checked /> Minggu</label>
-              <label class="tp-btn"><input type="radio" name="period" /> Bulan</label>
-              <label class="tp-btn"><input type="radio" name="period" /> Triwulan</label>
-              <label class="tp-btn"><input type="radio" name="period" disabled /> Tahun</label>
+              <label class="tp-btn tp-btn-sm"><input type="radio" name="theme" value="" checked /> System</label>
+              <label class="tp-btn tp-btn-sm"><input type="radio" name="theme" value="light" /> Light</label>
+              <label class="tp-btn tp-btn-sm"><input type="radio" name="theme" value="dark" /> Dark</label>
             </div>
           </fieldset>
-          <fieldset class="tp-field">
-            <legend class="tp-label">Ukuran</legend>
-            <div class="tp-group">
-              <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> S</label>
-              <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> M</label>
-              <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> L</label>
+        </section>
+
+        <section class="grid grid-cols-1 gap-5" id="sheets" data-group="Paper">
+          <div>
+            <h2 class="tp-heading text-2xl">Sheets</h2>
+            <p class="tp-prose mt-2">Put <code>tp-ground</code> on the body and everything else on sheets. Tear the sides where a sheet ends. A sheet has no padding: give it at least as much as the tear is deep (18px), on phones in px, because rem grows with the text.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-3" data-example="Sheets">
+            <div class="tp-paper tp-torn p-[28px]">
+              <h3 class="tp-heading text-xl">Torn all round</h3>
+              <p class="mt-2">For most sheets.</p>
             </div>
-            <p class="tp-error" id="size-error">Pilih satu ukuran.</p>
-          </fieldset>
-        </div>
-      </section>
-
-      <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan">
-        <div class="tp-alert tp-tone-info"><strong>Info.</strong> Nota baru dikirim setiap pukul 08.00.</div>
-        <div class="tp-alert tp-tone-ok"><strong>Terkirim.</strong> Salinan sudah sampai di pelanggan.</div>
-        <div class="tp-alert tp-tone-warn"><strong>Perhatian.</strong> Nota ini jatuh tempo besok.</div>
-        <div class="tp-alert tp-tone-danger" role="alert"><strong>Gagal dikirim.</strong> Alamat keuangan.pusat@tokosinarabadisejahtera.co.id ditolak. <a class="tp-link" href="#isian">Perbaiki alamat</a></div>
-        <div class="tp-alert tp-tone-warn">
-          <h3 class="font-bold">Tiga nota belum dibayar</h3>
-          <p>Jatuh temponya sudah lewat lebih dari 14 hari.</p>
-          <div class="mt-3 flex flex-wrap gap-3">
-            <button class="tp-btn tp-btn-sm">Kirim pengingat</button>
-            <a class="tp-btn tp-btn-sm tp-btn-ghost" href="#tabel">Lihat nota</a>
+            <div class="tp-paper tp-torn-b p-[28px]">
+              <h3 class="tp-heading text-xl">Torn below</h3>
+              <p class="mt-2">For a strip that comes from the edge of the screen.</p>
+            </div>
+            <div class="tp-paper tp-torn tp-torn-[28px] tp-crumple-70 p-[36px]">
+              <h3 class="tp-heading text-xl">Rougher</h3>
+              <p class="mt-2">A deeper tear and stronger folds. Dark text needs 70 or less.</p>
+            </div>
           </div>
-          <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" aria-label="Tutup pesan">✕</button>
-        </div>
-        <div class="tp-alert tp-tone-ok">
-          Pembayaran dari Toko Sinar sudah dicatat.
-          <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" aria-label="Tutup pesan">✕</button>
-        </div>
-      </section>
+        </section>
 
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Label status</h2>
-        <p class="mt-4 flex flex-wrap gap-2">
-          <span class="tp-badge">Draf</span>
-          <span class="tp-badge tp-tone-info">Baru</span>
-          <span class="tp-badge tp-tone-ok">Lunas</span>
-          <span class="tp-badge tp-tone-warn">Menunggu</span>
-          <span class="tp-badge tp-tone-danger">Gagal</span>
-        </p>
-        <hr class="tp-crease my-6" />
-        <p class="flex flex-wrap justify-between"><span>Subtotal</span><span>Rp1.070.000</span></p>
-        <hr class="tp-perforation my-6" />
-        <p class="flex flex-wrap items-baseline justify-between"><strong>Total</strong><span class="tp-heading text-3xl">Rp1.250.000</span></p>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading mb-4 text-2xl">Lipatan</h2>
-        <details class="tp-fold" open>
-          <summary>Kapan salinan nota dikirim?</summary>
-          <p>Begitu pembayaran dicatat. Pelanggan menerimanya lewat email.</p>
-        </details>
-        <details class="tp-fold">
-          <summary>Apakah nota bisa diubah?</summary>
-          <p>Bisa, selama belum dibayar.</p>
-        </details>
-        <h3 class="tp-heading mt-6 text-lg">Satu yang terbuka</h3>
-        <details class="tp-fold" name="bantuan">
-          <summary>Siapa yang melihat nota?</summary>
-          <p>Pemilik toko dan bagian keuangan.</p>
-        </details>
-        <details class="tp-fold" name="bantuan" open>
-          <summary>Berapa lama nota disimpan?</summary>
+        <section class="grid grid-cols-1 gap-5" id="colours">
           <div>
-            <p>Sepuluh tahun, sesuai aturan pajak. <a class="tp-btn tp-btn-ghost tp-btn-sm" href="#isian">Baca aturannya</a></p>
+            <h2 class="tp-heading text-2xl">Coloured sheets</h2>
+            <p class="tp-prose mt-2">For the one thing on a page that must be seen. On pink, blue and yellow, text, links and buttons stay readable. For any other colour use <code>tp-paper-*</code> and choose the text colour yourself; dark text also needs <code>tp-crumple-45</code>, because dark mode makes folds stronger. <code>bg-*</code> is wrong here: it shows as a rectangle behind the torn edge.</p>
           </div>
-        </details>
-      </section>
+          <div class="grid grid-cols-1 gap-6 md:grid-cols-2" data-example="Coloured sheets">
+            <div class="tp-paper tp-stock-pink tp-torn p-[28px]">
+              <h3 class="tp-heading text-xl">Two invoices are overdue</h3>
+              <p class="tp-hint mt-1">The oldest one by 12 days.</p>
+              <div class="mt-4 flex flex-wrap gap-4"><button class="tp-btn">Send reminders</button><a class="tp-btn tp-btn-ghost" href="#tables">Show them</a></div>
+            </div>
+            <div class="tp-paper tp-stock-blue tp-torn p-[28px]">
+              <h3 class="tp-heading text-xl">New: pay by QRIS</h3>
+              <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Put the code on every invoice</label>
+              <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Save</button><a class="tp-btn tp-btn-ghost" href="#switches">All settings</a></div>
+            </div>
+            <div class="tp-paper tp-stock-yellow tp-torn p-[28px]">
+              <h3 class="tp-heading text-xl">Rp5.645.500 this month</h3>
+              <label class="tp-choice"><input class="tp-check" type="checkbox" /> Mail me this every Monday</label>
+              <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Save</button><a class="tp-btn tp-btn-ghost" href="#tables">Show invoices</a></div>
+            </div>
+            <div class="tp-paper tp-paper-emerald-200 tp-crumple-45 tp-torn p-[28px] text-emerald-950">
+              <h3 class="tp-heading text-xl">All paid up</h3>
+              <p class="mt-2">Any colour of Tailwind or your own.</p>
+            </div>
+          </div>
+        </section>
 
-      <section class="tp-paper tp-torn px-3 pt-8 pb-10 sm:px-6 lg:col-span-2" id="tabel">
-        <h2 class="tp-heading px-4 text-2xl">Tabel</h2>
-        <div class="tp-table-scroll mt-4" tabindex="0" role="region" aria-label="Daftar nota">
-          <table class="tp-table min-w-140">
-            <thead>
-              <tr><th>Nota</th><th>Pelanggan</th><th>Status</th><th class="text-end">Jumlah</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>INV-2041</td><td>Ilham Baskara</td><td><span class="tp-badge tp-tone-ok">Lunas</span></td><td class="text-end">Rp1.250.000</td></tr>
-              <tr aria-selected="true"><td>INV-2042</td><td>Toko Sinar</td><td><span class="tp-badge tp-tone-warn">Menunggu</span></td><td class="text-end">Rp480.000</td></tr>
-              <tr><td>INV-2043</td><td>Rani Oktavia</td><td><span class="tp-badge tp-tone-danger">Gagal</span></td><td class="text-end">Rp3.915.500</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Kemajuan</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4">
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="dividers">
           <div>
-            <p class="flex flex-wrap justify-between"><label class="font-bold" for="upload">Mengunggah nota</label><span>12 dari 40</span></p>
-            <progress class="tp-progress mt-1" id="upload" value="12" max="40">12 dari 40</progress>
+            <h2 class="tp-heading text-2xl">Dividers</h2>
+            <p class="tp-prose mt-2">A crease separates. A perforation comes before a part that can be torn off, such as a total.</p>
+          </div>
+          <div data-example="Dividers">
+            <p class="flex flex-wrap justify-between"><span>Rice, 2 sacks of 25 kg</span><span>Rp760.000</span></p>
+            <hr class="tp-crease my-4" />
+            <p class="flex flex-wrap justify-between"><span>Cooking oil, 1 box</span><span>Rp310.000</span></p>
+            <hr class="tp-perforation my-6" />
+            <p class="flex flex-wrap items-baseline justify-between"><strong>Total</strong><span class="tp-heading text-3xl">Rp1.070.000</span></p>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="buttons" data-group="Actions">
+          <div>
+            <h2 class="tp-heading text-2xl">Buttons</h2>
+            <p class="tp-prose mt-2">One <code>tp-btn-primary</code> in a view, and <code>tp-btn-danger</code> only for what cannot be undone. A busy button can still be pressed: ignore the second press in your code.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-5">
+            <div class="flex flex-wrap gap-4" data-example="Looks">
+              <button class="tp-btn tp-btn-primary">Save</button>
+              <button class="tp-btn">Cancel</button>
+              <button class="tp-btn tp-btn-danger">Delete</button>
+              <a class="tp-btn tp-btn-ghost" href="#tables">Show invoices</a>
+              <button class="tp-btn tp-btn-icon" aria-label="Close">✕</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-4" data-example="Sizes">
+              <button class="tp-btn tp-btn-sm">Small</button>
+              <button class="tp-btn">Normal</button>
+              <button class="tp-btn tp-btn-lg">Large</button>
+              <button class="tp-btn tp-btn-icon tp-btn-sm" aria-label="Close, small">✕</button>
+              <button class="tp-btn tp-btn-icon tp-btn-lg" aria-label="Close, large">✕</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-4" data-example="Switched on, busy, disabled">
+              <button class="tp-btn" aria-pressed="true">Only overdue</button>
+              <button class="tp-btn tp-btn-primary" aria-busy="true">Saving</button>
+              <button class="tp-btn" disabled>Send</button>
+              <a class="tp-btn" role="link" aria-disabled="true">Next page</a>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+              <button class="tp-btn" aria-pressed="false">With notes</button>
+              <a class="tp-btn tp-btn-ghost" href="#buttons" aria-current="page">Invoices</a>
+              <button class="tp-btn" aria-busy="true">Loading</button>
+              <button class="tp-btn tp-btn-ghost" aria-busy="true">Sending</button>
+              <button class="tp-btn tp-btn-primary" disabled>Save</button>
+              <button class="tp-btn tp-btn-ghost" disabled>Show</button>
+              <input class="tp-btn" type="submit" value="Submit" />
+            </div>
+            <button class="tp-btn tp-btn-primary w-full">Save the changes and send a copy to the customer</button>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="button-groups">
+          <div>
+            <h2 class="tp-heading text-2xl">Button groups</h2>
+            <p class="tp-prose mt-2">Buttons that belong together, as one strip. To choose one of them, use radio buttons inside the labels. Buttons that switch on and off get <code>aria-pressed</code>.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-5">
+            <div data-example="Choose one">
+              <fieldset class="tp-field">
+                <legend class="tp-label">Show invoices per</legend>
+                <div class="tp-group">
+                  <label class="tp-btn"><input type="radio" name="period" /> Day</label>
+                  <label class="tp-btn"><input type="radio" name="period" checked /> Week</label>
+                  <label class="tp-btn"><input type="radio" name="period" /> Month</label>
+                  <label class="tp-btn"><input type="radio" name="period" disabled /> Year</label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="flex flex-wrap items-center gap-5" data-example="Switch on and off, and actions">
+              <div class="tp-group" role="group" aria-label="Text style">
+                <button class="tp-btn tp-btn-sm" aria-pressed="true">Bold</button>
+                <button class="tp-btn tp-btn-sm" aria-pressed="false">Italic</button>
+                <button class="tp-btn tp-btn-sm" aria-pressed="false" disabled>Strike</button>
+              </div>
+              <div class="tp-group" role="group" aria-label="This invoice">
+                <button class="tp-btn tp-btn-primary">Save</button>
+                <button class="tp-btn tp-btn-primary tp-btn-icon" aria-label="Other ways to save">▾</button>
+              </div>
+            </div>
+            <fieldset class="tp-field">
+              <legend class="tp-label">Paper size</legend>
+              <div class="tp-group">
+                <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> A4</label>
+                <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> A5</label>
+                <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> Receipt</label>
+              </div>
+              <p class="tp-error" id="size-error">Choose a size before you print.</p>
+            </fieldset>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="links">
+          <div>
+            <h2 class="tp-heading text-2xl">Links</h2>
+            <p class="tp-prose mt-2">A link in a text, in the ink that is readable on its paper. A link goes somewhere; for something that happens use a button, if need be a <code>tp-btn-ghost</code>.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-4" data-example="Links">
+            <p>This invoice has been waiting for <a class="tp-link" href="#links">approval by Rani Oktavia of the finance department</a> since yesterday.</p>
+            <div class="tp-alert tp-tone-warn">The address is not complete. <a class="tp-link" href="#fields">Complete the address</a></div>
+            <div class="tp-paper tp-stock-pink tp-torn p-[28px]">Due tomorrow. <a class="tp-link" href="#toasts">Send a reminder</a></div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:px-10" id="fields" data-group="Forms">
+          <div>
+            <h2 class="tp-heading text-2xl">Fields</h2>
+            <p class="tp-prose mt-2">A control with its label, a hint and what is wrong with it. Name the hint and the message in <code>aria-describedby</code>, or a screen reader does not read them. A placeholder is an example, never the label.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2" data-example="Hint, error, warning, success">
+            <div class="tp-field">
+              <label class="tp-label" for="name">Name</label>
+              <input class="tp-input" id="name" value="Ilham Baskara" aria-describedby="name-hint" />
+              <p class="tp-hint" id="name-hint">As on the identity card.</p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="account">Account number</label>
+              <input class="tp-input" id="account" value="0O1l 8820" aria-invalid="true" aria-describedby="account-error" />
+              <p class="tp-error" id="account-error">Use digits only, 10 in total.</p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="email">Email</label>
+              <input class="tp-input" id="email" type="email" value="ilham@gmial.com" aria-describedby="email-warning" />
+              <p class="tp-warning" id="email-warning">Did you mean gmail.com?</p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="promo">Discount code</label>
+              <input class="tp-input" id="promo" value="SAVE10" aria-describedby="promo-success" />
+              <p class="tp-success" id="promo-success">Accepted: Rp10.000 off.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2" data-example="A list, a text, read-only, disabled">
+            <div class="tp-field">
+              <label class="tp-label" for="select">Pay by</label>
+              <select class="tp-input" id="select">
+                <option>Bank transfer to the virtual account of the shop</option>
+                <option>Cash</option>
+              </select>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="note">Note on the invoice</label>
+              <textarea class="tp-input" id="note" rows="3">Collected by the customer.</textarea>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="readonly">Customer code</label>
+              <input class="tp-input" id="readonly" value="CUS-0118" readonly />
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="disabled">Tax number, not available yet</label>
+              <input class="tp-input" id="disabled" disabled />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <div class="tp-field">
+              <label class="tp-label" for="empty">Phone</label>
+              <input class="tp-input" id="empty" type="tel" placeholder="Example: 0812 3456 7890" />
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="number">Sacks</label>
+              <input class="tp-input" id="number" type="number" value="12" />
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="date">Delivery date</label>
+              <input class="tp-input" id="date" type="date" value="2026-12-23" />
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="file">Photo of the receipt</label>
+              <input class="tp-input" id="file" type="file" />
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="invalid-select">Collected or delivered</label>
+              <select class="tp-input" id="invalid-select" aria-invalid="true" aria-describedby="invalid-select-error">
+                <option>Choose</option>
+              </select>
+              <p class="tp-error" id="invalid-select-error">Choose one of the two.</p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="invalid-file">Signed contract</label>
+              <input class="tp-input" id="invalid-file" type="file" aria-invalid="true" aria-describedby="invalid-file-error" />
+              <p class="tp-error" id="invalid-file-error">Choose a file of at most 5 MB.</p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="invalid-note">Reason for deleting</label>
+              <textarea class="tp-input" id="invalid-note" rows="2" aria-invalid="true" aria-describedby="invalid-note-hint invalid-note-error">Wrong</textarea>
+              <p class="tp-hint" id="invalid-note-hint">The finance department reads this.</p>
+              <p class="tp-error" id="invalid-note-error">Write at least 10 letters.</p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="multiple">Goods on offer</label>
+              <select class="tp-input" id="multiple" multiple size="3">
+                <option selected>Rice</option>
+                <option>Cooking oil</option>
+                <option>Sugar</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:px-10" id="input-groups">
+          <div>
+            <h2 class="tp-heading text-2xl">Input groups and sizes</h2>
+            <p class="tp-prose mt-2">An input and what belongs to it, in one hole. Name the unit in <code>aria-describedby</code> too, so that a screen reader says “Price, 1.250.000, Rp”. The small and the large size are as high as the buttons of that size.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2" data-example="Units and buttons">
+            <div class="tp-field">
+              <label class="tp-label" for="price">Price</label>
+              <div class="tp-input tp-input-group">
+                <span id="price-unit">Rp</span>
+                <input id="price" inputmode="numeric" value="1.250.000" aria-describedby="price-unit" />
+              </div>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="weight">Weight</label>
+              <div class="tp-input tp-input-group">
+                <input id="weight" type="number" value="25" aria-describedby="weight-unit" />
+                <span id="weight-unit">kg</span>
+              </div>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="voucher">Voucher</label>
+              <div class="tp-input tp-input-group">
+                <input id="voucher" placeholder="Example: SAVE10" />
+                <button class="tp-btn tp-btn-sm">Use</button>
+              </div>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="fee">Delivery</label>
+              <div class="tp-input tp-input-group">
+                <span id="fee-unit">Rp</span>
+                <input id="fee" value="five thousand" aria-invalid="true" aria-describedby="fee-unit fee-error" />
+              </div>
+              <p class="tp-error" id="fee-error">Write it in digits, such as 5.000.</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div class="tp-field">
+              <label class="tp-label" for="share">Link to the invoice</label>
+              <div class="tp-input tp-input-group"><input id="share" value="shop.example/i/2041" readonly /><button class="tp-btn tp-btn-sm">Copy link</button></div>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="tax">Tax, fixed by law</label>
+              <div class="tp-input tp-input-group"><input id="tax" value="11" disabled aria-describedby="tax-unit" /><span id="tax-unit">%</span></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3" data-example="Small">
+            <input class="tp-input tp-input-sm w-44" aria-label="Find an invoice" value="INV-2041" />
+            <select class="tp-input tp-input-sm w-36" aria-label="Status"><option>Paid</option><option>Waiting</option></select>
+            <button class="tp-btn tp-btn-sm">Find</button>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <div class="tp-input tp-input-lg tp-input-group w-64"><span id="pay-unit">Rp</span><input aria-label="Amount to pay" value="50.000" aria-describedby="pay-unit" /></div>
+            <input class="tp-input tp-input-lg w-44" aria-label="Short name" value="Rani" aria-invalid="true" />
+            <button class="tp-btn tp-btn-lg">Pay</button>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="codes">
+          <div>
+            <h2 class="tp-heading text-2xl">One-time code</h2>
+            <p class="tp-prose mt-2">A code from an SMS, in one input, so that pasting and the suggestion of the phone work. For another length change both <code>maxlength</code> and <code>--tp-length</code>.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div class="grid grid-cols-1 gap-5" data-example="Codes">
+              <div class="tp-field">
+                <label class="tp-label" for="code">Code from the SMS, 6 digits</label>
+                <input class="tp-input tp-otp" id="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="408" />
+              </div>
+              <div class="tp-field">
+                <label class="tp-label" for="pin">PIN, 4 digits</label>
+                <input class="tp-input tp-otp" id="pin" type="password" inputmode="numeric" maxlength="4" style="--tp-length: 4" value="1234" />
+              </div>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="code-wrong">Code from the SMS, sent again</label>
+              <input class="tp-input tp-otp" id="code-wrong" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="408152" aria-invalid="true" aria-describedby="code-error" />
+              <p class="tp-error" id="code-error">This code has been used. Ask for a new one.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="choices">
+          <div>
+            <h2 class="tp-heading text-2xl">Checkboxes and radio buttons</h2>
+            <p class="tp-prose mt-2">The label around the control makes the whole row clickable and 44px high. Radio buttons need a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>, or a screen reader reads the answers without the question.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-4">
+            <div data-example="Checkbox, radio buttons">
+              <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Send a copy by email</label>
+              <fieldset class="tp-field mt-3">
+                <legend class="tp-label">Payment due in</legend>
+                <div class="flex flex-wrap gap-x-6">
+                  <label class="tp-choice"><input class="tp-check" type="radio" name="due" checked /> 14 days</label>
+                  <label class="tp-choice"><input class="tp-check" type="radio" name="due" /> 30 days</label>
+                  <label class="tp-choice"><input class="tp-check" type="radio" name="due" disabled /> 60 days</label>
+                </div>
+              </fieldset>
+            </div>
+            <div data-example="Wrong">
+              <fieldset class="tp-field">
+                <legend class="tp-label">Delivery</legend>
+                <div class="flex flex-wrap gap-x-6">
+                  <label class="tp-choice"><input class="tp-check" type="radio" name="send" aria-invalid="true" aria-describedby="send-error" /> Bring it</label>
+                  <label class="tp-choice"><input class="tp-check" type="radio" name="send" checked aria-invalid="true" aria-describedby="send-error" /> They collect it</label>
+                  <label class="tp-choice"><input class="tp-check" type="checkbox" checked aria-invalid="true" aria-describedby="send-error" /> Insured</label>
+                </div>
+                <p class="tp-error" id="send-error">Only what you bring can be insured.</p>
+              </fieldset>
+            </div>
+            <div class="flex flex-wrap gap-x-6">
+              <label class="tp-choice"><input class="tp-check" type="checkbox" /> Not chosen</label>
+              <label class="tp-choice"><input class="tp-check" type="checkbox" id="mixed" /> Some of them</label>
+              <label class="tp-choice"><input class="tp-check" type="checkbox" aria-invalid="true" /> Must be ticked</label>
+              <label class="tp-choice"><input class="tp-check" type="checkbox" disabled /> Off</label>
+              <label class="tp-choice"><input class="tp-check" type="checkbox" checked disabled /> Chosen and off</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="switches">
+          <div>
+            <h2 class="tp-heading text-2xl">Switches</h2>
+            <p class="tp-prose mt-2">For what takes effect at once, such as a setting. In a form with a save button use a checkbox.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+            <div data-example="Switches">
+              <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked /> Accept QRIS</label>
+              <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" /> Send reminders</label>
+              <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" disabled /> Work offline</label>
+            </div>
+            <div>
+              <div class="tp-field">
+                <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" aria-invalid="true" aria-describedby="switch-error" /> Bank account active</label>
+                <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked aria-invalid="true" aria-describedby="switch-error" /> Pay out every day</label>
+                <p class="tp-error" id="switch-error">Activate the account before you pay out.</p>
+              </div>
+              <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" checked disabled /> Daily backup</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="sliders">
+          <div>
+            <h2 class="tp-heading text-2xl">Sliders</h2>
+            <p class="tp-prose mt-2">For a rough amount; for an exact one use a number input. <code>data-tp="slider"</code> lets the script fill the slot up to the scrap. Without the script, set <code>--tp-value</code> yourself.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div data-example="Slider">
+              <div class="tp-field">
+                <div class="flex justify-between"><label class="tp-label" for="discount">Discount</label><output id="percent" for="discount">60%</output></div>
+                <input class="tp-slider" data-tp="slider" id="discount" type="range" value="60" style="--tp-value: 60%" oninput="document.getElementById('percent').value = this.value + '%'" />
+              </div>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="reserve">Sacks to keep in stock</label>
+              <input class="tp-slider" data-tp="slider" id="reserve" type="range" value="80" style="--tp-value: 80%" aria-invalid="true" aria-describedby="reserve-error" />
+              <p class="tp-error" id="reserve-error">At most half of the stock.</p>
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="volume">Volume of the alarm, without the script</label>
+              <input class="tp-slider" id="volume" type="range" value="30" />
+            </div>
+            <div class="tp-field">
+              <label class="tp-label" for="locked">Daily limit, set by the bank</label>
+              <input class="tp-slider" data-tp="slider" id="locked" type="range" value="40" style="--tp-value: 40%" disabled />
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="badges" data-group="Messages">
+          <div>
+            <h2 class="tp-heading text-2xl">Badges</h2>
+            <p class="tp-prose mt-2">The status of one thing in a word or two. The word has to say it: not everyone sees the colour.</p>
+          </div>
+          <p class="flex flex-wrap items-start gap-2" data-example="Badges">
+            <span class="tp-badge">Draft</span>
+            <span class="tp-badge tp-tone-info">New</span>
+            <span class="tp-badge tp-tone-ok">Paid</span>
+            <span class="tp-badge tp-tone-warn">Waiting</span>
+            <span class="tp-badge tp-tone-danger">Failed</span>
+          </p>
+        </section>
+
+        <section class="grid grid-cols-1 gap-5" id="alerts">
+          <div>
+            <h2 class="tp-heading text-2xl">Alerts</h2>
+            <p class="tp-prose mt-2">A message that stays in the page. Say what happened and what to do now. <code>role="alert"</code> is only for one that appears later, because it interrupts a screen reader. A button with an <code>aria-label</code> right inside the alert goes to the corner; the script closes the alert.</p>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-2" data-example="Alerts">
+            <div class="tp-alert tp-tone-danger" role="alert"><strong>Not sent.</strong> The address keuangan.pusat@tokosinarabadisejahtera.co.id was refused. <a class="tp-link" href="#fields">Correct the address</a></div>
+            <div class="tp-alert tp-tone-warn">
+              <h3 class="font-bold">Three invoices are unpaid</h3>
+              <p>They are more than 14 days late.</p>
+              <div class="mt-3 flex flex-wrap gap-3">
+                <button class="tp-btn tp-btn-sm">Send a reminder</button>
+                <a class="tp-btn tp-btn-sm tp-btn-ghost" href="#tables">Show them</a>
+              </div>
+              <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" data-tp="dismiss" aria-label="Close message">✕</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
+            <div class="tp-alert tp-tone-info"><strong>New.</strong> Invoices now go out at 8 in the morning.</div>
+            <div class="tp-alert tp-tone-ok">
+              The payment by Toko Sinar is recorded.
+              <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" data-tp="dismiss" aria-label="Close message">✕</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 gap-5" id="toasts">
+          <div>
+            <h2 class="tp-heading text-2xl">Toasts</h2>
+            <p class="tp-prose mt-2">A short note about what just happened, at the edge of the screen. It goes after 8 seconds, or stays until it is closed if it has a button. Never put something in it that people have to read. It needs the script: the page holds one hidden note, and <code>toast()</code> from <code>thorn-paper-css/script</code> copies it.</p>
+          </div>
+          <div class="flex flex-wrap gap-4" data-example="Try it">
+            <button class="tp-btn" onclick="toast('Invoice INV-2043 is saved', { tone: 'ok' })">Save the invoice</button>
+            <button class="tp-btn" onclick="toast('Invoice INV-2043 is deleted', { action: { label: 'Undo', onClick() { toast('INV-2043 is back') } } })">Delete it</button>
+          </div>
+          <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+            <div class="tp-toasts">
+              <div class="tp-alert tp-toast" data-tone="info">
+                <p>Invoice INV-2043 is deleted.</p>
+                <button class="tp-btn tp-btn-sm">Undo</button>
+                <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
+              </div>
+              <div class="tp-alert tp-toast" data-tone="ok">
+                <p>The copy has been sent.</p>
+                <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
+              </div>
+            </div>
+            <div class="tp-toasts">
+              <div class="tp-alert tp-toast" data-tone="danger">
+                <p>The invoice did not reach Toko Sinar.</p>
+                <button class="tp-btn tp-btn-sm">Try again</button>
+                <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
+              </div>
+              <div class="tp-alert tp-toast" data-tone="warn">
+                <p>The connection is slow. Your changes wait on this device.</p>
+                <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
+              </div>
+            </div>
+          </div>
+          <div class="contents" data-example="Once in the page">
+            <div class="tp-toasts" data-tp="toasts" popover="manual" role="status" aria-atomic="false">
+              <div class="tp-alert tp-toast" data-tp="toast" hidden>
+                <p data-tp="text"></p>
+                <button class="tp-btn tp-btn-sm" data-tp="action"></button>
+                <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" data-tp="dismiss" aria-label="Close">✕</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="progress">
+          <div>
+            <h2 class="tp-heading text-2xl">Progress</h2>
+            <p class="tp-prose mt-2">How far something is, also in words. Without a <code>value</code> holes run along the strip: it is busy, and nobody knows for how long. The small scrap, <code>tp-spinner</code>, goes in a line of text.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-2">
+            <div class="grid grid-cols-1 content-start gap-4" data-example="Progress">
+              <div>
+                <p class="flex flex-wrap justify-between"><label class="font-bold" for="upload">Uploading invoices</label><span>12 of 40</span></p>
+                <progress class="tp-progress mt-1" id="upload" value="12" max="40">12 of 40</progress>
+              </div>
+              <div>
+                <label class="font-bold" for="bank">Waiting for the bank</label>
+                <progress class="tp-progress mt-1" id="bank">Waiting</progress>
+              </div>
+              <p role="status"><span class="tp-spinner"></span> Loading invoices</p>
+            </div>
+            <div class="grid grid-cols-1 content-start gap-4">
+              <div>
+                <p class="flex flex-wrap justify-between"><label class="font-bold" for="quota">Invoices this month</label><span>90% used</span></p>
+                <progress class="tp-progress tp-paper-tp-danger mt-1" id="quota" value="90" max="100">90%</progress>
+              </div>
+              <div>
+                <p class="flex flex-wrap justify-between"><label class="font-bold" for="begin">Backup, not started</label><span>0%</span></p>
+                <progress class="tp-progress mt-1" id="begin" value="0" max="100">0%</progress>
+              </div>
+              <div>
+                <p class="flex flex-wrap justify-between"><label class="font-bold" for="done">Import, done</label><span>100%</span></p>
+                <progress class="tp-progress mt-1" id="done" value="100" max="100">100%</progress>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="skeletons">
+          <div>
+            <h2 class="tp-heading text-2xl">Skeletons</h2>
+            <p class="tp-prose mt-2">Blank strips where something is still loading. Give them the size of what comes, or the page jumps, and <code>aria-busy="true"</code> to the region around them.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-4">
+            <div data-example="Skeletons">
+              <div class="flex gap-4" role="region" aria-label="Customer" aria-busy="true">
+                <span class="tp-skeleton size-12 flex-none"></span>
+                <div class="grid flex-1 gap-2">
+                  <span class="tp-skeleton w-1/2"></span>
+                  <span class="tp-skeleton"></span>
+                  <span class="tp-skeleton w-4/5"></span>
+                </div>
+              </div>
+            </div>
+            <span class="tp-skeleton h-20"></span>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-3 py-8 sm:px-6" id="tables" data-group="Content">
+          <div class="px-4">
+            <h2 class="tp-heading text-2xl">Tables</h2>
+            <p class="tp-prose mt-2">On a sheet, never on the ground. On a small screen it scrolls inside <code>tp-table-scroll</code>, which needs <code>tabindex="0"</code>, a role and a name, or people cannot scroll it with the keyboard.</p>
+          </div>
+          <div data-example="Table that scrolls">
+            <div class="tp-table-scroll" tabindex="0" role="region" aria-label="Invoices">
+              <table class="tp-table min-w-140">
+                <thead>
+                  <tr><th>Invoice</th><th>Customer</th><th>Status</th><th class="text-end">Amount</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>INV-2041</td><td>Ilham Baskara</td><td><span class="tp-badge tp-tone-ok">Paid</span></td><td class="text-end">Rp1.250.000</td></tr>
+                  <tr aria-selected="true"><td>INV-2042</td><td>Toko Sinar</td><td><span class="tp-badge tp-tone-warn">Waiting</span></td><td class="text-end">Rp480.000</td></tr>
+                  <tr><td>INV-2043</td><td>Rani Oktavia</td><td><span class="tp-badge tp-tone-danger">Failed</span></td><td class="text-end">Rp3.915.500</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[20px] py-8 sm:px-6" id="stacked-tables">
+          <div class="px-2">
+            <h2 class="tp-heading text-2xl">Sorted and stacked tables</h2>
+            <p class="tp-prose mt-2">With <code>max-sm:tp-table-stack</code> every row is a small receipt on a phone, and each cell names its column in <code>data-label</code>. The sorting is your code: put <code>aria-sort</code> on the column that you sorted by.</p>
+          </div>
+          <div data-example="Dense, sorted, receipts on a phone">
+            <table class="tp-table tp-table-sm max-sm:tp-table-stack">
+              <caption class="sr-only">Invoices of December</caption>
+              <thead>
+                <tr>
+                  <th scope="col" aria-sort="descending"><button>Invoice</button></th>
+                  <th scope="col"><button>Customer</button></th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="text-end" aria-sort="none"><button class="justify-end">Amount</button></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="Invoice">INV-2043</td><td data-label="Customer">Rani Oktavia</td><td data-label="Status"><span class="tp-badge tp-tone-danger">Failed</span></td><td data-label="Amount" class="text-end">Rp3.915.500</td></tr>
+                <tr aria-selected="true"><td data-label="Invoice">INV-2042</td><td data-label="Customer">Toko Sinar Abadi Sejahtera Bersama</td><td data-label="Status"><span class="tp-badge tp-tone-warn">Waiting</span></td><td data-label="Amount" class="text-end">Rp480.000</td></tr>
+                <tr><td data-label="Invoice">INV-2041</td><td data-label="Customer">Ilham Baskara</td><td data-label="Status"><span class="tp-badge tp-tone-ok">Paid</span></td><td data-label="Amount" class="text-end">Rp1.250.000</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div data-example="Without rows">
+            <table class="tp-table max-sm:tp-table-stack">
+              <caption class="sr-only">Invoices that failed</caption>
+              <thead>
+                <tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Amount</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="tp-table-empty" colspan="3">
+                    <p>No invoice has failed.</p>
+                    <button class="tp-btn tp-btn-sm mt-3">New invoice</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="lists">
+          <div>
+            <h2 class="tp-heading text-2xl">Lists</h2>
+            <p class="tp-prose mt-2">Rows with a crease between them. A <code>&lt;dl&gt;</code> is a receipt, the word on the left and the value on the right; put a <code>&lt;div&gt;</code> around every pair.</p>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-x-8 gap-y-5 sm:grid-cols-2" data-example="Lists">
+            <dl class="tp-list">
+              <div><dt>Subtotal</dt><dd>Rp1.070.000</dd></div>
+              <div><dt>Delivery</dt><dd>Rp180.000</dd></div>
+              <div><dt>Send to</dt><dd>Jalan Kebon Jeruk Raya 27, Jakarta Barat</dd></div>
+            </dl>
+            <div>
+              <ul class="tp-list">
+                <li>Rice, 25 kg</li>
+                <li class="flex items-center gap-3"><span class="tp-avatar size-9 text-sm" aria-hidden="true">TS</span> Toko Sinar</li>
+              </ul>
+              <ol class="tp-list mt-5" start="9">
+                <li>Fill in the address.</li>
+                <li>Check the amount, then send the invoice to the address on file.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="accordion">
+          <div>
+            <h2 class="tp-heading text-2xl">Accordion</h2>
+            <p class="tp-prose mt-2">A <code>tp-fold</code> hides what not everyone needs to read. Put exactly one element after the <code>&lt;summary&gt;</code>. Folds with the same <code>name</code> close each other.</p>
           </div>
           <div>
-            <p class="flex flex-wrap justify-between"><label class="font-bold" for="quota">Kuota bulan ini</label><span>90% terpakai</span></p>
-            <progress class="tp-progress tp-paper-tp-danger mt-1" id="quota" value="90" max="100">90%</progress>
+            <div data-example="One open at a time">
+              <details class="tp-fold" name="help" open>
+                <summary>When does the customer get a copy?</summary>
+                <p>As soon as the payment is recorded, by email.</p>
+              </details>
+              <details class="tp-fold" name="help">
+                <summary>Can I change an invoice?</summary>
+                <div>
+                  <p>Yes, until it is paid.</p>
+                  <p class="mt-2">After that, make a new one and refund the first.</p>
+                </div>
+              </details>
+            </div>
+            <details class="tp-fold" open>
+              <summary>How long are invoices kept?</summary>
+              <div>
+                <p>Ten years, as the tax rules ask. <a class="tp-btn tp-btn-ghost tp-btn-sm" href="#accordion">Read the rules</a></p>
+              </div>
+            </details>
           </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="avatars">
           <div>
-            <p class="flex flex-wrap justify-between"><label class="font-bold" for="start">Belum mulai</label><span>0%</span></p>
-            <progress class="tp-progress mt-1" id="start" value="0" max="100">0%</progress>
+            <h2 class="tp-heading text-2xl">Avatars</h2>
+            <p class="tp-prose mt-2">A photo, or two letters. Set the size with <code>size-*</code>. If the name is written next to it, use <code>alt=""</code> or <code>aria-hidden="true"</code>, or it is read twice.</p>
           </div>
+          <div class="grid gap-4">
+            <p class="flex flex-wrap items-center gap-4" data-example="Avatars">
+              <span class="tp-avatar"><img src="./ilham.svg" alt="Ilham Baskara" /></span>
+              <span class="tp-avatar" role="img" aria-label="Toko Sinar">TS</span>
+              <span class="tp-avatar tp-tone-warn size-9 text-sm" role="img" aria-label="Dewi Lestari">DL</span>
+              <span class="tp-avatar tp-stock-pink size-20 text-2xl" role="img" aria-label="Agus Wibowo">AW</span>
+            </p>
+            <p class="flex flex-wrap items-center gap-4">
+              <span class="tp-avatar"><img src="./rani.svg" alt="Rani Oktavia" /></span>
+              <span class="tp-avatar size-9"><img src="./ilham.svg" alt="Ilham Baskara, small" /></span>
+              <span class="tp-avatar size-20"><img src="./rani.svg" alt="Rani Oktavia, large" /></span>
+            </p>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="keys">
           <div>
-            <p class="flex flex-wrap justify-between"><label class="font-bold" for="done">Selesai</label><span>100%</span></p>
-            <progress class="tp-progress mt-1" id="done" value="100" max="100">100%</progress>
+            <h2 class="tp-heading text-2xl">Keyboard keys</h2>
+            <p class="tp-prose mt-2">One <code>&lt;kbd&gt;</code> for every key.</p>
           </div>
+          <p data-example="Keys">
+            Press <kbd class="tp-kbd">Ctrl</kbd> <kbd class="tp-kbd">K</kbd> to find an invoice and <kbd class="tp-kbd">Esc</kbd> to close.
+          </p>
+        </section>
+
+        <section class="tp-paper tp-torn tp-crumple-15 grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="prose">
           <div>
-            <label class="font-bold" for="unknown">Menunggu jawaban bank</label>
-            <progress class="tp-progress mt-1" id="unknown">Menunggu</progress>
+            <h2 class="tp-heading text-2xl">Text from an editor</h2>
+            <p class="tp-prose mt-2">One class around HTML that you do not write yourself, such as Markdown. It styles plain elements only, so a button in the text stays a button. Give the sheet <code>tp-crumple-15</code>: strong folds make long text tiring.</p>
           </div>
-        </div>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Kertas kosong</h2>
-        <p class="tp-hint mt-1">Tempat isi yang masih dimuat.</p>
-        <div class="mt-4 flex gap-4" aria-busy="true" role="region" aria-label="Pelanggan, sedang dimuat">
-          <span class="tp-skeleton size-12 flex-none"></span>
-          <div class="grid flex-1 gap-2">
-            <span class="tp-skeleton w-1/2"></span>
-            <span class="tp-skeleton"></span>
-            <span class="tp-skeleton w-4/5"></span>
-          </div>
-        </div>
-        <span class="tp-skeleton mt-4 h-36"></span>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Foto orang</h2>
-        <p class="mt-4 flex flex-wrap items-center gap-4">
-          <span class="tp-avatar"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='%237fa7a0'/><stop offset='1' stop-color='%2328504f'/></linearGradient></defs><path fill='url(%23g)' d='M0 0h60v60H0z'/><path fill='%23d8b23a' d='M8 60c0-14 10-18 22-18s22 4 22 18z'/><path fill='%23c98f63' d='M25 34h10v12c-3 4-7 4-10 0z'/><ellipse cx='30' cy='26' rx='10' ry='13' fill='%23c98f63'/><path fill='%231d1614' d='M18 28c-2-14 5-19 12-19s15 5 12 19c-2-8-5-11-12-11s-10 3-12 11z'/></svg>" alt="Ilham Baskara" /></span>
-          <span class="tp-avatar"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='%23d9a27c'/><stop offset='1' stop-color='%238d4a3a'/></linearGradient></defs><path fill='url(%23g)' d='M0 0h60v60H0z'/><path fill='%232d4d7d' d='M8 60c0-14 10-18 22-18s22 4 22 18z'/><path fill='%23a86c47' d='M25 34h10v12c-3 4-7 4-10 0z'/><ellipse cx='30' cy='26' rx='10' ry='13' fill='%23a86c47'/><path fill='%23120d0c' d='M18 28c-2-14 5-19 12-19s15 5 12 19c-2-8-5-11-12-11s-10 3-12 11z'/></svg>" alt="Rani Oktavia" /></span>
-          <span class="tp-avatar" role="img" aria-label="Toko Sinar">TS</span>
-          <span class="tp-avatar tp-tone-warn" role="img" aria-label="Dewi Lestari">DL</span>
-          <span class="tp-avatar tp-stock-pink" role="img" aria-label="Agus Wibowo">AW</span>
-        </p>
-        <p class="mt-4 flex flex-wrap items-center gap-4">
-          <span class="tp-avatar size-9 text-sm" role="img" aria-label="Toko Sinar, kecil">TS</span>
-          <span class="tp-avatar size-9"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='%237fa7a0'/><stop offset='1' stop-color='%2328504f'/></linearGradient></defs><path fill='url(%23g)' d='M0 0h60v60H0z'/><path fill='%23d8b23a' d='M8 60c0-14 10-18 22-18s22 4 22 18z'/><path fill='%23c98f63' d='M25 34h10v12c-3 4-7 4-10 0z'/><ellipse cx='30' cy='26' rx='10' ry='13' fill='%23c98f63'/><path fill='%231d1614' d='M18 28c-2-14 5-19 12-19s15 5 12 19c-2-8-5-11-12-11s-10 3-12 11z'/></svg>" alt="Ilham Baskara, kecil" /></span>
-          <span class="tp-avatar size-20 text-2xl" role="img" aria-label="Toko Sinar, besar">TS</span>
-          <span class="tp-avatar size-20"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='%23d9a27c'/><stop offset='1' stop-color='%238d4a3a'/></linearGradient></defs><path fill='url(%23g)' d='M0 0h60v60H0z'/><path fill='%232d4d7d' d='M8 60c0-14 10-18 22-18s22 4 22 18z'/><path fill='%23a86c47' d='M25 34h10v12c-3 4-7 4-10 0z'/><ellipse cx='30' cy='26' rx='10' ry='13' fill='%23a86c47'/><path fill='%23120d0c' d='M18 28c-2-14 5-19 12-19s15 5 12 19c-2-8-5-11-12-11s-10 3-12 11z'/></svg>" alt="Rani Oktavia, besar" /></span>
-        </p>
-        <h3 class="tp-heading mt-6 text-lg">Tuts</h3>
-        <p class="mt-2">Tekan <kbd class="tp-kbd">Ctrl</kbd> <kbd class="tp-kbd">K</kbd> untuk mencari nota, <kbd class="tp-kbd">Esc</kbd> untuk menutup.</p>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Daftar</h2>
-        <ul class="tp-list mt-2">
-          <li>Beras Rojolele, 25 kg</li>
-          <li class="flex items-center gap-3"><span class="tp-avatar size-9 text-sm" aria-hidden="true">TS</span> Toko Sinar</li>
-          <li>Gula pasir, 10 kg</li>
-        </ul>
-        <ol class="tp-list mt-6" start="9">
-          <li>Isi alamat pelanggan.</li>
-          <li>Periksa jumlahnya, lalu kirim nota ke alamat email yang tercatat.</li>
-        </ol>
-        <dl class="tp-list mt-6">
-          <div><dt>Subtotal</dt><dd>Rp1.070.000</dd></div>
-          <div><dt>Ongkos kirim</dt><dd>Rp180.000</dd></div>
-          <div><dt>Dikirim ke</dt><dd>Jalan Kebon Jeruk Raya 27, Jakarta Barat</dd></div>
-        </dl>
-      </section>
-
-      <section class="tp-paper tp-torn px-[20px] pt-8 pb-10 sm:px-6 lg:col-span-2">
-        <h2 class="tp-heading px-2 text-2xl">Tabel rapat, diurutkan, jadi nota kecil di ponsel</h2>
-        <table class="tp-table tp-table-sm max-sm:tp-table-stack mt-4">
-          <caption class="sr-only">Nota bulan Desember</caption>
-          <thead>
-            <tr>
-              <th scope="col" aria-sort="descending"><button>Nota</button></th>
-              <th scope="col"><button>Pelanggan</button></th>
-              <th scope="col">Status</th>
-              <th scope="col" class="text-end" aria-sort="none"><button class="justify-end">Jumlah</button></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td data-label="Nota">INV-2043</td><td data-label="Pelanggan">Rani Oktavia</td><td data-label="Status"><span class="tp-badge tp-tone-danger">Gagal</span></td><td data-label="Jumlah" class="text-end">Rp3.915.500</td></tr>
-            <tr aria-selected="true"><td data-label="Nota">INV-2042</td><td data-label="Pelanggan">Toko Sinar Abadi Sejahtera Bersama</td><td data-label="Status"><span class="tp-badge tp-tone-warn">Menunggu</span></td><td data-label="Jumlah" class="text-end">Rp480.000</td></tr>
-            <tr><td data-label="Nota">INV-2041</td><td data-label="Pelanggan">Ilham Baskara</td><td data-label="Status"><span class="tp-badge tp-tone-ok">Lunas</span></td><td data-label="Jumlah" class="text-end">Rp1.250.000</td></tr>
-          </tbody>
-        </table>
-        <h3 class="tp-heading mt-8 px-2 text-lg">Belum ada isinya</h3>
-        <table class="tp-table max-sm:tp-table-stack mt-2">
-          <caption class="sr-only">Nota yang gagal</caption>
-          <thead>
-            <tr><th scope="col">Nota</th><th scope="col">Pelanggan</th><th scope="col">Jumlah</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="tp-table-empty" colspan="3">
-                <p>Tidak ada nota yang gagal.</p>
-                <button class="tp-btn tp-btn-sm mt-3">Buat nota</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="tp-paper tp-torn tp-crumple-15 px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Tulisan</h2>
-        <div class="tp-prose mt-4">
-          <p>Nota adalah bukti bahwa barang sudah diserahkan. Baca juga <a href="#isian">cara mengisi nota</a> sebelum mulai.</p>
-          <h3>Yang harus ada</h3>
-          <ul>
-            <li>Nama dan alamat pelanggan</li>
-            <li>
-              Barang, dengan
+          <div data-example="Text from an editor">
+            <div class="tp-prose">
+              <p>An invoice proves that the goods were handed over. Read <a href="#fields">how to fill one in</a> first.</p>
+              <h3>What it must say</h3>
               <ul>
-                <li>jumlahnya</li>
-                <li>harga satuannya</li>
+                <li>The name and address of the customer</li>
+                <li>
+                  The goods, with
+                  <ul>
+                    <li>how many</li>
+                    <li>the price of one</li>
+                  </ul>
+                </li>
               </ul>
-            </li>
-          </ul>
-          <blockquote><p>Nota yang rapi dibayar lebih cepat.</p></blockquote>
-          <h3>Menomori nota</h3>
-          <ol>
-            <li>Mulai dengan <code>INV-</code>, lalu empat angka.</li>
-            <li>Jangan pakai nomor yang sama dua kali.</li>
-          </ol>
-          <pre tabindex="0" role="region" aria-label="Contoh perintah"><code>nota buat --pelanggan PLG-0118 --jumlah 1250000 --tempo 14 --kirim</code></pre>
-          <hr />
-          <p>Tombol di dalam tulisan tetap tombol: <a class="tp-btn tp-btn-sm" href="#isian">Buat nota</a></p>
-        </div>
-      </section>
-
-      <section class="tp-paper tp-torn px-[12px] py-10 sm:px-[28px]">
-        <h2 class="tp-heading px-2 text-2xl">Kalender</h2>
-        <div class="mt-4 grid grid-cols-1 gap-8">
-          <table class="tp-calendar" aria-labelledby="month">
-            <caption>
-              <div>
-              <span id="month">Desember 2026</span>
-              <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Bulan sebelumnya">‹</button>
-              <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Bulan berikutnya">›</button>
-              </div>
-            </caption>
-            <thead>
-              <tr><th scope="col"><abbr class="no-underline" title="Senin">Sen</abbr></th><th scope="col"><abbr class="no-underline" title="Selasa">Sel</abbr></th><th scope="col"><abbr class="no-underline" title="Rabu">Rab</abbr></th><th scope="col"><abbr class="no-underline" title="Kamis">Kam</abbr></th><th scope="col"><abbr class="no-underline" title="Jumat">Jum</abbr></th><th scope="col"><abbr class="no-underline" title="Sabtu">Sab</abbr></th><th scope="col"><abbr class="no-underline" title="Minggu">Min</abbr></th></tr>
-            </thead>
-            <tbody>
-            <tr><td></td><td><button>1</button></td><td><button>2</button></td><td><button>3</button></td><td><button>4</button></td><td><button>5</button></td><td><button disabled>6</button></td></tr>
-            <tr><td><button>7</button></td><td><button>8</button></td><td><button>9</button></td><td><button>10</button></td><td><button>11</button></td><td><button>12</button></td><td><button disabled>13</button></td></tr>
-            <tr><td><button>14</button></td><td><button>15</button></td><td><button aria-pressed="true">16</button></td><td><button>17</button></td><td><button>18</button></td><td><button>19</button></td><td><button disabled>20</button></td></tr>
-            <tr><td><button>21</button></td><td><button>22</button></td><td><button aria-current="date">23</button></td><td><button>24</button></td><td><button disabled>25</button></td><td><button>26</button></td><td><button disabled>27</button></td></tr>
-            <tr><td><button>28</button></td><td><button>29</button></td><td><button>30</button></td><td><button>31</button></td><td></td><td></td><td></td></tr>
-            </tbody>
-          </table>
-          <table class="tp-calendar" aria-labelledby="range">
-            <caption>
-              <div>
-              <span id="range">Desember 2026, dari 9 sampai 17</span>
-              <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Bulan sebelumnya">‹</button>
-              <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Bulan berikutnya">›</button>
-              </div>
-            </caption>
-            <thead>
-              <tr><th scope="col"><abbr class="no-underline" title="Senin">Sen</abbr></th><th scope="col"><abbr class="no-underline" title="Selasa">Sel</abbr></th><th scope="col"><abbr class="no-underline" title="Rabu">Rab</abbr></th><th scope="col"><abbr class="no-underline" title="Kamis">Kam</abbr></th><th scope="col"><abbr class="no-underline" title="Jumat">Jum</abbr></th><th scope="col"><abbr class="no-underline" title="Sabtu">Sab</abbr></th><th scope="col"><abbr class="no-underline" title="Minggu">Min</abbr></th></tr>
-            </thead>
-            <tbody>
-            <tr><td><button>7</button></td><td><button>8</button></td><td data-range="start"><button aria-pressed="true">9</button></td><td data-range="middle"><button aria-pressed="true">10</button></td><td data-range="middle"><button aria-pressed="true">11</button></td><td data-range="middle"><button aria-pressed="true">12</button></td><td data-range="middle"><button aria-pressed="true" disabled>13</button></td></tr>
-            <tr><td data-range="middle"><button aria-pressed="true">14</button></td><td data-range="middle"><button aria-pressed="true">15</button></td><td data-range="middle"><button aria-pressed="true">16</button></td><td data-range="end"><button aria-pressed="true">17</button></td><td><button>18</button></td><td><button>19</button></td><td><button disabled>20</button></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <section class="tp-paper tp-torn px-[20px] py-10 lg:col-span-2">
-        <h2 class="tp-heading text-2xl">Lembar bergeser</h2>
-        <ul class="tp-carousel mt-4" tabindex="0" aria-label="Paket langganan">
-          <li class="tp-paper tp-torn  p-[28px]">
-            <h3 class="tp-heading text-xl">Warung</h3>
-            <p class="mt-2">Sampai 50 nota sebulan, untuk satu orang.</p>
-            <button class="tp-btn tp-btn-sm mt-4">Pilih Warung</button>
-          </li>
-          <li class="tp-paper tp-torn tp-stock-yellow p-[28px]">
-            <h3 class="tp-heading text-xl">Toko</h3>
-            <p class="mt-2">Sampai 500 nota sebulan, untuk lima orang.</p>
-            <button class="tp-btn tp-btn-sm mt-4">Pilih Toko</button>
-          </li>
-          <li class="tp-paper tp-torn  p-[28px]">
-            <h3 class="tp-heading text-xl">Gudang</h3>
-            <p class="mt-2">Nota tanpa batas, dengan stok barang.</p>
-            <button class="tp-btn tp-btn-sm mt-4">Pilih Gudang</button>
-          </li>
-          <li class="tp-paper tp-torn  p-[28px]">
-            <h3 class="tp-heading text-xl">Cabang</h3>
-            <p class="mt-2">Beberapa toko dalam satu laporan.</p>
-            <button class="tp-btn tp-btn-sm mt-4">Pilih Cabang</button>
-          </li>
-          <li class="tp-paper tp-torn tp-stock-blue p-[28px]">
-            <h3 class="tp-heading text-xl">Pabrik</h3>
-            <p class="mt-2">Dengan pengiriman dan surat jalan.</p>
-            <button class="tp-btn tp-btn-sm mt-4">Pilih Pabrik</button>
-          </li>
-        </ul>
-      </section>
-
-      <section class="grid grid-cols-1 gap-10 lg:col-span-2 lg:grid-cols-3" aria-label="Kertas berwarna">
-        <div class="tp-paper tp-stock-pink tp-torn px-[28px] py-10">
-          <h2 class="tp-heading text-2xl">Merah muda</h2>
-          <p class="tp-hint mt-1">Untuk satu hal yang mendesak.</p>
-          <label class="tp-choice"><input class="tp-check" type="checkbox" /> Ingatkan saya</label>
-          <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Kirim</button><a class="tp-btn tp-btn-ghost" href="#isian">Lihat</a></div>
-        </div>
-        <div class="tp-paper tp-stock-blue tp-torn px-[28px] py-10">
-          <h2 class="tp-heading text-2xl">Biru</h2>
-          <p class="tp-hint mt-1">Untuk informasi pendukung.</p>
-          <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Ingatkan saya</label>
-          <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Kirim</button><a class="tp-btn tp-btn-ghost" href="#isian">Lihat</a></div>
-        </div>
-        <div class="tp-paper tp-stock-yellow tp-torn px-[28px] py-10">
-          <h2 class="tp-heading text-2xl">Kuning</h2>
-          <p class="tp-hint mt-1">Untuk angka yang perlu diingat.</p>
-          <label class="tp-choice"><input class="tp-check" type="checkbox" /> Ingatkan saya</label>
-          <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Kirim</button><a class="tp-btn tp-btn-ghost" href="#isian">Lihat</a></div>
-        </div>
-      </section>
-
-      <!-- The strip runs off both sides of the window, and a drawer off three; `overflow-hidden` stands for that window. -->
-      <section class="grid grid-cols-1 gap-5 overflow-hidden pb-6 lg:col-span-2" aria-label="Menu utama">
-        <header class="tp-paper tp-torn-b -mx-[8px] px-[28px] pt-3 pb-7 sm:px-8">
-          <nav class="tp-nav" aria-label="Utama">
-            <a class="tp-heading text-2xl" href="#navigasi">Toko Sinar</a>
-            <button class="tp-btn tp-btn-sm" popovertarget="nav-menu">Menu</button>
-            <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="nav-menu">
-              <ul class="tp-menu">
-                <li><a class="tp-menu-item" href="#navigasi" aria-current="page">Nota</a></li>
-                <li><a class="tp-menu-item" href="#navigasi">Pelanggan</a></li>
-                <li><a class="tp-menu-item" href="#navigasi">Laporan</a></li>
-                <li><a class="tp-menu-item" href="#navigasi">Pengaturan</a></li>
-              </ul>
+              <blockquote><p>A tidy invoice is paid sooner.</p></blockquote>
+              <h3>Numbers</h3>
+              <ol>
+                <li>Start with <code>INV-</code>, then four digits.</li>
+                <li>Never use a number twice.</li>
+              </ol>
+              <pre tabindex="0" role="region" aria-label="Example command"><code>invoice new --customer CUS-0118 --amount 1250000 --days 14 --send --copy-to finance</code></pre>
+              <hr />
+              <p>Ready? <a class="tp-btn tp-btn-sm" href="#prose">New invoice</a></p>
             </div>
-          </nav>
-        </header>
-        <header class="tp-paper tp-stock-blue tp-torn-b -mx-[8px] px-[28px] pt-3 pb-7 sm:px-8">
-          <nav class="tp-nav" aria-label="Di kertas biru">
-            <a class="tp-heading text-2xl" href="#navigasi">Toko Sinar</a>
-            <button class="tp-btn tp-btn-sm" popovertarget="nav-menu-blue">Menu</button>
-            <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="nav-menu-blue">
-              <ul class="tp-menu">
-                <li><a class="tp-menu-item" href="#navigasi" aria-current="page">Nota</a></li>
-                <li><a class="tp-menu-item" href="#navigasi">Pelanggan</a></li>
-              </ul>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[12px] py-8 sm:px-[28px]" id="calendar">
+          <div class="px-2">
+            <h2 class="tp-heading text-2xl">Calendar</h2>
+            <p class="tp-prose mt-2">Only the look of a month, for the date script of your choice; the days here do nothing. For one date in a form <code>&lt;input type="date"&gt;</code> is better, above all on a phone. For a period, write <code>data-range</code> on every <code>&lt;td&gt;</code> of it.</p>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-8 xl:grid-cols-2">
+            <div data-example="Month">
+              <table class="tp-calendar" aria-labelledby="month">
+                <caption>
+                  <div>
+                    <span id="month">December 2026</span>
+                    <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Previous month">‹</button>
+                    <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Next month">›</button>
+                  </div>
+                </caption>
+                <thead>
+                  <tr><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td></td><td><button>1</button></td><td><button>2</button></td><td><button>3</button></td><td><button>4</button></td><td><button>5</button></td><td><button disabled>6</button></td></tr>
+                  <tr><td><button>7</button></td><td><button>8</button></td><td><button>9</button></td><td><button>10</button></td><td><button>11</button></td><td><button>12</button></td><td><button disabled>13</button></td></tr>
+                  <tr><td><button>14</button></td><td><button>15</button></td><td><button aria-pressed="true">16</button></td><td><button>17</button></td><td><button>18</button></td><td><button>19</button></td><td><button disabled>20</button></td></tr>
+                  <tr><td><button>21</button></td><td><button>22</button></td><td><button aria-current="date">23</button></td><td><button>24</button></td><td><button disabled>25</button></td><td><button>26</button></td><td><button disabled>27</button></td></tr>
+                  <tr><td><button>28</button></td><td><button>29</button></td><td><button>30</button></td><td><button>31</button></td><td></td><td></td><td></td></tr>
+                </tbody>
+              </table>
             </div>
-          </nav>
-        </header>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10" id="navigasi">
-        <h2 class="tp-heading text-2xl">Tautan dan jejak</h2>
-        <nav class="mt-2" aria-label="Jejak">
-          <ol class="tp-breadcrumb">
-            <li><a class="tp-link" href="#navigasi">Beranda</a></li>
-            <li><a class="tp-link" href="#navigasi">Nota</a></li>
-            <li><a class="tp-link" href="#navigasi" aria-current="page">INV-2043</a></li>
-          </ol>
-        </nav>
-        <p class="mt-2">Nota ini menunggu <a class="tp-link" href="#navigasi">persetujuan Rani Oktavia dari bagian keuangan toko pusat</a> sejak kemarin.</p>
-        <div class="tp-alert tp-tone-warn mt-4">Alamat belum lengkap. <a class="tp-link" href="#navigasi">Lengkapi alamat</a></div>
-        <div class="tp-paper tp-stock-pink tp-torn mt-4 p-7">Jatuh tempo besok. <a class="tp-link" href="#navigasi">Kirim pengingat</a></div>
-      </section>
-
-      <section class="tp-paper tp-torn px-[28px] py-10">
-        <h2 class="tp-heading text-2xl">Halaman</h2>
-        <nav class="mt-4" aria-label="Halaman nota">
-          <ul class="tp-pagination">
-            <li><a class="tp-btn" href="#navigasi" rel="prev" aria-label="Halaman sebelumnya">‹</a></li>
-            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 1">1</a></li>
-            <li><span>…</span></li>
-            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 4">4</a></li>
-            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 5" aria-current="page">5</a></li>
-            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 6">6</a></li>
-            <li><span>…</span></li>
-            <li><a class="tp-btn" href="#navigasi" aria-label="Halaman 128">128</a></li>
-            <li><a class="tp-btn" href="#navigasi" rel="next" aria-label="Halaman berikutnya">›</a></li>
-          </ul>
-        </nav>
-        <nav class="mt-6" aria-label="Halaman pelanggan">
-          <ul class="tp-pagination justify-between">
-            <li><a class="tp-btn" role="link" aria-disabled="true">Sebelumnya</a></li>
-            <li><a class="tp-btn" href="#navigasi" rel="next">Berikutnya</a></li>
-          </ul>
-        </nav>
-      </section>
-
-      <section class="grid grid-cols-1 gap-8 lg:col-span-2 lg:grid-cols-2" aria-label="Tab">
-        <div>
-          <nav class="tp-tabs" aria-label="Bagian nota">
-            <a class="tp-tab" href="#navigasi" aria-current="page">Rincian</a>
-            <a class="tp-tab" href="#navigasi">Pembayaran</a>
-            <a class="tp-tab" href="#navigasi">Riwayat</a>
-            <a class="tp-tab" href="#navigasi">Lampiran</a>
-            <a class="tp-tab" href="#navigasi">Catatan</a>
-          </nav>
-          <div class="tp-paper tp-torn-x tp-torn-b px-[28px] pt-7 pb-10">
-            <h2 class="tp-heading text-2xl">Rincian</h2>
-            <p class="mt-2">Beras 25 kg, dua karung. Dikirim ke Toko Sinar.</p>
+            <div data-example="Period">
+              <table class="tp-calendar" aria-labelledby="range">
+                <caption>
+                  <div>
+                    <span id="range">December 2026, from 9 to 17</span>
+                    <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Previous month">‹</button>
+                    <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Next month">›</button>
+                  </div>
+                </caption>
+                <thead>
+                  <tr><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th><th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th><th scope="col">Sun</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><button>7</button></td><td><button>8</button></td><td data-range="start"><button aria-pressed="true">9</button></td><td data-range="middle"><button aria-pressed="true">10</button></td><td data-range="middle"><button aria-pressed="true">11</button></td><td data-range="middle"><button aria-pressed="true">12</button></td><td data-range="middle"><button aria-pressed="true" disabled>13</button></td></tr>
+                  <tr><td data-range="middle"><button aria-pressed="true">14</button></td><td data-range="middle"><button aria-pressed="true">15</button></td><td data-range="middle"><button aria-pressed="true">16</button></td><td data-range="end"><button aria-pressed="true">17</button></td><td><button>18</button></td><td><button>19</button></td><td><button disabled>20</button></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="tp-tabs tp-stock-yellow" role="tablist" aria-label="Status nota">
-            <button class="tp-tab" role="tab" aria-selected="false" aria-controls="tab-panel" id="tab-1" tabindex="-1">Baru</button>
-            <button class="tp-tab" role="tab" aria-selected="true" aria-controls="tab-panel" id="tab-2">Menunggu</button>
-            <button class="tp-tab" role="tab" aria-selected="false" aria-disabled="true" id="tab-3" tabindex="-1">Batal</button>
-          </div>
-          <div class="tp-paper tp-stock-yellow tp-torn-x tp-torn-b px-[28px] pt-7 pb-10" role="tabpanel" id="tab-panel" aria-labelledby="tab-2">
-            <h2 class="tp-heading text-2xl">Tiga nota menunggu</h2>
-            <p class="mt-2">Yang paling lama sejak 2 Desember. <a class="tp-link" href="#navigasi">Buka nota itu</a></p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="tp-paper tp-torn px-[28px] py-10 lg:col-span-2">
-        <h2 class="tp-heading text-2xl">Lembar yang terbuka</h2>
-        <div class="mt-4 flex flex-wrap gap-4">
-          <button class="tp-btn" popovertarget="menu">Tindakan</button>
-          <button class="tp-btn" popovertarget="popover">Kenapa ditahan?</button>
-          <button class="tp-btn tp-btn-icon" aria-label="Unduh" aria-describedby="tip">↓</button>
-          <span class="tp-badge tp-tooltip" role="tooltip" id="tip">PDF, 240 KB</span>
-          <button class="tp-btn" command="show-modal" commandfor="drawer">Saring</button>
-          <button class="tp-btn" command="show-modal" commandfor="drawer-start">Menu samping</button>
-          <button class="tp-btn" command="show-modal" commandfor="drawer-bottom">Bagikan</button>
-          <button class="tp-btn" command="show-modal" commandfor="dialog">Hapus nota</button>
-        </div>
-        <div class="tp-paper tp-torn tp-popover p-5" popover id="menu">
-          <ul class="tp-menu">
-            <li><a class="tp-menu-item" href="#navigasi">Buka nota</a></li>
-            <li><button class="tp-menu-item">Kirim salinan</button></li>
-          </ul>
-        </div>
-        <div class="tp-paper tp-torn tp-popover p-7" popover id="popover">
-          <p>Alamat pelanggan belum lengkap.</p>
-        </div>
-        <!-- the same parts, open: without `popover` or <dialog> they lie on the page, so the tests see them -->
-        <div class="mt-8 grid grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="tp-paper tp-torn tp-popover p-5">
-            <ul class="tp-menu">
-              <li><a class="tp-menu-item" href="#navigasi" aria-current="page">Nota ini</a></li>
-              <li><button class="tp-menu-item">Kirim salinan</button></li>
-              <li><button class="tp-menu-item" aria-pressed="true">Ingatkan saya</button></li>
-              <li><button class="tp-menu-item" disabled>Gabungkan</button></li>
-              <li><hr class="tp-crease my-2" /></li>
-              <li><button class="tp-menu-item tp-menu-item-danger">Hapus nota</button></li>
+        <section class="grid grid-cols-1 gap-4" id="carousel">
+          <div>
+            <h2 class="tp-heading text-2xl">Carousel</h2>
+            <p class="tp-prose mt-2">Sheets side by side; one snaps into place. People swipe, scroll or use the arrow keys, so the list needs <code>tabindex="0"</code> and a name. The two buttons need the script, which also takes away their <code>hidden</code>.</p>
+          </div>
+          <div data-example="Carousel">
+            <div class="flex gap-3">
+              <button class="tp-btn tp-btn-sm tp-btn-icon" data-tp="previous" aria-controls="plans" aria-label="Previous plan" hidden>‹</button>
+              <button class="tp-btn tp-btn-sm tp-btn-icon" data-tp="next" aria-controls="plans" aria-label="Next plan" hidden>›</button>
+            </div>
+            <ul class="tp-carousel" data-tp="carousel" id="plans" tabindex="0" aria-label="Plans">
+              <li class="tp-paper tp-torn p-[28px]">
+                <h3 class="tp-heading text-xl">Stall</h3>
+                <p class="mt-2">Up to 50 invoices a month, for one person.</p>
+                <button class="tp-btn tp-btn-sm mt-4">Choose Stall</button>
+              </li>
+              <li class="tp-paper tp-torn tp-stock-yellow p-[28px]">
+                <h3 class="tp-heading text-xl">Shop</h3>
+                <p class="mt-2">Up to 500 invoices a month, for five people.</p>
+                <button class="tp-btn tp-btn-sm mt-4">Choose Shop</button>
+              </li>
+              <li class="tp-paper tp-torn p-[28px]">
+                <h3 class="tp-heading text-xl">Warehouse</h3>
+                <p class="mt-2">As many invoices as you like, with stock.</p>
+                <button class="tp-btn tp-btn-sm mt-4">Choose Warehouse</button>
+              </li>
+              <li class="tp-paper tp-torn tp-stock-blue p-[28px]">
+                <h3 class="tp-heading text-xl">Factory</h3>
+                <p class="mt-2">With deliveries and several branches.</p>
+                <button class="tp-btn tp-btn-sm mt-4">Choose Factory</button>
+              </li>
             </ul>
           </div>
-          <div class="grid grid-cols-1 justify-items-start gap-8">
-            <div class="tp-paper tp-torn tp-popover p-7">
-              <h3 class="tp-heading text-xl">Kenapa ditahan?</h3>
-              <p class="mt-2">Alamat pelanggan belum lengkap. <a class="tp-link" href="#navigasi">Lengkapi alamat</a></p>
-            </div>
-            <p class="tp-badge tp-tooltip">Diunduh sebagai PDF, 240 KB</p>
+        </section>
+
+        <section class="grid grid-cols-1 gap-5" id="navigation-bar" data-group="Navigation">
+          <div>
+            <h2 class="tp-heading text-2xl">Navigation bar</h2>
+            <p class="tp-prose mt-2">The strip across the top of a page. Write the list once: from <code>md</code> it is a row on the strip, on a smaller screen it opens from the button. On another paper add a colour to the strip, not to the list.</p>
           </div>
-          <div class="overflow-hidden">
-            <div class="tp-drawer -my-[8px] ms-[8px] -me-[8px] h-90 w-auto">
-              <div class="tp-paper py-8 ltr:tp-torn-l rtl:tp-torn-r ps-[32px] pe-[24px]">
-                <div class="tp-dialog-close"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup contoh">✕</button></div>
-                <div class="tp-dialog-body">
-                  <h3 class="tp-heading text-2xl">Saring nota</h3>
-                  <label class="tp-choice mt-4"><input class="tp-check" type="checkbox" checked /> Menunggu</label>
-                  <label class="tp-choice"><input class="tp-check" type="checkbox" /> Lunas</label>
-                  <button class="tp-btn tp-btn-primary mt-4">Tampilkan 12 nota</button>
+          <!-- a real strip runs off both sides of the window; `overflow-hidden` stands for that window -->
+          <div class="overflow-hidden pb-6">
+            <div class="-mx-[8px]" data-example="Navigation bar">
+              <header class="tp-paper tp-torn-b px-[28px] pt-3 pb-7 sm:px-8">
+                <nav class="tp-nav" aria-label="Main">
+                  <a class="tp-heading text-2xl" href="#navigation-bar">Nota Warung</a>
+                  <button class="tp-btn tp-btn-sm" popovertarget="nav-menu">Menu</button>
+                  <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="nav-menu">
+                    <ul class="tp-menu">
+                      <li><a class="tp-menu-item" href="#navigation-bar" aria-current="page">Invoices</a></li>
+                      <li><a class="tp-menu-item" href="#navigation-bar">Customers</a></li>
+                      <li><a class="tp-menu-item" href="#navigation-bar">Reports</a></li>
+                      <li><a class="tp-menu-item" href="#navigation-bar">Settings</a></li>
+                    </ul>
+                  </div>
+                </nav>
+              </header>
+            </div>
+            <header class="tp-paper tp-stock-blue tp-torn-b -mx-[8px] mt-5 px-[28px] pt-3 pb-7 sm:px-8">
+              <nav class="tp-nav" aria-label="On blue paper">
+                <a class="tp-heading text-2xl" href="#navigation-bar">Nota Warung</a>
+                <button class="tp-btn tp-btn-sm" popovertarget="nav-menu-blue">Menu</button>
+                <div class="tp-paper tp-torn tp-popover p-5 md:p-0" popover id="nav-menu-blue">
+                  <ul class="tp-menu">
+                    <li><a class="tp-menu-item" href="#navigation-bar" aria-current="page">Invoices</a></li>
+                    <li><a class="tp-menu-item" href="#navigation-bar">Customers</a></li>
+                  </ul>
+                </div>
+              </nav>
+            </header>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 gap-5" id="tabs">
+          <div>
+            <h2 class="tp-heading text-2xl">Tabs</h2>
+            <p class="tp-prose mt-2">Parts of one thing, of which people see one at a time. The sheet follows right after the tabs and is not torn at the top. Links to other pages need no script. For panels on this page add <code>data-tp="tabs"</code>; without the script all panels stay visible.</p>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-8 xl:grid-cols-2">
+            <div data-example="Panels on this page">
+              <nav class="tp-tabs" data-tp="tabs" aria-label="Invoice INV-2043">
+                <a class="tp-tab" href="#details">Details</a>
+                <a class="tp-tab" href="#payments">Payments</a>
+                <a class="tp-tab" href="#history">History</a>
+              </nav>
+              <section class="tp-paper tp-torn-x tp-torn-b px-[28px] pt-7 pb-10" id="details">
+                <h3 class="tp-heading text-xl">Details</h3>
+                <p class="mt-2">Rice, 2 sacks of 25 kg. Delivered to Rani Oktavia.</p>
+              </section>
+              <section class="tp-paper tp-torn-x tp-torn-b px-[28px] pt-7 pb-10" id="payments">
+                <h3 class="tp-heading text-xl">Payments</h3>
+                <p class="mt-2">Nothing has been paid yet. The bank refused the transfer.</p>
+              </section>
+              <section class="tp-paper tp-torn-x tp-torn-b px-[28px] pt-7 pb-10" id="history">
+                <h3 class="tp-heading text-xl">History</h3>
+                <p class="mt-2">Made on 2 December and sent on the same day.</p>
+              </section>
+            </div>
+            <div data-example="Links to pages, on yellow paper">
+              <nav class="tp-tabs tp-stock-yellow" aria-label="Customer Toko Sinar">
+                <a class="tp-tab" href="#tabs">Address</a>
+                <a class="tp-tab" href="#tabs" aria-current="page">Invoices</a>
+                <a class="tp-tab" href="#tabs">Payments</a>
+                <a class="tp-tab" role="link" aria-disabled="true">Refunds</a>
+                <a class="tp-tab" href="#tabs">Notes</a>
+              </nav>
+              <div class="tp-paper tp-stock-yellow tp-torn-x tp-torn-b px-[28px] pt-7 pb-10">
+                <h3 class="tp-heading text-xl">Three invoices are waiting</h3>
+                <p class="mt-2">The oldest since 2 December. <a class="tp-link" href="#tables">Open it</a></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="pagination">
+          <div>
+            <h2 class="tp-heading text-2xl">Breadcrumbs and pagination</h2>
+            <p class="tp-prose mt-2">The last step of a breadcrumb is the page itself, with <code>aria-current="page"</code>. Say in an <code>aria-label</code> what the number of a page means. On the first and the last page the button stays, with <code>aria-disabled="true"</code> and without <code>href</code>.</p>
+          </div>
+          <div class="grid grid-cols-1 gap-5">
+            <div data-example="Breadcrumbs">
+              <nav aria-label="You are here">
+                <ol class="tp-breadcrumb">
+                  <li><a class="tp-link" href="#pagination">Home</a></li>
+                  <li><a class="tp-link" href="#pagination">Invoices</a></li>
+                  <li><a class="tp-link" href="#pagination" aria-current="page">INV-2043</a></li>
+                </ol>
+              </nav>
+            </div>
+            <div data-example="Pagination">
+              <nav aria-label="Pages of invoices">
+                <ul class="tp-pagination">
+                  <li><a class="tp-btn" href="#pagination" rel="prev" aria-label="Previous page">‹</a></li>
+                  <li><a class="tp-btn" href="#pagination" aria-label="Page 1">1</a></li>
+                  <li><span>…</span></li>
+                  <li><a class="tp-btn" href="#pagination" aria-label="Page 4">4</a></li>
+                  <li><a class="tp-btn" href="#pagination" aria-label="Page 5" aria-current="page">5</a></li>
+                  <li><a class="tp-btn" href="#pagination" aria-label="Page 6">6</a></li>
+                  <li><span>…</span></li>
+                  <li><a class="tp-btn" href="#pagination" aria-label="Page 128">128</a></li>
+                  <li><a class="tp-btn" href="#pagination" rel="next" aria-label="Next page">›</a></li>
+                </ul>
+              </nav>
+            </div>
+            <div data-example="Pagination with two buttons, on the first page">
+              <nav aria-label="Pages of customers">
+                <ul class="tp-pagination justify-between">
+                  <li><a class="tp-btn" role="link" aria-disabled="true">Previous</a></li>
+                  <li><a class="tp-btn" href="#pagination" rel="next">Next</a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- In these parts the real one is closed, and a copy without `popover` or <dialog> lies open for the eye and for the tests. -->
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="menus" data-group="Above the page">
+          <div>
+            <h2 class="tp-heading text-2xl">Menus</h2>
+            <p class="tp-prose mt-2">Actions for one thing, behind a button. To choose a value use a <code>&lt;select&gt;</code>. Tab and Esc always work; <code>data-tp="menu"</code> adds the arrow keys and closes the menu after a choice.</p>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+            <div data-example="Menu">
+              <button class="tp-btn" popovertarget="menu">Actions</button>
+              <div class="tp-paper tp-torn tp-popover p-5" data-tp="menu" popover id="menu">
+                <ul class="tp-menu">
+                  <li><a class="tp-menu-item" href="#menus">Open invoice</a></li>
+                  <li><button class="tp-menu-item">Send a copy</button></li>
+                  <li><button class="tp-menu-item" aria-pressed="true">Remind me</button></li>
+                  <li><hr class="tp-crease my-2" /></li>
+                  <li><button class="tp-menu-item tp-menu-item-danger">Delete invoice</button></li>
+                </ul>
+              </div>
+            </div>
+            <div class="tp-paper tp-torn tp-popover p-5">
+              <ul class="tp-menu">
+                <li><a class="tp-menu-item" href="#menus" aria-current="page">This invoice</a></li>
+                <li><button class="tp-menu-item">Send a copy</button></li>
+                <li><button class="tp-menu-item" aria-pressed="true">Remind me</button></li>
+                <li><button class="tp-menu-item" disabled>Join with another</button></li>
+                <li><hr class="tp-crease my-2" /></li>
+                <li><button class="tp-menu-item tp-menu-item-danger">Delete invoice</button></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="popovers">
+          <div>
+            <h2 class="tp-heading text-2xl">Popovers and tooltips</h2>
+            <p class="tp-prose mt-2">A popover opens when people press its button, so it can hold anything they need. A tooltip only repeats or adds a detail: a touch screen never shows it. Put the tooltip right after its control and name it in <code>aria-describedby</code>; <code>data-tp="tooltip"</code> lets Esc close it.</p>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
+            <div data-example="Popover">
+              <button class="tp-btn" popovertarget="popover">Why is it on hold?</button>
+              <div class="tp-paper tp-torn tp-popover p-7" popover id="popover">
+                <p>The address of the customer is not complete.</p>
+              </div>
+            </div>
+            <div class="tp-paper tp-torn tp-popover p-7">
+              <h3 class="tp-heading text-xl">Why is it on hold?</h3>
+              <p class="mt-2">The address of the customer is not complete. <a class="tp-link" href="#fields">Complete it</a></p>
+            </div>
+            <div data-example="Tooltip">
+              <button class="tp-btn tp-btn-icon" aria-label="Download" aria-describedby="tip">↓</button>
+              <span class="tp-badge tp-tooltip" data-tp="tooltip" role="tooltip" id="tip">PDF, 240 KB</span>
+            </div>
+            <p class="tp-badge tp-tooltip self-center">PDF, 240 KB</p>
+          </div>
+        </section>
+
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="dialogs">
+          <div>
+            <h2 class="tp-heading text-2xl">Dialogs and drawers</h2>
+            <p class="tp-prose mt-2">A dialog asks what has to be answered first. Name the button after what it does, not “Yes”, and put <code>autofocus</code> on the safe choice. A drawer is a dialog at the side, for filters or details; tear only its inner edge.</p>
+          </div>
+          <div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-[1fr_15rem]">
+            <div class="flex flex-wrap gap-4">
+              <div data-example="Dialog">
+                <button class="tp-btn" command="show-modal" commandfor="dialog">Delete invoice</button>
+                <dialog class="tp-dialog tp-dialog-sm" id="dialog" aria-labelledby="dialog-title">
+                  <div class="tp-paper tp-torn px-[28px] py-10">
+                    <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Close">✕</button></form>
+                    <div class="tp-dialog-body">
+                      <h3 class="tp-heading text-2xl" id="dialog-title">Delete INV-2043?</h3>
+                      <p class="mt-3">The invoice and its payments are gone for good.</p>
+                      <form class="mt-6 flex flex-wrap gap-4" method="dialog">
+                        <button class="tp-btn tp-btn-danger">Delete invoice</button>
+                        <button class="tp-btn" autofocus>Cancel</button>
+                      </form>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+              <div data-example="Drawer at the end side">
+                <button class="tp-btn" command="show-modal" commandfor="drawer">Filter</button>
+                <dialog class="tp-drawer" id="drawer" aria-labelledby="drawer-title">
+                  <div class="tp-paper ltr:tp-torn-l rtl:tp-torn-r py-8 ps-[32px] pe-[24px]">
+                    <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Close">✕</button></form>
+                    <form class="tp-dialog-body" method="dialog">
+                      <h3 class="tp-heading text-2xl" id="drawer-title">Filter invoices</h3>
+                      <label class="tp-choice mt-4"><input class="tp-check" type="checkbox" checked /> Waiting</label>
+                      <label class="tp-choice"><input class="tp-check" type="checkbox" /> Paid</label>
+                      <button class="tp-btn tp-btn-primary mt-4">Show 12 invoices</button>
+                    </form>
+                  </div>
+                </dialog>
+              </div>
+              <div>
+                <button class="tp-btn" command="show-modal" commandfor="drawer-start">Menu at the start side</button>
+                <dialog class="tp-drawer tp-drawer-start" id="drawer-start" aria-label="Menu">
+                  <div class="tp-paper ltr:tp-torn-r rtl:tp-torn-l py-8 ps-[24px] pe-[32px]">
+                    <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Close">✕</button></form>
+                    <ul class="tp-menu pt-12">
+                      <li><a class="tp-menu-item" href="#dialogs" aria-current="page">Invoices</a></li>
+                      <li><a class="tp-menu-item" href="#dialogs">Customers</a></li>
+                    </ul>
+                  </div>
+                </dialog>
+              </div>
+              <div data-example="Drawer from below">
+                <button class="tp-btn" command="show-modal" commandfor="drawer-bottom">Share</button>
+                <dialog class="tp-drawer tp-drawer-bottom" id="drawer-bottom" aria-labelledby="share-title">
+                  <div class="tp-paper tp-torn-t px-[28px] pt-10 pb-8">
+                    <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Close">✕</button></form>
+                    <div class="tp-dialog-body">
+                      <h3 class="tp-heading text-2xl" id="share-title">Share the invoice</h3>
+                      <p class="mt-4 flex flex-wrap gap-4"><button class="tp-btn">By email</button><button class="tp-btn">Copy the link</button></p>
+                    </div>
+                  </div>
+                </dialog>
+              </div>
+            </div>
+            <!-- a drawer runs off three sides of the window -->
+            <div class="overflow-hidden">
+              <div class="tp-drawer -my-[8px] ms-[8px] -me-[8px] h-72 w-auto">
+                <div class="tp-paper ltr:tp-torn-l rtl:tp-torn-r py-8 ps-[32px] pe-[24px]">
+                  <div class="tp-dialog-close"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Close, example">✕</button></div>
+                  <div class="tp-dialog-body">
+                    <h3 class="tp-heading text-2xl">Filter</h3>
+                    <label class="tp-choice mt-4"><input class="tp-check" type="checkbox" checked /> Waiting</label>
+                    <label class="tp-choice"><input class="tp-check" type="checkbox" /> Paid</label>
+                    <button class="tp-btn tp-btn-primary mt-4">Show 12</button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <dialog class="tp-drawer" id="drawer" aria-labelledby="drawer-title">
-          <div class="tp-paper py-8 ltr:tp-torn-l rtl:tp-torn-r ps-[32px] pe-[24px]">
-            <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup">✕</button></form>
-            <div class="tp-dialog-body">
-              <h3 class="tp-heading text-2xl" id="drawer-title">Saring nota</h3>
-              <label class="tp-choice mt-4"><input class="tp-check" type="checkbox" checked /> Menunggu</label>
-            </div>
-          </div>
-        </dialog>
-        <dialog class="tp-drawer tp-drawer-start" id="drawer-start" aria-label="Menu samping">
-          <div class="tp-paper py-8 ps-[24px] pe-[32px] ltr:tp-torn-r rtl:tp-torn-l">
-            <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup">✕</button></form>
-            <ul class="tp-menu pt-12">
-              <li><a class="tp-menu-item" href="#navigasi" aria-current="page">Nota</a></li>
-              <li><a class="tp-menu-item" href="#navigasi">Pelanggan</a></li>
-            </ul>
-          </div>
-        </dialog>
-        <dialog class="tp-drawer tp-drawer-bottom" id="drawer-bottom" aria-label="Bagikan nota">
-          <div class="tp-paper tp-torn-t px-[28px] pt-10 pb-8">
-            <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup">✕</button></form>
-            <div class="tp-dialog-body">
-              <h3 class="tp-heading text-2xl">Bagikan nota</h3>
-              <p class="mt-4 flex flex-wrap gap-4"><button class="tp-btn">Lewat email</button><button class="tp-btn">Salin tautan</button></p>
-            </div>
-          </div>
-        </dialog>
-        <dialog class="tp-dialog tp-dialog-sm" id="dialog" aria-labelledby="dialog-title">
-          <div class="tp-paper tp-torn px-[28px] py-10">
-            <form class="tp-dialog-close" method="dialog"><button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Tutup">✕</button></form>
-            <div class="tp-dialog-body">
-              <h3 class="tp-heading text-2xl" id="dialog-title">Hapus nota dari Toko Sinar untuk selamanya?</h3>
-              <form class="mt-6 flex flex-wrap gap-4" method="dialog">
-                <button class="tp-btn tp-btn-danger">Hapus nota</button>
-                <button class="tp-btn" autofocus>Batal</button>
-              </form>
-            </div>
-          </div>
-        </dialog>
-      </section>
-
-      <section class="grid grid-cols-1 gap-5 lg:col-span-2 lg:grid-cols-2" aria-label="Pesan sebentar">
-        <!-- without `popover` the notes lie on the page; the script puts them at the edge of the screen -->
-        <div class="tp-toasts">
-          <div class="tp-alert tp-toast" data-tone="ok">
-            <p>Nota INV-2043 dihapus.</p>
-            <button class="tp-btn tp-btn-sm">Urungkan</button>
-            <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Tutup pesan">✕</button>
-          </div>
-          <div class="tp-alert tp-toast" data-tone="info">
-            <p>Salinan sedang dikirim.</p>
-            <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Tutup pesan">✕</button>
-          </div>
-        </div>
-        <div class="tp-toasts">
-          <div class="tp-alert tp-toast" data-tone="danger">
-            <p>Nota gagal dikirim ke Toko Sinar.</p>
-            <button class="tp-btn tp-btn-sm">Coba lagi</button>
-            <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Tutup pesan">✕</button>
-          </div>
-          <div class="tp-alert tp-toast" data-tone="warn">
-            <p>Koneksi lambat. Perubahan disimpan di perangkat ini dulu.</p>
-            <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Tutup pesan">✕</button>
-          </div>
-        </div>
-      </section>
-    </main>
-    <script>
-      document.getElementById('mixed').indeterminate = true // only possible in JavaScript
-    </script>
+        </section>
+      </main>
+    </div>
   </body>
 </html>

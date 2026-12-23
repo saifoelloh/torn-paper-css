@@ -5,19 +5,22 @@ import { picture } from './contrast.js'
 
 const catalogue = `${walk.catalogue}?theme=light`
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
+const unfold = (page) => page.$$eval('details', (all) => all.forEach((one) => (one.open = true)))
 
 test('nothing widens the page: text at 200%, or a word that cannot be broken', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   for (const path of ['/demo/', catalogue]) {
     await page.goto(path)
     await page.addStyleTag({ content: 'html { font-size: 200% }' })
+    await unfold(page)
     expect(await overflow(page), `text at 200% on ${path}`).toBe(0)
   }
 
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto(catalogue)
+  await unfold(page)
   await page.evaluate(() => {
-    for (const element of document.querySelectorAll('h2, summary, legend, .tp-alert, .tp-badge, .tp-label, .tp-hint, .tp-error, .tp-fold > p, .tp-list > li:not(.flex), dd, .tp-prose > p, blockquote, caption span, .tp-table-empty > p'))
+    for (const element of document.querySelectorAll('h2, summary, legend, .tp-alert, .tp-badge, .tp-label, .tp-hint, .tp-error, .tp-fold > p, .tp-list > li:not(.flex), dd, .tp-prose > p, p.tp-prose, blockquote, caption span, .tp-table-empty > p'))
       if (!element.closest('td:not(.tp-table-empty), th')) element.append(' keuangan.pusat@tokosinarabadisejahterabersama.co.id')
   })
   expect(await overflow(page), 'long words at 320px').toBe(0)
@@ -40,7 +43,7 @@ test('everything you press is at least 44px high and wide', async ({ page }) => 
 
 for (const [name, selector, fade] of [
   ['table', '.tp-table-scroll', 48],
-  ['row of tabs', 'nav.tp-tabs', 72],
+  ['row of tabs', '.tp-tabs:has([aria-current])', 72],
 ]) {
   test(`a wide ${name} fades at the far side, and shows its last part once you get there`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 })

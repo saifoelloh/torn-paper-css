@@ -54,6 +54,10 @@ At fractional screen scales thin straight lines ran across the paper in Chrome. 
 
 Comparing whole pages allowed thousands of wrong pixels, so a checkbox without its tick passed. Each section of the catalogue is now compared alone, and six wrong pixels are too many. Focus, target size and forced colours find the controls by tag and role. A new component is therefore tested as soon as it is in the catalogue, but only while it is visible there: what sits in a closed dialog or menu is not.
 
+## The catalogue is the documentation
+
+It used to be a test page in Indonesian, and the README held the examples. They were written twice, so they could differ. Now the catalogue explains every component, and `demo/components.js` reads the HTML of an example from the page and shows it below. That happens before the optional script starts, because the script adds attributes that nobody has to write. All code is folded away, or the page would be twice as long and the tests twice as slow.
+
 ## What opens lies open in the catalogue too
 
 A closed menu has no pixels, so no test sees it. The classes of a popover, a menu, a tooltip and a drawer therefore also work without `popover` or `<dialog>`: they then lie on the page, and the catalogue has them like that. `navigation.spec.js` opens the real ones and looks at their place.
