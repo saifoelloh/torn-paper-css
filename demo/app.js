@@ -135,6 +135,17 @@ function writeList() {
   for (const tab of $('tabs').children) tab.querySelector('span').textContent = listOf(tab.id).length
 }
 
+/** The list under "Customer": everybody with an address that works. */
+function writeCustomers() {
+  const emails = new Map(invoices.filter(({ failed }) => !failed).toReversed().map(({ customer, email }) => [customer, email]))
+  const options = [...emails].sort().map(([customer, email]) => {
+    const part = copy('customer-option', { customer, email })
+    part.firstElementChild.dataset.value = email
+    return part
+  })
+  $('customers').replaceChildren(...options)
+}
+
 /** The message about the invoice that could not be sent. */
 function writeFailed() {
   const failed = invoices.find((invoice) => statusOf(invoice) === 'Not sent')
@@ -179,6 +190,7 @@ function render() {
   const focused = document.activeElement
   const focusedRow = [...$('rows').children].indexOf(focused.closest('tr'))
   writeList()
+  writeCustomers()
   writeFailed()
   writeOverdue()
   writeSums()
@@ -439,6 +451,10 @@ $('clear').addEventListener('click', () => {
   $('customer').focus()
 })
 $('new').addEventListener('input', () => keepCleared())
+$('customer').addEventListener('tp:select', ({ detail }) => {
+  $('email').value = detail
+  tell($('email'), '')
+})
 
 $('new').addEventListener('submit', (event) => {
   event.preventDefault()

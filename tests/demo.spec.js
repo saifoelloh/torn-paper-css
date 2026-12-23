@@ -20,6 +20,12 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await expect(field('Customer')).toHaveValue('Harbour Cafe')
   await page.locator('#clear').click()
 
+  await keyboard.type('mill')
+  await press('ArrowDown', 'Enter')
+  await expect(field('Customer')).toHaveValue('Mill Street Bakery')
+  await expect(field('Email')).toHaveValue('hello@millstreet.example.com')
+  await page.locator('#clear').click()
+
   await keyboard.type('Harbour Cafe')
   await expect(page.locator('#clear')).toHaveText('Clear the form') // the example cannot come back over it
   await press(next)

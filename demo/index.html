@@ -57,8 +57,13 @@
           <div class="mt-6 grid gap-5 sm:grid-cols-2">
             <div class="tp-field">
               <label class="tp-label" for="customer">Customer</label>
-              <input class="tp-input" id="customer" name="customer" value="Harbour Cafe" maxlength="80" aria-required="true" aria-describedby="customer-error" />
+              <input class="tp-input" id="customer" name="customer" value="Harbour Cafe" maxlength="80" autocomplete="off" data-tp="combobox" aria-controls="customers" aria-required="true" aria-describedby="customer-error" />
               <p class="tp-error" id="customer-error" hidden></p>
+              <div class="tp-paper tp-torn tp-popover p-[20px]" popover="manual">
+                <ul class="tp-menu" id="customers" aria-label="Customers"></ul>
+                <p class="px-[18px] py-2" data-tp="empty">This is a new customer.</p>
+                <p class="sr-only" role="status"><span data-tp="count"></span> found</p>
+              </div>
             </div>
             <div class="tp-field">
               <label class="tp-label" for="email">Email</label>
@@ -257,6 +262,10 @@
           </div>
         </td>
       </tr>
+    </template>
+
+    <template id="customer-option">
+      <li class="tp-menu-item flex-wrap gap-y-0"><span class="wrap-anywhere" data-tp="text" data-text="customer"></span> <span class="w-full text-sm wrap-anywhere" data-text="email"></span></li>
     </template>
 
     <template id="page">
