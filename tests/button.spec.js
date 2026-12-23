@@ -62,7 +62,7 @@ test('a popover made of paper stays where it is put and has no box of its own', 
 })
 
 test('an input is a scrap too, and shows its focus inside the mask', async ({ page }) => {
-  await show(page, '<input class="tp-btn" type="submit" value="Kirim">')
+  await show(page, '<input class="tp-btn" type="submit" value="Send">')
   expect(await style(page, 'input', 'backgroundImage')).toContain('image/webp')
   expect(await style(page, 'input', 'maskImage')).toContain('url(')
   await page.keyboard.press('Shift') // keyboard mode, so :focus-visible applies; Safari does not tab to buttons
@@ -71,7 +71,7 @@ test('an input is a scrap too, and shows its focus inside the mask', async ({ pa
 })
 
 test('a busy button keeps its width and colour, and is not faded even if it is also disabled', async ({ page }) => {
-  await show(page, `<style>* { transition: none !important }</style>${['', 'aria-busy="true"', 'aria-busy="true" disabled'].map((state) => `<button class="tp-btn tp-btn-primary" ${state}>Simpan</button>`).join('')}`)
+  await show(page, `<style>* { transition: none !important }</style>${['', 'aria-busy="true"', 'aria-busy="true" disabled'].map((state) => `<button class="tp-btn tp-btn-primary" ${state}>Save</button>`).join('')}`)
   const looks = await page.$$eval('.tp-btn', (buttons) =>
     buttons.map((button) => [button.offsetWidth, getComputedStyle(button).color, getComputedStyle(button).opacity, getComputedStyle(button, '::after').backgroundColor].join()),
   )
@@ -84,7 +84,7 @@ test('a busy button keeps its width and colour, and is not faded even if it is a
 })
 
 test('three sizes, and a square one for an icon', async ({ page }) => {
-  await show(page, ['tp-btn-sm', '', 'tp-btn-lg'].map((size) => `<button class="tp-btn ${size}">Simpan</button><button class="tp-btn tp-btn-icon ${size}">x</button>`).join(''))
+  await show(page, ['tp-btn-sm', '', 'tp-btn-lg'].map((size) => `<button class="tp-btn ${size}">Save</button><button class="tp-btn tp-btn-icon ${size}">x</button>`).join(''))
   const boxes = await page.$$eval('.tp-btn', (buttons) => buttons.map((button) => [button.offsetWidth, button.offsetHeight]))
   expect(boxes.map(([, height]) => height)).toEqual([44, 44, 52, 52, 60, 60])
   for (const [width, height] of [boxes[1], boxes[3], boxes[5]]) expect(width).toBe(height)
@@ -124,7 +124,7 @@ test('what the browser finds wrong is torn on, also around the input and the but
 test('chosen and busy are visible without colour, also with forced colours', async ({ page }) => {
   for (const variant of ['', 'tp-btn-primary', 'tp-btn-ghost']) {
     const states = ['', 'aria-pressed="false"', 'aria-current="false"', 'aria-pressed="true"', 'aria-current="page"', 'aria-busy="true"']
-    await show(page, states.map((state) => `<button class="tp-btn ${variant}" ${state}>Nota</button>`).join(''))
+    await show(page, states.map((state) => `<button class="tp-btn ${variant}" ${state}>Invoice</button>`).join(''))
     const looks = (pseudo, property) => page.$$eval('.tp-btn', (all, [pseudo, property]) => all.map((one) => getComputedStyle(one, pseudo)[property]), [pseudo, property])
     const drawn = await looks('::after', 'backgroundImage')
     expect(new Set(drawn.slice(0, 3)).size).toBe(1)
