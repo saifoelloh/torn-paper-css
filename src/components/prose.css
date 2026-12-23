@@ -76,16 +76,16 @@
         background-blend-mode: normal, multiply;
       }
 
-      /* from left to right in every language */
-      :where(pre, code) {
-        direction: ltr;
-        unicode-bidi: isolate;
-      }
-
       :where(code) {
         padding: 1px 6px 2px;
         font-size: 0.9em;
         box-decoration-break: clone;
+
+        /* only then, because Safari drops the padding after a line break in the code */
+        @variant rtl {
+          direction: ltr;
+          unicode-bidi: isolate;
+        }
       }
 
       :where(blockquote, pre) {
@@ -113,6 +113,7 @@
 
       :where(pre) {
         overflow-x: auto;
+        direction: ltr; /* code is, in every language */
         font-size: 0.9375rem;
       }
 
