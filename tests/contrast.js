@@ -36,10 +36,11 @@ export async function measureText(page) {
       // only what is visible: an overflowing table or carousel fades out over its last 48px
       const scroller = element.closest('.tp-table-scroll, .tp-carousel, pre')
       const end = scroller?.scrollWidth > scroller?.clientWidth ? scroller.getBoundingClientRect().right - 48 : Infinity
+      const list = element.closest('.tp-menu')?.getBoundingClientRect() // what is scrolled out below it lies on something else
       const range = document.createRange()
       range.selectNodeContents(node)
       for (const box of range.getClientRects()) {
-        if (box.right <= end) add(node.data, getComputedStyle(element), box)
+        if (box.right <= end && !(box.bottom > list?.bottom)) add(node.data, getComputedStyle(element), box)
       }
     }
     // The text of a control is not a text node. Measured from the top of its first line to the baseline.
