@@ -5,7 +5,7 @@ A design system for Tailwind CSS v4 made of crumpled, torn paper. It is only CSS
 Two rules explain every component:
 
 - **What you press is a scrap.** Buttons, badges and alerts are torn on every side and lie on top of the sheet. Pressing a button crumples it.
-- **What you fill in is a hole.** Inputs, checkboxes and open accordions are torn into the sheet, with smoother paper underneath.
+- **What you fill in is a hole.** Inputs, checkboxes and the slot of a progress bar are torn into the sheet, with smoother paper underneath.
 
 ## Install
 
@@ -63,6 +63,9 @@ States are not classes. They come from HTML, so what people see and what a scree
 | Chosen button | `aria-pressed="true"` on a toggle, `aria-current="page"` on a link, `checked` on the radio button inside a label |
 | Read-only | `readonly` |
 | Chosen row | `aria-selected="true"` on the `<tr>` |
+| Sorted column | `aria-sort="ascending"` or `"descending"` on the `<th>`, with a `<button>` directly inside |
+| Chosen day | `aria-pressed="true"` on the button, or `aria-selected="true"` on the `<td>` of a grid |
+| Today | `aria-current="date"` on the button |
 | Open accordion | `open` on the `<details>` |
 
 The order of the classes never matters, variants such as `md:` and `hover:` work, and your own utilities always win: `tp-btn px-10` has the padding you asked for.
@@ -104,9 +107,10 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-check` | For checkboxes and radio buttons. |
 | `tp-switch` | On a checkbox with `role="switch"`, inside a `tp-choice`. For what takes effect at once; in a form with a save button use `tp-check`. |
 | `tp-slider` | On `<input type="range">`. Set `--tp-value` (`0%` to `100%`) to fill the slot up to the scrap; Firefox does that by itself. |
-| `tp-badge`, `tp-alert` | Take a `tp-tone-info`, `-ok`, `-warn` or `-danger`. |
-| `tp-table` | Put it inside a `tp-paper`, and inside a `tp-table-scroll` if it can be wider than a phone. |
-| `tp-fold` | On `<details>`, with one element after the `<summary>`. |
+| `tp-badge`, `tp-alert` | Take a `tp-tone-info`, `-ok`, `-warn` or `-danger`. An alert also shows the sign of its tone. |
+| `tp-table` | Put it inside a `tp-paper`, and inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
+| `tp-table-stack` | Every row becomes a small receipt. Meant for phones: `max-sm:tp-table-stack`, with a `data-label` on every cell. |
+| `tp-fold` | On `<details>`, with one element after the `<summary>`. The same `name` on several keeps only one open. |
 | `tp-dialog`, `tp-dialog-body` | See below. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
 | `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
 | `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
@@ -119,6 +123,14 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. |
 | `tp-tooltip` | With `tp-badge`, right after the button that names it in `aria-describedby`. Closing it with Esc needs a script. Touch screens have no hover, so put nothing in it that people need. |
 | `tp-crease`, `tp-perforation` | Dividers for `<hr>`. A perforation comes before a part that can be detached, such as a total. |
+| `tp-progress` | On `<progress>`, with a label and the value in words next to it. Without `value`, holes run along it. `tp-paper-*` sets the colour. |
+| `tp-skeleton` | A blank strip where something is still loading. Set its size with utilities, and `aria-busy="true"` on the region. |
+| `tp-avatar` | Around an `<img>`, or around two letters with `role="img"` and an `aria-label`. Set the size with `size-*`. |
+| `tp-kbd` | A key, on `<kbd>`. |
+| `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. |
+| `tp-prose` | Around text from an editor. Put `tp-crumple-15` on the sheet. Components inside the text keep their own look. |
+| `tp-calendar` | On a `<table>` with a `<button>` per day. Only the look; see below. |
+| `tp-carousel` | On a list of sheets that scrolls sideways and snaps. No buttons yet: people swipe, scroll or use the arrow keys, so it needs `tabindex="0"` and an `aria-label`. |
 
 A button that is working keeps its width and colour, and holes are punched along its edge. CSS cannot stop a second press, so ignore it in your code. Prefer that to `disabled`, which takes the focus away; with both, the button still looks busy:
 
@@ -170,6 +182,48 @@ A table that scrolls on a phone. The `tabindex`, `role` and `aria-label` let peo
 <div class="tp-table-scroll" tabindex="0" role="region" aria-label="Invoices">
   <table class="tp-table min-w-140">…</table>
 </div>
+```
+
+Or a table that turns into receipts on a phone. Headings with a sort button stay, as a row of buttons. Browsers may stop announcing it as a table then; the names of the columns are still read:
+
+```html
+<table class="tp-table max-sm:tp-table-stack">
+  <thead>
+    <tr><th aria-sort="ascending"><button>Invoice</button></th><th>Amount</th></tr>
+  </thead>
+  <tbody>
+    <tr><td data-label="Invoice">INV-2041</td><td data-label="Amount">Rp1.250.000</td></tr>
+  </tbody>
+</table>
+```
+
+An alert with a title, an action and a close button. A button with an `aria-label` directly inside the alert goes to the corner; closing is up to your code:
+
+```html
+<div class="tp-alert tp-tone-warn">
+  <h3 class="font-bold">Three invoices are unpaid</h3>
+  <p>They are more than 14 days late.</p>
+  <div class="mt-3 flex flex-wrap gap-3"><button class="tp-btn tp-btn-sm">Send a reminder</button></div>
+  <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" aria-label="Close message">✕</button>
+</div>
+```
+
+A calendar, for any date script. For a period, set `data-range` to `start`, `middle` or `end` on every `<td>` of it, and `aria-pressed="true"` on every button. For one date in a form, `<input class="tp-input" type="date">` needs no script:
+
+```html
+<table class="tp-calendar" aria-labelledby="month">
+  <caption>
+    <div>
+      <span id="month">December 2026</span>
+      <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Previous month">‹</button>
+      <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Next month">›</button>
+    </div>
+  </caption>
+  <thead>…</thead>
+  <tbody>
+    <tr><td><button>22</button></td><td><button aria-current="date" aria-pressed="true">23</button></td></tr>
+  </tbody>
+</table>
 ```
 
 A dialog. The torn edge stays still while long content scrolls, and focus starts on the safe choice:
@@ -264,15 +318,15 @@ Folds make paper darker in places. `text-tp-action-ink` and `text-tp-danger-ink`
 What the library takes care of, tested in light and dark:
 
 - Text has a contrast of at least 4.5:1 (large text 3:1), measured on the folds and not only on the flat colour.
-- Buttons, fields, choices and accordions are at least 44px high.
+- Buttons, fields, choices, accordions and days are at least 44px high. On a phone of 320px a day is about 37px wide, because seven stand side by side.
 - Focus is visible on every control in Chromium, Firefox and WebKit.
 - The page does not scroll sideways at 320px, with text at 200%, or with a long email address in it.
 - With forced colours, increased contrast or print, the paper becomes plain with a simple border.
-- With reduced motion, buttons do not move and the holes of a busy button fill slowly.
+- With reduced motion, buttons and skeletons do not move and the holes of a busy button fill slowly.
 
 What is up to you:
 
-- Say the status in words. The four tones look alike without colour, so write "**Failed.** Check the address" and not only a red strip.
+- Say the status in words. The signs of the tones help, but a badge has none, so write "**Failed.** Check the address" and not only a red strip.
 - Connect hints and errors to their control with `aria-describedby`.
 - Use `readonly` for a value that people need to read, and `disabled` only for what is not available yet. Disabled fields are faded.
 - Give a button that shows only an icon an `aria-label`.

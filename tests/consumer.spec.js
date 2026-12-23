@@ -27,6 +27,7 @@ test('utilities beat modifiers, and modifiers beat bases, in any class order', a
     <div id="hex" class="tp-paper tp-paper-[#ff0000]">a</div>
     <button id="green" class="tp-btn tp-paper-[#00ff00]">a</button>
     <div class="tp-alert tp-tone-danger"><span id="badge" class="tp-badge">a</span></div>
+    <div class="tp-prose"><a id="in-text" class="tp-btn" href="#">a</a><a id="link" href="#">a</a></div>
     <select id="select" class="tp-input" aria-invalid="true"></select>
     <div dir="rtl" lang="en"><select id="rtl" class="tp-input"></select></div>`
   await page.setContent(`<style>${build(html)}</style>${html}`)
@@ -38,6 +39,8 @@ test('utilities beat modifiers, and modifiers beat bases, in any class order', a
   expect(await style(page, '#off', 'background-color', '::after')).toBe('rgb(226, 231, 230)')
   expect(await style(page, '#aria-off', 'background-color', '::after')).toBe('rgb(226, 231, 230)')
   expect(await style(page, '#badge', 'background-color')).toBe('rgb(226, 231, 230)') // not the tone of the alert
+  expect(await style(page, '#link', 'text-decoration-line')).toBe('underline')
+  expect(await style(page, '#in-text', 'text-decoration-line')).toBe('none') // tp-prose styles plain elements only
   expect(await style(page, '#hex', 'background-color', '::after')).toBe('rgb(255, 0, 0)')
   expect(await style(page, '#green', 'background-color', '::after')).toBe('rgb(0, 255, 0)')
   expect(await style(page, '#select', '--tp-arrow')).toBe(await style(page, '#rtl', '--tp-arrow')) // an invalid select keeps its arrow

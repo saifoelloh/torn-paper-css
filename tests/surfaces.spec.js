@@ -17,8 +17,9 @@ const papers = [
 ]
 
 const lines = (text) => `${`${text} `.repeat(9).slice(0, 88)}\n`.repeat(44)
+// beside the sign of an alert, not on it
 const texts = (name, colours) =>
-  ['inherit', ...colours].map((colour) => `<p style="position:absolute;inset:24px;font:16px/1.2 monospace;white-space:pre;color:${colour}">${lines(`${name} ${colour}`)}</p>`).join('')
+  ['inherit', ...colours].map((colour) => `<p style="position:absolute;inset:24px 24px 24px 80px;font:16px/1.2 monospace;white-space:pre;color:${colour}">${lines(`${name} ${colour}`)}</p>`).join('')
 const small = (where) => `<p class="tp-hint">hint ${where}</p><p class="tp-error">error ${where}</p><a class="tp-btn tp-btn-ghost" href="#">ghost ${where}</a>`
 
 // what has its own paper must not keep the ink of the paper it lies on

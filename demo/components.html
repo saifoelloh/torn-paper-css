@@ -309,6 +309,19 @@
         <div class="tp-alert tp-tone-ok"><strong>Terkirim.</strong> Salinan sudah sampai di pelanggan.</div>
         <div class="tp-alert tp-tone-warn"><strong>Perhatian.</strong> Nota ini jatuh tempo besok.</div>
         <div class="tp-alert tp-tone-danger" role="alert"><strong>Gagal dikirim.</strong> Alamat keuangan.pusat@tokosinarabadisejahtera.co.id ditolak. <a class="underline" href="#isian">Perbaiki alamat</a></div>
+        <div class="tp-alert tp-tone-warn">
+          <h3 class="font-bold">Tiga nota belum dibayar</h3>
+          <p>Jatuh temponya sudah lewat lebih dari 14 hari.</p>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <button class="tp-btn tp-btn-sm">Kirim pengingat</button>
+            <a class="tp-btn tp-btn-sm tp-btn-ghost" href="#tabel">Lihat nota</a>
+          </div>
+          <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" aria-label="Tutup pesan">✕</button>
+        </div>
+        <div class="tp-alert tp-tone-ok">
+          Pembayaran dari Toko Sinar sudah dicatat.
+          <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" aria-label="Tutup pesan">✕</button>
+        </div>
       </section>
 
       <section class="tp-paper tp-torn px-[28px] py-10">
@@ -336,9 +349,20 @@
           <summary>Apakah nota bisa diubah?</summary>
           <p>Bisa, selama belum dibayar.</p>
         </details>
+        <h3 class="tp-heading mt-6 text-lg">Satu yang terbuka</h3>
+        <details class="tp-fold" name="bantuan">
+          <summary>Siapa yang melihat nota?</summary>
+          <p>Pemilik toko dan bagian keuangan.</p>
+        </details>
+        <details class="tp-fold" name="bantuan" open>
+          <summary>Berapa lama nota disimpan?</summary>
+          <div>
+            <p>Sepuluh tahun, sesuai aturan pajak. <a class="tp-btn tp-btn-ghost tp-btn-sm" href="#isian">Baca aturannya</a></p>
+          </div>
+        </details>
       </section>
 
-      <section class="tp-paper tp-torn px-3 pt-8 pb-10 sm:px-6 lg:col-span-2">
+      <section class="tp-paper tp-torn px-3 pt-8 pb-10 sm:px-6 lg:col-span-2" id="tabel">
         <h2 class="tp-heading px-4 text-2xl">Tabel</h2>
         <div class="tp-table-scroll mt-4" tabindex="0" role="region" aria-label="Daftar nota">
           <table class="tp-table min-w-140">
@@ -352,6 +376,216 @@
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Kemajuan</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4">
+          <div>
+            <p class="flex flex-wrap justify-between"><label class="font-bold" for="upload">Mengunggah nota</label><span>12 dari 40</span></p>
+            <progress class="tp-progress mt-1" id="upload" value="12" max="40">12 dari 40</progress>
+          </div>
+          <div>
+            <p class="flex flex-wrap justify-between"><label class="font-bold" for="quota">Kuota bulan ini</label><span>90% terpakai</span></p>
+            <progress class="tp-progress tp-paper-tp-danger mt-1" id="quota" value="90" max="100">90%</progress>
+          </div>
+          <div>
+            <p class="flex flex-wrap justify-between"><label class="font-bold" for="start">Belum mulai</label><span>0%</span></p>
+            <progress class="tp-progress mt-1" id="start" value="0" max="100">0%</progress>
+          </div>
+          <div>
+            <p class="flex flex-wrap justify-between"><label class="font-bold" for="done">Selesai</label><span>100%</span></p>
+            <progress class="tp-progress mt-1" id="done" value="100" max="100">100%</progress>
+          </div>
+          <div>
+            <label class="font-bold" for="unknown">Menunggu jawaban bank</label>
+            <progress class="tp-progress mt-1" id="unknown">Menunggu</progress>
+          </div>
+        </div>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Kertas kosong</h2>
+        <p class="tp-hint mt-1">Tempat isi yang masih dimuat.</p>
+        <div class="mt-4 flex gap-4" aria-busy="true" role="region" aria-label="Pelanggan, sedang dimuat">
+          <span class="tp-skeleton size-12 flex-none"></span>
+          <div class="grid flex-1 gap-2">
+            <span class="tp-skeleton w-1/2"></span>
+            <span class="tp-skeleton"></span>
+            <span class="tp-skeleton w-4/5"></span>
+          </div>
+        </div>
+        <span class="tp-skeleton mt-4 h-36"></span>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Foto orang</h2>
+        <p class="mt-4 flex flex-wrap items-center gap-4">
+          <span class="tp-avatar"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='%237fa7a0'/><stop offset='1' stop-color='%2328504f'/></linearGradient></defs><path fill='url(%23g)' d='M0 0h60v60H0z'/><path fill='%23d8b23a' d='M8 60c0-14 10-18 22-18s22 4 22 18z'/><path fill='%23c98f63' d='M25 34h10v12c-3 4-7 4-10 0z'/><ellipse cx='30' cy='26' rx='10' ry='13' fill='%23c98f63'/><path fill='%231d1614' d='M18 28c-2-14 5-19 12-19s15 5 12 19c-2-8-5-11-12-11s-10 3-12 11z'/></svg>" alt="Ilham Baskara" /></span>
+          <span class="tp-avatar"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='%23d9a27c'/><stop offset='1' stop-color='%238d4a3a'/></linearGradient></defs><path fill='url(%23g)' d='M0 0h60v60H0z'/><path fill='%232d4d7d' d='M8 60c0-14 10-18 22-18s22 4 22 18z'/><path fill='%23a86c47' d='M25 34h10v12c-3 4-7 4-10 0z'/><ellipse cx='30' cy='26' rx='10' ry='13' fill='%23a86c47'/><path fill='%23120d0c' d='M18 28c-2-14 5-19 12-19s15 5 12 19c-2-8-5-11-12-11s-10 3-12 11z'/></svg>" alt="Rani Oktavia" /></span>
+          <span class="tp-avatar" role="img" aria-label="Toko Sinar">TS</span>
+          <span class="tp-avatar tp-tone-warn" role="img" aria-label="Dewi Lestari">DL</span>
+          <span class="tp-avatar tp-stock-pink" role="img" aria-label="Agus Wibowo">AW</span>
+        </p>
+        <p class="mt-4 flex flex-wrap items-center gap-4">
+          <span class="tp-avatar size-9 text-sm" role="img" aria-label="Toko Sinar, kecil">TS</span>
+          <span class="tp-avatar size-9"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='%237fa7a0'/><stop offset='1' stop-color='%2328504f'/></linearGradient></defs><path fill='url(%23g)' d='M0 0h60v60H0z'/><path fill='%23d8b23a' d='M8 60c0-14 10-18 22-18s22 4 22 18z'/><path fill='%23c98f63' d='M25 34h10v12c-3 4-7 4-10 0z'/><ellipse cx='30' cy='26' rx='10' ry='13' fill='%23c98f63'/><path fill='%231d1614' d='M18 28c-2-14 5-19 12-19s15 5 12 19c-2-8-5-11-12-11s-10 3-12 11z'/></svg>" alt="Ilham Baskara, kecil" /></span>
+          <span class="tp-avatar size-20 text-2xl" role="img" aria-label="Toko Sinar, besar">TS</span>
+          <span class="tp-avatar size-20"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x2='1' y2='1'><stop stop-color='%23d9a27c'/><stop offset='1' stop-color='%238d4a3a'/></linearGradient></defs><path fill='url(%23g)' d='M0 0h60v60H0z'/><path fill='%232d4d7d' d='M8 60c0-14 10-18 22-18s22 4 22 18z'/><path fill='%23a86c47' d='M25 34h10v12c-3 4-7 4-10 0z'/><ellipse cx='30' cy='26' rx='10' ry='13' fill='%23a86c47'/><path fill='%23120d0c' d='M18 28c-2-14 5-19 12-19s15 5 12 19c-2-8-5-11-12-11s-10 3-12 11z'/></svg>" alt="Rani Oktavia, besar" /></span>
+        </p>
+        <h3 class="tp-heading mt-6 text-lg">Tuts</h3>
+        <p class="mt-2">Tekan <kbd class="tp-kbd">Ctrl</kbd> <kbd class="tp-kbd">K</kbd> untuk mencari nota, <kbd class="tp-kbd">Esc</kbd> untuk menutup.</p>
+      </section>
+
+      <section class="tp-paper tp-torn px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Daftar</h2>
+        <ul class="tp-list mt-2">
+          <li>Beras Rojolele, 25 kg</li>
+          <li class="flex items-center gap-3"><span class="tp-avatar size-9 text-sm" aria-hidden="true">TS</span> Toko Sinar</li>
+          <li>Gula pasir, 10 kg</li>
+        </ul>
+        <ol class="tp-list mt-6" start="9">
+          <li>Isi alamat pelanggan.</li>
+          <li>Periksa jumlahnya, lalu kirim nota ke alamat email yang tercatat.</li>
+        </ol>
+        <dl class="tp-list mt-6">
+          <div><dt>Subtotal</dt><dd>Rp1.070.000</dd></div>
+          <div><dt>Ongkos kirim</dt><dd>Rp180.000</dd></div>
+          <div><dt>Dikirim ke</dt><dd>Jalan Kebon Jeruk Raya 27, Jakarta Barat</dd></div>
+        </dl>
+      </section>
+
+      <section class="tp-paper tp-torn px-[20px] pt-8 pb-10 sm:px-6 lg:col-span-2">
+        <h2 class="tp-heading px-2 text-2xl">Tabel rapat, diurutkan, jadi nota kecil di ponsel</h2>
+        <table class="tp-table tp-table-sm max-sm:tp-table-stack mt-4">
+          <caption class="sr-only">Nota bulan Desember</caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="descending"><button>Nota</button></th>
+              <th scope="col"><button>Pelanggan</button></th>
+              <th scope="col">Status</th>
+              <th scope="col" class="text-end" aria-sort="none"><button class="justify-end">Jumlah</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="Nota">INV-2043</td><td data-label="Pelanggan">Rani Oktavia</td><td data-label="Status"><span class="tp-badge tp-tone-danger">Gagal</span></td><td data-label="Jumlah" class="text-end">Rp3.915.500</td></tr>
+            <tr aria-selected="true"><td data-label="Nota">INV-2042</td><td data-label="Pelanggan">Toko Sinar Abadi Sejahtera Bersama</td><td data-label="Status"><span class="tp-badge tp-tone-warn">Menunggu</span></td><td data-label="Jumlah" class="text-end">Rp480.000</td></tr>
+            <tr><td data-label="Nota">INV-2041</td><td data-label="Pelanggan">Ilham Baskara</td><td data-label="Status"><span class="tp-badge tp-tone-ok">Lunas</span></td><td data-label="Jumlah" class="text-end">Rp1.250.000</td></tr>
+          </tbody>
+        </table>
+        <h3 class="tp-heading mt-8 px-2 text-lg">Belum ada isinya</h3>
+        <table class="tp-table max-sm:tp-table-stack mt-2">
+          <caption class="sr-only">Nota yang gagal</caption>
+          <thead>
+            <tr><th scope="col">Nota</th><th scope="col">Pelanggan</th><th scope="col">Jumlah</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tp-table-empty" colspan="3">
+                <p>Tidak ada nota yang gagal.</p>
+                <button class="tp-btn tp-btn-sm mt-3">Buat nota</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="tp-paper tp-torn tp-crumple-15 px-[28px] py-10">
+        <h2 class="tp-heading text-2xl">Tulisan</h2>
+        <div class="tp-prose mt-4">
+          <p>Nota adalah bukti bahwa barang sudah diserahkan. Baca juga <a href="#isian">cara mengisi nota</a> sebelum mulai.</p>
+          <h3>Yang harus ada</h3>
+          <ul>
+            <li>Nama dan alamat pelanggan</li>
+            <li>
+              Barang, dengan
+              <ul>
+                <li>jumlahnya</li>
+                <li>harga satuannya</li>
+              </ul>
+            </li>
+          </ul>
+          <blockquote><p>Nota yang rapi dibayar lebih cepat.</p></blockquote>
+          <h3>Menomori nota</h3>
+          <ol>
+            <li>Mulai dengan <code>INV-</code>, lalu empat angka.</li>
+            <li>Jangan pakai nomor yang sama dua kali.</li>
+          </ol>
+          <pre tabindex="0" role="region" aria-label="Contoh perintah"><code>nota buat --pelanggan PLG-0118 --jumlah 1250000 --tempo 14 --kirim</code></pre>
+          <hr />
+          <p>Tombol di dalam tulisan tetap tombol: <a class="tp-btn tp-btn-sm" href="#isian">Buat nota</a></p>
+        </div>
+      </section>
+
+      <section class="tp-paper tp-torn px-[12px] py-10 sm:px-[28px]">
+        <h2 class="tp-heading px-2 text-2xl">Kalender</h2>
+        <div class="mt-4 grid grid-cols-1 gap-8">
+          <table class="tp-calendar" aria-labelledby="month">
+            <caption>
+              <div>
+              <span id="month">Desember 2026</span>
+              <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Bulan sebelumnya">‹</button>
+              <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Bulan berikutnya">›</button>
+              </div>
+            </caption>
+            <thead>
+              <tr><th scope="col"><abbr class="no-underline" title="Senin">Sen</abbr></th><th scope="col"><abbr class="no-underline" title="Selasa">Sel</abbr></th><th scope="col"><abbr class="no-underline" title="Rabu">Rab</abbr></th><th scope="col"><abbr class="no-underline" title="Kamis">Kam</abbr></th><th scope="col"><abbr class="no-underline" title="Jumat">Jum</abbr></th><th scope="col"><abbr class="no-underline" title="Sabtu">Sab</abbr></th><th scope="col"><abbr class="no-underline" title="Minggu">Min</abbr></th></tr>
+            </thead>
+            <tbody>
+            <tr><td></td><td><button>1</button></td><td><button>2</button></td><td><button>3</button></td><td><button>4</button></td><td><button>5</button></td><td><button disabled>6</button></td></tr>
+            <tr><td><button>7</button></td><td><button>8</button></td><td><button>9</button></td><td><button>10</button></td><td><button>11</button></td><td><button>12</button></td><td><button disabled>13</button></td></tr>
+            <tr><td><button>14</button></td><td><button>15</button></td><td><button aria-pressed="true">16</button></td><td><button>17</button></td><td><button>18</button></td><td><button>19</button></td><td><button disabled>20</button></td></tr>
+            <tr><td><button>21</button></td><td><button>22</button></td><td><button aria-current="date">23</button></td><td><button>24</button></td><td><button disabled>25</button></td><td><button>26</button></td><td><button disabled>27</button></td></tr>
+            <tr><td><button>28</button></td><td><button>29</button></td><td><button>30</button></td><td><button>31</button></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <table class="tp-calendar" aria-labelledby="range">
+            <caption>
+              <div>
+              <span id="range">Desember 2026, dari 9 sampai 17</span>
+              <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Bulan sebelumnya">‹</button>
+              <button class="tp-btn tp-btn-sm tp-btn-icon" aria-label="Bulan berikutnya">›</button>
+              </div>
+            </caption>
+            <thead>
+              <tr><th scope="col"><abbr class="no-underline" title="Senin">Sen</abbr></th><th scope="col"><abbr class="no-underline" title="Selasa">Sel</abbr></th><th scope="col"><abbr class="no-underline" title="Rabu">Rab</abbr></th><th scope="col"><abbr class="no-underline" title="Kamis">Kam</abbr></th><th scope="col"><abbr class="no-underline" title="Jumat">Jum</abbr></th><th scope="col"><abbr class="no-underline" title="Sabtu">Sab</abbr></th><th scope="col"><abbr class="no-underline" title="Minggu">Min</abbr></th></tr>
+            </thead>
+            <tbody>
+            <tr><td><button>7</button></td><td><button>8</button></td><td data-range="start"><button aria-pressed="true">9</button></td><td data-range="middle"><button aria-pressed="true">10</button></td><td data-range="middle"><button aria-pressed="true">11</button></td><td data-range="middle"><button aria-pressed="true">12</button></td><td data-range="middle"><button aria-pressed="true" disabled>13</button></td></tr>
+            <tr><td data-range="middle"><button aria-pressed="true">14</button></td><td data-range="middle"><button aria-pressed="true">15</button></td><td data-range="middle"><button aria-pressed="true">16</button></td><td data-range="end"><button aria-pressed="true">17</button></td><td><button>18</button></td><td><button>19</button></td><td><button disabled>20</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="tp-paper tp-torn px-[20px] py-10 lg:col-span-2">
+        <h2 class="tp-heading text-2xl">Lembar bergeser</h2>
+        <ul class="tp-carousel mt-4" tabindex="0" aria-label="Paket langganan">
+          <li class="tp-paper tp-torn  p-[28px]">
+            <h3 class="tp-heading text-xl">Warung</h3>
+            <p class="mt-2">Sampai 50 nota sebulan, untuk satu orang.</p>
+            <button class="tp-btn tp-btn-sm mt-4">Pilih Warung</button>
+          </li>
+          <li class="tp-paper tp-torn tp-stock-yellow p-[28px]">
+            <h3 class="tp-heading text-xl">Toko</h3>
+            <p class="mt-2">Sampai 500 nota sebulan, untuk lima orang.</p>
+            <button class="tp-btn tp-btn-sm mt-4">Pilih Toko</button>
+          </li>
+          <li class="tp-paper tp-torn  p-[28px]">
+            <h3 class="tp-heading text-xl">Gudang</h3>
+            <p class="mt-2">Nota tanpa batas, dengan stok barang.</p>
+            <button class="tp-btn tp-btn-sm mt-4">Pilih Gudang</button>
+          </li>
+          <li class="tp-paper tp-torn  p-[28px]">
+            <h3 class="tp-heading text-xl">Cabang</h3>
+            <p class="mt-2">Beberapa toko dalam satu laporan.</p>
+            <button class="tp-btn tp-btn-sm mt-4">Pilih Cabang</button>
+          </li>
+          <li class="tp-paper tp-torn tp-stock-blue p-[28px]">
+            <h3 class="tp-heading text-xl">Pabrik</h3>
+            <p class="mt-2">Dengan pengiriman dan surat jalan.</p>
+            <button class="tp-btn tp-btn-sm mt-4">Pilih Pabrik</button>
+          </li>
+        </ul>
       </section>
 
       <section class="grid grid-cols-1 gap-10 lg:col-span-2 lg:grid-cols-3" aria-label="Kertas berwarna">

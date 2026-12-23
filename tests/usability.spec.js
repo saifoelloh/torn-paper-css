@@ -17,8 +17,8 @@ test('nothing widens the page: text at 200%, or a word that cannot be broken', a
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto(catalogue)
   await page.evaluate(() => {
-    for (const element of document.querySelectorAll('h2, summary, legend, .tp-alert, .tp-badge, .tp-label, .tp-hint, .tp-error, .tp-fold > p'))
-      if (!element.closest('table')) element.append(' keuangan.pusat@tokosinarabadisejahterabersama.co.id')
+    for (const element of document.querySelectorAll('h2, summary, legend, .tp-alert, .tp-badge, .tp-label, .tp-hint, .tp-error, .tp-fold > p, .tp-list > li:not(.flex), dd, .tp-prose > p, blockquote, caption span, .tp-table-empty > p'))
+      if (!element.closest('td:not(.tp-table-empty), th')) element.append(' keuangan.pusat@tokosinarabadisejahterabersama.co.id')
   })
   expect(await overflow(page), 'long words at 320px').toBe(0)
 })
@@ -66,6 +66,12 @@ test('states do not depend on colour alone', async ({ page }) => {
   expect(await style('#select', 'appearance')).toBe('auto') // the browser draws an arrow that stays visible
 })
 
+test('what lies under a chosen row is painted once, not per cell', async ({ page }) => {
+  await page.goto(catalogue) // per cell it shows seams at 125 to 175%, too faint for the test below
+  const [row, strip] = await page.$eval('tr[aria-selected]', (row) => [row.offsetWidth, parseFloat(getComputedStyle(row.cells[0], '::after').width)])
+  expect(strip).toBeCloseTo(row, -0.5)
+})
+
 for (const scale of [1.25, 1.5, 1.75]) {
   for (const theme of ['light', 'dark']) {
     test(`no straight line runs across the paper at a screen scale of ${scale * 100}%, ${theme}`, async ({ browser, baseURL }) => {
@@ -73,11 +79,10 @@ for (const scale of [1.25, 1.5, 1.75]) {
       for (const path of ['/demo/', walk.catalogue]) {
         await page.goto(`${path}?theme=${theme}`)
         await page.evaluate(() => document.fonts.ready)
-        // Straight on purpose: text, underlines, creases and dividers. The colour of a chosen row shows a seam between
-        // its cells at these scales; that has another cause, in table.css.
+        // Straight on purpose: text, underlines, creases and dividers.
         await page.addStyleTag({
           content: `*, ::placeholder { box-shadow: none !important; -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important }
-            hr { visibility: hidden } tr[aria-selected] { background-color: transparent !important }`,
+            hr { visibility: hidden }`,
         })
         const image = await picture(page, { scale })
         expect.soft(await page.evaluate(straightLines, { image, scale }), path).toEqual([])

@@ -45,7 +45,9 @@ At fractional screen scales thin straight lines ran across the paper, in Chrome 
 - The outer rim of every strip is empty, at least one screen pixel wide at 125% for the sizes we use. The contour of a hole used to run along that rim as well; now it only follows the tear.
 - The rim has to be cut off, because the paper is not torn there. A `clip-path` alone left a line at the outside: Chrome rounds the images to whole pixels, but not the clip. So the solid layer of the mask ends early too (`--tp-image-solid`, and `--tp-rim` for sheets), and is rounded together with the strips.
 
-`usability.spec.js` looks for straight lines on both demo pages at the three scales. One is left out: a chosen table row shows a seam between its cells, because browsers paint the colour of a row per cell.
+- Browsers paint the background of a table row per cell, which showed a seam between the cells of a chosen row. The first cell now paints one strip under the whole row.
+
+`usability.spec.js` looks for straight lines on both demo pages at the three scales.
 
 ## Tests walk through the catalogue
 
@@ -118,6 +120,14 @@ A ring looks like any other website, and a crumpling ball needs room that a smal
 ## Chosen is a folded corner
 
 A second colour would mean something else on every paper and nothing without colour. A chosen button stays pressed flat, and a corner is folded over, as one marks a page. A ghost button has no corner to fold, so the chosen one gets a scrap.
+
+## Only what you fill in is a hole
+
+Three things looked like a field although nobody fills them in. In dark mode the table head had the colour of a field, so it now has the colour of a scrap. An open accordion was a hole; it is now a flap that hangs on the crease under the question. A skeleton in tray paper read as an empty field in dark mode, so its paper is lighter than the sheet.
+
+## The sign of an alert is torn out of it
+
+Both pseudo-elements of an alert are in use, for the shadow and the paper. So the sign is cut out of the paper by the mask, and dark paper lies behind the cut. It needs no extra element, and has the colour of the text in both modes.
 
 ## Buttons on bright paper stay white
 
