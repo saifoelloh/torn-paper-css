@@ -348,12 +348,12 @@
           </div>
         </section>
 
-        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="codes">
+        <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:px-10" id="codes">
           <div>
             <h2 class="tp-heading text-2xl">One-time code</h2>
-            <p class="tp-prose mt-2">A code from an SMS, in one input, so that pasting and the suggestion of the phone work. For another length change both <code>maxlength</code> and <code>--tp-length</code>.</p>
+            <p class="tp-prose mt-2">A code from an SMS, in one input, so that pasting and the suggestion of the phone work. For another length change both <code>maxlength</code> and <code>--tp-length</code>. The cells get smaller on a phone, but not in a narrow column: there six digits need 295px.</p>
           </div>
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
             <div class="grid grid-cols-1 gap-5" data-example="Codes">
               <div class="tp-field">
                 <label class="tp-label" for="code">Code from the SMS, 6 digits</label>

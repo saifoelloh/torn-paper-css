@@ -127,7 +127,7 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | `tp-input` | On `<input>`, `<textarea>` or `<select>`. |
 | `tp-input-sm`, `tp-input-lg` | As high as `tp-btn-sm` and `tp-btn-lg`. |
 | `tp-input-group` | With `tp-input`, on a `<div>` around one `<input>`, a `<span>` with the unit, and a `tp-btn-sm` at the end. |
-| `tp-otp` | With `tp-input`: a code from an SMS, in one input. `--tp-length` is the number of cells, 6 by default; keep `maxlength` the same. |
+| `tp-otp` | With `tp-input`: a code from an SMS, in one input. `--tp-length` is the number of cells, 6 by default; keep `maxlength` the same. The cells get smaller on a phone, but not in a narrow column: there six digits need 295px. |
 | `tp-choice` | The `<label>` around a `tp-check` or `tp-switch` and its text. Makes the whole row 44px high and clickable. |
 | `tp-check` | On a checkbox or a radio button. |
 | `tp-switch` | On a checkbox with `role="switch"`. For what takes effect at once; in a form with a save button use `tp-check`. |
