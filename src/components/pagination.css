@@ -1,0 +1,29 @@
+/* Small scraps in a row. The tp-btn inside does the rest: the current page is pressed flat with a folded corner. */
+@utility tp-pagination {
+  @layer tp.base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+  }
+
+  @layer tp {
+    > li > * {
+      --tp-height: var(--tp-control-height-sm);
+      --tp-pad: 14px;
+      --tp-depth: 12px;
+      min-width: var(--tp-height);
+      padding-block: 8px;
+    }
+
+    /* every button is the first in its <li>, so it cannot see that its neighbour is torn alike */
+    > li:nth-child(even) > * {
+      --tp-shift: 137px;
+    }
+
+    > li:nth-child(3n) > * {
+      --tp-shift: 71px;
+    }
+  }
+}
