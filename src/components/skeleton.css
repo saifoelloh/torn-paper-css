@@ -1,0 +1,56 @@
+/* Here comes something: a blank strip of paper without ink, whose folds get slowly stronger and weaker. */
+@utility tp-skeleton {
+  @layer tp.base {
+    --tp-paper: color-mix(in srgb, var(--tp-color-line) 14%, var(--tp-color-sheet));
+
+    display: block;
+    min-height: 1.5rem;
+    background-color: var(--tp-paper);
+    background-image:
+      var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-paper) var(--tp-veil), transparent) 0 0), var(--tp-image-crumple);
+    background-repeat: var(--tp-edge-repeat), repeat, repeat;
+    background-position: 0 0, 0 100%, 0 40px, 100% 40px, 0 0, 0 0;
+    background-size: auto 12px, auto 12px, 12px auto, 12px auto, auto, 260px;
+    background-blend-mode: normal, normal, normal, normal, normal, multiply;
+    mask-image: var(--tp-scrap-mask);
+    mask-repeat: repeat, var(--tp-edge-repeat);
+    mask-position: 0 0, 0 0, 0 100%, 0 40px, 100% 40px;
+    mask-size: auto, auto 12px, auto 12px, 12px auto, 12px auto;
+    mask-composite: subtract, add, add, add;
+    clip-path: inset(1px);
+
+    /* no two strips are folded alike */
+    &:nth-child(even) {
+      background-position: 0 0, 0 100%, 0 40px, 100% 40px, 0 0, 137px 71px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: tp-refold 1.4s steps(10) infinite alternate; /* in steps, because every one of them paints the paper again */
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      border: 1px dashed;
+      background-image: none;
+      mask-image: none;
+      clip-path: none;
+      animation: none;
+    }
+  }
+}
+
+/* How much of the folds is covered. */
+@property --tp-veil {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 45%;
+}
+
+@keyframes tp-refold {
+  from {
+    --tp-veil: 90%;
+  }
+
+  to {
+    --tp-veil: 0%;
+  }
+}
