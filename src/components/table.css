@@ -192,7 +192,7 @@
 @utility tp-table-sm {
   @layer tp {
     --tp-cell: 6px 18px;
-    --tp-cell-head: 11px;
+    --tp-cell-head: 10px 13px; /* the torn edge below is the thicker one */
     font-size: 0.9375rem;
   }
 }
