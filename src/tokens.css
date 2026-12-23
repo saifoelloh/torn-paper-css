@@ -25,8 +25,6 @@
     --tp-color-ok-tint: #d3eacb;
     --tp-color-warn-tint: #ffeda6;
     --tp-color-danger-tint: #fbd8ce;
-    --tp-color-error: #a3260c; /* the paper under a wrong answer, in both modes */
-    --tp-color-on-error: #ffffff;
     --tp-color-head: #1a2036;
     --tp-color-on-head: #ffffff;
     --tp-crease-light: 0.7;
@@ -58,7 +56,10 @@
     @media (prefers-reduced-motion: reduce) {
       --tp-punch: tp-punch 8s steps(16) infinite;
     }
-    --tp-image-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M0 5C8 1 13 1 20 4.5S33 7.5 41 4 55 1 62 4.5 74 7.5 82 4 97 .5 103 4s11 3 17 1' fill='none' stroke='%239a220a' stroke-width='2'/%3E%3C/svg%3E");
+    /* the hole of a wrong answer, torn on down to red paper */
+    --tp-torn-edge: var(--tp-image-torn-edge);
+    --tp-torn-check: var(--tp-image-torn-check);
+    --tp-torn-radio: var(--tp-image-torn-radio);
 
     /*
      * Small torn edges, in the order top, bottom, left, right, cut out of a solid. The solid ends 1.6px early, because
@@ -105,7 +106,9 @@
           --tp-color-on-action: #1a2036;
           --tp-color-on-danger: #1a2036;
         }
-        --tp-image-scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M0 5C8 1 13 1 20 4.5S33 7.5 41 4 55 1 62 4.5 74 7.5 82 4 97 .5 103 4s11 3 17 1' fill='none' stroke='%23ffaa96' stroke-width='2'/%3E%3C/svg%3E");
+        --tp-torn-edge: var(--tp-image-torn-edge-dark);
+        --tp-torn-check: var(--tp-image-torn-check-dark);
+        --tp-torn-radio: var(--tp-image-torn-radio-dark);
       }
     }
 

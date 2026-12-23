@@ -69,6 +69,7 @@
       --tp-muted: var(--tp-color-muted);
       --tp-scrap: var(--tp-color-scrap);
       --tp-scrap-ink: var(--tp-color-ink);
+      --tp-error: var(--tp-color-danger-ink);
       --tp-bar-side: 0;
 
       color: var(--tp-color-ink);

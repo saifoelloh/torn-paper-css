@@ -74,6 +74,15 @@
             <label class="tp-choice"><input class="tp-check" type="radio" name="due" disabled /> 60 hari</label>
           </div>
         </fieldset>
+        <fieldset class="tp-field mt-4">
+          <legend class="tp-label">Cara kirim</legend>
+          <div class="flex flex-wrap gap-x-6">
+            <label class="tp-choice"><input class="tp-check" type="radio" name="send" aria-invalid="true" aria-describedby="send-error" /> Diantar</label>
+            <label class="tp-choice"><input class="tp-check" type="radio" name="send" checked aria-invalid="true" aria-describedby="send-error" /> Diambil</label>
+            <label class="tp-choice"><input class="tp-check" type="checkbox" checked aria-invalid="true" aria-describedby="send-error" /> Dengan asuransi</label>
+          </div>
+          <p class="tp-error" id="send-error">Asuransi hanya untuk nota yang diantar.</p>
+        </fieldset>
       </section>
 
       <section class="tp-paper tp-torn px-[28px] py-10 lg:col-span-2" id="isian">
@@ -99,6 +108,27 @@
               <option>Pilih metode</option>
             </select>
             <p class="tp-error" id="invalid-select-error">Pilih salah satu.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="invalid-note">Alasan salah</label>
+            <textarea class="tp-input" id="invalid-note" rows="2" aria-invalid="true" aria-describedby="invalid-note-hint invalid-note-error">Batal</textarea>
+            <p class="tp-hint" id="invalid-note-hint">Dibaca oleh bagian keuangan.</p>
+            <p class="tp-error" id="invalid-note-error">Tulis paling sedikit 10 huruf.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="invalid-file">Berkas salah</label>
+            <input class="tp-input" id="invalid-file" type="file" aria-invalid="true" aria-describedby="invalid-file-error" />
+            <p class="tp-error" id="invalid-file-error">Pilih foto nota, paling besar 5 MB.</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="warned">Perlu dicek</label>
+            <input class="tp-input" id="warned" value="ilham@gmial.com" aria-describedby="warned-text" />
+            <p class="tp-warning" id="warned-text">Mungkin maksudnya gmail.com?</p>
+          </div>
+          <div class="tp-field">
+            <label class="tp-label" for="accepted">Diterima</label>
+            <input class="tp-input" id="accepted" value="HEMAT10" aria-describedby="accepted-text" />
+            <p class="tp-success" id="accepted-text">Kode dipakai, potongan Rp10.000.</p>
           </div>
           <div class="tp-field">
             <label class="tp-label" for="readonly">Hanya baca</label>

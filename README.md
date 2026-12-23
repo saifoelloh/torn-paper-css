@@ -94,6 +94,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-btn-icon` | A square button for one icon, in every size. Give it an `aria-label`. |
 | `tp-spinner` | Something is being worked on. Grows with the font size. |
 | `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
+| `tp-error`, `tp-warning`, `tp-success` | What is wrong, what to look at again, what was accepted. In words; each has its own torn sign. |
 | `tp-input` | For `<input>`, `<textarea>` and `<select>`. |
 | `tp-choice` | The `<label>` around a `tp-check` and its text. Makes the whole row 44px high and clickable. |
 | `tp-check` | For checkboxes and radio buttons. |
@@ -110,7 +111,7 @@ A button that is working keeps its width and colour, and holes are punched along
 <p role="status"><span class="tp-spinner"></span> Loading invoices</p>
 ```
 
-A field with an error. Put `tp-error` directly after the control, so that the tear continues from it:
+A field with an error. `aria-invalid` tears the lower edge of the control on, down to red paper; for a checkbox or radio button the edge all round. The message can stand before or after the hint:
 
 ```html
 <div class="tp-field">
@@ -163,7 +164,7 @@ The rest follows from it, in light and dark mode. Set one of these yourself if y
 | `--tp-color-action-ink` | Links, ghost buttons, focus rings | the same colour, darker or lighter until it is readable on a sheet |
 | `--tp-color-action-tint` | The selected row | a pale version, in dark mode a deep one |
 
-`--tp-color-danger` works the same way, with `--tp-color-on-danger` and `--tp-color-danger-ink`. `--tp-control-height` and `--tp-control-pad`, each also with `-sm` and `-lg`, set the size of buttons.
+`--tp-color-danger` works the same way, with `--tp-color-on-danger` and `--tp-color-danger-ink`. Only the thin red layer in a wrong field does not follow, because it is an image: replace `--tp-torn-edge`, `--tp-torn-check` and `--tp-torn-radio` with your own. `--tp-control-height` and `--tp-control-pad`, each also with `-sm` and `-lg`, set the size of buttons.
 
 This needs Chrome 119, Firefox 128 or Safari 18. In older versions the default colours are right, but with your own `action` you also have to set `on-action` and `action-ink`, per mode.
 

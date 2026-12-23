@@ -5,14 +5,11 @@
 @utility tp-input {
   @layer tp.base {
     --tp-paper: var(--tp-color-field);
-    --tp-mark: var(--tp-none); /* red pen */
     --tp-arrow: var(--tp-none); /* of a select */
-    --tp-start: left;
     --tp-end: right;
     --tp-shift: 0px;
+    --tp-band: 0px; /* blue behind the red tear, under focus */
 
-    position: relative;
-    z-index: 1; /* above the error that is torn open below it */
     width: 100%;
     min-width: 0;
     min-height: 3.25rem;
@@ -25,16 +22,16 @@
     border-radius: 0;
     background-color: var(--tp-paper);
     background-image:
-      var(--tp-hole-lips), var(--tp-mark), var(--tp-arrow),
+      var(--tp-hole-lips), var(--tp-arrow),
       linear-gradient(rgb(var(--tp-shadow) / 0.42), rgb(var(--tp-shadow) / 0) 18px),
       linear-gradient(90deg, rgb(var(--tp-shadow) / 0.2), rgb(var(--tp-shadow) / 0) 14px),
-      linear-gradient(color-mix(in srgb, var(--tp-paper) 84%, transparent) 0 0),
+      linear-gradient(0deg, var(--tp-color-action-ink) var(--tp-band), color-mix(in srgb, var(--tp-paper) 84%, transparent) 0),
       var(--tp-image-crumple);
-    background-repeat: var(--tp-edge-repeat), no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+    background-repeat: var(--tp-edge-repeat), no-repeat, no-repeat, no-repeat, repeat, repeat;
     background-position:
       var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift),
-      var(--tp-start) 20px bottom 13px, var(--tp-end) 16px center, 0 0, 0 0, 0 0, 0 0;
-    background-blend-mode: normal, normal, normal, normal, normal, normal, normal, normal, normal, multiply;
+      var(--tp-end) 16px center, 0 0, 0 0, 0 0, 0 0;
+    background-blend-mode: normal, normal, normal, normal, normal, normal, normal, normal, multiply;
     mask-image: var(--tp-scrap-mask);
     mask-repeat: repeat, var(--tp-edge-repeat);
     mask-position: 0 0, var(--tp-shift) 0, var(--tp-shift) 100%, 0 var(--tp-shift), 100% var(--tp-shift);
@@ -42,7 +39,6 @@
     clip-path: inset(1.5px);
 
     @variant rtl {
-      --tp-start: right;
       --tp-end: left;
     }
 
@@ -57,12 +53,19 @@
 
     &:focus-visible {
       outline: 3px solid transparent; /* forced colours turn this into a real outline and drop the shadow */
-      box-shadow: inset 0 0 0 11px var(--tp-color-action);
+      box-shadow: inset 0 0 0 11px var(--tp-color-action-ink);
       --tp-hole-lips: var(--tp-none), var(--tp-none), var(--tp-none), var(--tp-none); /* or the rim shows past the frame */
     }
 
+    /* The hole has torn on along its lower edge, down to red paper; under focus it stays in front of the frame. */
     &:is([aria-invalid="true"], :user-invalid) {
-      --tp-mark: var(--tp-image-scribble);
+      --tp-hole-lips: var(--tp-image-hole-t), var(--tp-torn-edge), var(--tp-image-hole-l), var(--tp-image-hole-r);
+
+      &:focus-visible {
+        --tp-hole-lips: var(--tp-none), var(--tp-torn-edge), var(--tp-none), var(--tp-none);
+        --tp-band: 14px;
+        box-shadow: inset 11px 0 var(--tp-color-action-ink), inset -11px 0 var(--tp-color-action-ink), inset 0 11px var(--tp-color-action-ink);
+      }
     }
 
     &:disabled {
@@ -81,7 +84,7 @@
       clip-path: none;
 
       &:focus-visible {
-        outline: 3px solid var(--tp-focus, var(--tp-color-action));
+        outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
         outline-offset: 3px;
         box-shadow: none;
       }
@@ -119,11 +122,25 @@
 
     @media (forced-colors: active), (prefers-contrast: more), print {
       border: 2px solid;
-      background-image: var(--tp-mark), var(--tp-arrow);
+      background-image: var(--tp-arrow);
       background-repeat: no-repeat;
-      background-position: var(--tp-start) 20px bottom 13px, var(--tp-end) 16px center;
+      background-position: var(--tp-end) 16px center;
       mask-image: none;
       clip-path: none;
+
+      /* the same place, as a plain thick line; the padding gives back what it takes, so the text stays */
+      &:is([aria-invalid="true"], :user-invalid) {
+        padding-block-end: 8px;
+        border-block-end: 6px solid var(--tp-color-danger-ink);
+
+        &[type="file"] {
+          padding-block-end: 4px;
+        }
+
+        &:focus-visible {
+          box-shadow: inset 0 0 0 11px var(--tp-color-action-ink);
+        }
+      }
 
       &::file-selector-button {
         border: 1px solid;
@@ -135,6 +152,10 @@
 
     /* the arrow is an image that forced colours cannot recolour, so the browser draws its own */
     @media (forced-colors: active) {
+      &:is([aria-invalid="true"], :user-invalid) {
+        border-color: currentColor; /* Firefox would draw the thick line in grey */
+      }
+
       &:is(select):not([multiple], [size]) {
         --tp-arrow: var(--tp-none);
         appearance: auto;

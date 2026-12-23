@@ -10,6 +10,7 @@
   @layer tp.base {
     --tp-crumple: var(--tp-crumple-ground);
     --tp-link: var(--tp-color-ink); /* the ground is too dark in its folds for coloured text */
+    --tp-error: var(--tp-color-ink);
     color: var(--tp-color-ink);
     color-scheme: var(--tp-color-scheme);
     font-family: var(--tp-font-body);
@@ -39,6 +40,7 @@
     --tp-muted: var(--tp-color-muted);
     --tp-scrap: var(--tp-color-scrap);
     --tp-scrap-ink: var(--tp-color-ink);
+    --tp-error: var(--tp-color-danger-ink);
     --tp-crumple: var(--tp-crumple-sheet);
     --tp-depth: 18px;
     --tp-rim: calc(var(--tp-depth) * 0.08);
@@ -248,6 +250,7 @@
     --tp-muted: #fff;
     --tp-scrap: #fff;
     --tp-scrap-ink: #1a2036;
+    --tp-error: #fff;
     --tp-crumple: 70%;
   }
 }
@@ -261,6 +264,7 @@
     --tp-muted: #fff;
     --tp-scrap: #fff;
     --tp-scrap-ink: #1a2036;
+    --tp-error: #fff;
     --tp-crumple: 70%;
   }
 }
@@ -274,6 +278,7 @@
     --tp-muted: #1a2036;
     --tp-scrap: #fff;
     --tp-scrap-ink: #1a2036;
+    --tp-error: #1a2036;
     --tp-crumple: 45%;
   }
 }

@@ -52,10 +52,12 @@ test('a wide table fades at the far side, and shows its last column once you get
 
 test('states do not depend on colour alone', async ({ page }) => {
   await page.goto(catalogue)
-  const style = (selector, property) => page.$eval(selector, (element, property) => getComputedStyle(element)[property], property)
+  const style = (selector, property) => page.$eval(selector, (element, property) => getComputedStyle(element).getPropertyValue(property) || getComputedStyle(element)[property], property)
   expect(await style('#readonly', 'maskImage')).toBe('none') // printed text, not a hole to fill in
-  expect(await style('.tp-check[aria-invalid]', 'boxShadow')).toContain('5px')
+  expect(await style('.tp-check[aria-invalid]', '--tp-rim')).not.toBe(await style('.tp-check:not([aria-invalid])', '--tp-rim')) // torn wider
   await page.emulateMedia({ forcedColors: 'active' })
+  expect(await style('.tp-check[aria-invalid]', 'outlineStyle')).toBe('double')
+  expect(await style('.tp-input[aria-invalid]', 'borderBottomWidth')).toBe('6px')
   expect(await style('#select', 'appearance')).toBe('auto') // the browser draws an arrow that stays visible
 })
 

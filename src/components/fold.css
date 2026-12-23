@@ -57,6 +57,7 @@
       --tp-muted: var(--tp-color-muted);
       --tp-scrap: var(--tp-color-scrap);
       --tp-scrap-ink: var(--tp-color-ink);
+      --tp-error: var(--tp-color-danger-ink);
 
       margin-bottom: 0.75rem;
       padding: 22px;

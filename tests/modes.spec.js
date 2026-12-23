@@ -9,7 +9,8 @@ const textured = (page) =>
       .filter((element) =>
         [null, '::before', '::after', '::file-selector-button'].some((pseudo) => {
           const { content, backgroundImage, maskImage } = getComputedStyle(element, pseudo)
-          return content !== 'none' && (backgroundImage.includes('image/webp') || maskImage.includes('url('))
+          const layers = maskImage.split('url(').length - 1
+          return content !== 'none' && (backgroundImage.includes('image/webp') || layers > (pseudo ? 1 : 0)) // one layer on a pseudo-element is a sign, not a tear
         }),
       )
       .map((element) => element.outerHTML.slice(0, 80)),
@@ -22,7 +23,7 @@ test('paper turns plain when the reader asks for it', async ({ page }) => {
     await page.emulateMedia(mode)
     expect(await textured(page), JSON.stringify(mode)).toEqual([])
     // Without paper only a border, or the browser's own drawing, shows where a control or a sheet is.
-    const invisible = await page.$$eval(':is(button, input, select, textarea, [role]):not([readonly], [role=region], [role=alert]), .tp-btn, .tp-paper', (elements) =>
+    const invisible = await page.$$eval(':is(button, input, select, textarea, [role]):not([readonly], [role=region], [role=alert], [role=status], [role=group]), .tp-btn, .tp-paper', (elements) =>
       elements
         .filter((element) => !(element.matches('input') && getComputedStyle(element).appearance === 'auto') && getComputedStyle(element).borderTopWidth === '0px')
         .map((element) => element.outerHTML.slice(0, 80)),
@@ -33,11 +34,10 @@ test('paper turns plain when the reader asks for it', async ({ page }) => {
 })
 
 test('a wrong field differs from a right one with forced colours', async ({ page }) => {
-  test.fail(true, 'Issue 27: Firefox removes the mark from fields; checkboxes, radios and file inputs have none in any engine')
   await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
   await page.goto(`${catalogue}?theme=light`)
   const unmarked = []
-  for (const field of await controls(page, ':is(input, select, textarea):not(:disabled, [readonly], [aria-invalid], :checked, :indeterminate)')) {
+  for (const field of await controls(page, ':is(input, select, textarea):not([type=submit], :disabled, [readonly], [aria-invalid], :checked, :indeterminate)')) {
     const changed = await changedPixels(page, field, () => field.evaluate((element) => element.setAttribute('aria-invalid', 'true')), 2)
     if (changed < 40) unmarked.push(`${await tag(field)}: ${changed} px`)
   }

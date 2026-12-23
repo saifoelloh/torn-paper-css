@@ -26,44 +26,79 @@
   }
 }
 
-/* The sheet is torn open further, down to red paper that carries the message. */
+/*
+ * What is wrong, in plain words on the sheet; the control above it is torn on down to red paper (input.css, check.css).
+ * Red where the sheet allows it, else the ink of the label: --tp-error is set per paper, like --tp-muted.
+ * The torn sign says it without colour. It is a mask, so it always has the colour of the words.
+ * The two below repeat this rule, because @apply breaks when Tailwind runs with a prefix.
+ */
 @utility tp-error {
   @layer tp.base {
-    padding: 14px 20px;
+    position: relative;
+    padding-inline-start: 1.7em;
     font-size: 0.9375rem;
     font-weight: 700;
     line-height: 1.4;
-    color: var(--tp-color-on-error);
-    background-color: var(--tp-color-error);
-    background-image:
-      var(--tp-hole-lips), linear-gradient(rgb(var(--tp-shadow) / 0.55), rgb(var(--tp-shadow) / 0) 26px),
-      linear-gradient(color-mix(in srgb, var(--tp-color-error) 35%, transparent) 0 0), var(--tp-image-crumple);
-    background-repeat: var(--tp-edge-repeat), no-repeat, repeat, repeat;
-    background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0, 40px 60px;
-    background-size: auto, auto, auto, auto, auto, auto, 420px;
-    background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
-    mask-image: var(--tp-scrap-mask);
-    mask-repeat: repeat, var(--tp-edge-repeat);
-    mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0;
-    mask-composite: subtract, add, add, add;
-    clip-path: inset(1.5px);
+    color: var(--tp-error, var(--tp-color-danger-ink));
 
-    /* right under a control: slide below its torn edge, so both are one hole */
-    :is(input, textarea, select) + & {
-      margin-block-start: -17px;
-      padding-block-start: 23px;
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 2px;
+      top: 0;
+      width: 1.27em;
+      height: 1.4em;
+      background: currentColor;
+      mask: var(--tp-image-sign-error) center / contain no-repeat;
+      print-color-adjust: exact;
+      forced-color-adjust: none; /* keeps the colour of the words, which is a system colour there */
     }
+  }
+}
 
-    @media (forced-colors: active), (prefers-contrast: more), print {
-      border: 2px solid;
-      background-image: none;
-      mask-image: none;
-      clip-path: none;
+/* Look again, but you can go on: the control stays as it is. */
+@utility tp-warning {
+  @layer tp.base {
+    position: relative;
+    padding-inline-start: 1.7em;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.4;
 
-      :is(input, textarea, select) + & {
-        margin-block-start: 0;
-        padding-block-start: 14px;
-      }
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 2px;
+      top: 0;
+      width: 1.27em;
+      height: 1.4em;
+      background: currentColor;
+      mask: var(--tp-image-sign-warning) center / contain no-repeat;
+      print-color-adjust: exact;
+      forced-color-adjust: none; /* keeps the colour of the words, which is a system colour there */
+    }
+  }
+}
+
+/* Only where the user waits for it, and always with words: in some countries a tick means "wrong". */
+@utility tp-success {
+  @layer tp.base {
+    position: relative;
+    padding-inline-start: 1.7em;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 2px;
+      top: 0;
+      width: 1.27em;
+      height: 1.4em;
+      background: currentColor;
+      mask: var(--tp-image-sign-success) center / contain no-repeat;
+      print-color-adjust: exact;
+      forced-color-adjust: none; /* keeps the colour of the words, which is a system colour there */
     }
   }
 }

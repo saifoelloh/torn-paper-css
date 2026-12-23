@@ -3,7 +3,7 @@
 import { expect, test } from '@playwright/test'
 import { measureText } from './contrast.js'
 
-const [muted, action, danger] = ['var(--tp-color-muted)', 'var(--tp-color-action)', 'var(--tp-color-danger)']
+const [muted, action, danger] = ['var(--tp-color-muted)', 'var(--tp-color-action-ink)', 'var(--tp-color-danger-ink)']
 
 // [classes, text colours that are allowed on it besides its own]
 const papers = [
@@ -19,7 +19,7 @@ const papers = [
 const lines = (text) => `${`${text} `.repeat(9).slice(0, 88)}\n`.repeat(44)
 const texts = (name, colours) =>
   ['inherit', ...colours].map((colour) => `<p style="position:absolute;inset:24px;font:16px/1.2 monospace;white-space:pre;color:${colour}">${lines(`${name} ${colour}`)}</p>`).join('')
-const small = (where) => `<p class="tp-hint">hint ${where}</p><a class="tp-btn tp-btn-ghost" href="#">ghost ${where}</a>`
+const small = (where) => `<p class="tp-hint">hint ${where}</p><p class="tp-error">error ${where}</p><a class="tp-btn tp-btn-ghost" href="#">ghost ${where}</a>`
 
 // what has its own paper must not keep the ink of the paper it lies on
 const nested = (paper) => `<div class="${paper}" style="padding:24px">${small(`on ${paper}`)}

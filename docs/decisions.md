@@ -28,11 +28,15 @@ Pure white edges looked like chalk outlines in dark mode. At 74% white the fibre
 
 ## States look different, not only tinted
 
-People took an empty field for a filled one, tried to type in read-only fields and missed the file button. So a placeholder has its own lighter colour, a read-only value is printed on the sheet above a dotted line, a disabled control is faded as a whole, and the file button is a scrap. An invalid checkbox gets a thick rim, because a pink tint disappears without colour.
+People took an empty field for a filled one, tried to type in read-only fields and missed the file button. So a placeholder has its own lighter colour, a read-only value is printed on the sheet above a dotted line, a disabled control is faded as a whole, and the file button is a scrap. An invalid checkbox is torn on all round, also when it is ticked, because a pink tint disappears without colour.
 
 ## An error is a tear, not a label
 
-The first error message was a small pink slip under the field. It was flat, looked like any other website and got lost on coloured paper. Now the sheet is torn open further below the field, down to red paper that carries the message in white. It uses the same red in light and dark mode, and works on every sheet because it brings its own paper.
+Three versions. The first was a small pink slip under the field: flat, and like any other website. The second tore the sheet open below the field, down to a large piece of red paper with the message on it in white. In a form with five errors 36% of the area was red, and the messages looked like the red delete button.
+
+Now nothing is added under the field. The edge that the field already has is torn on, down to a thin layer of red paper below the white fibre. The message is a plain sentence on the sheet after a torn "!", in red, or in the ink of the sheet where red cannot be read. Two people who did not know the project rated this in a blind test against five other forms: 5 of 5 for calm, 5 and 4 for belonging to the rest of the form. A red frame got the same average but is what every library does.
+
+Under focus the red tear lies in front of the blue frame. Without paper, with forced colours or in print, the lower border is 6px thick and a choice gets a double outline.
 
 ## Screens at 125%, 150% and 175%
 
