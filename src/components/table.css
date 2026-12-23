@@ -1,6 +1,9 @@
 /* Put it inside a tp-paper. Every heading is a scrap; the rows are creases in the sheet. */
 @utility tp-table {
   @layer tp.base {
+    --tp-cell: 14px 20px;
+    --tp-cell-head: 18px;
+
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
@@ -8,7 +11,7 @@
     font-variant-numeric: tabular-nums;
 
     :where(th, td) {
-      padding: 14px 20px;
+      padding: var(--tp-cell);
       text-align: start;
     }
 
@@ -18,7 +21,7 @@
 
       position: relative;
       isolation: isolate;
-      padding-block: 18px;
+      padding-block: var(--tp-cell-head);
       color: var(--tp-color-on-head);
 
       &:nth-child(even) {
@@ -58,11 +61,24 @@
         inset 0 -2px rgb(var(--tp-shadow) / 0.34);
     }
 
-    :where(tbody tr:hover) {
+    /*
+     * What lies under a whole row is painted once, by its first cell: browsers paint the background of a row per cell,
+     * which shows seams at a screen scale of 125 to 175%.
+     */
+    :where(tbody tr) {
+      position: relative;
+      z-index: 0;
+    }
+
+    :where(tbody tr:is(:hover, [aria-selected="true"]) > :first-child)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       background: color-mix(in srgb, var(--tp-color-line) 16%, transparent);
     }
 
-    /* a strip of paper in the action colour laid over the row; the bar says it without colour */
+    /* chosen, as with a button: paper in the action colour, a corner folded over */
     :where(tbody tr[aria-selected="true"]) {
       --tp-link: var(--tp-color-action-ink);
       --tp-focus: var(--tp-color-action-ink);
@@ -70,18 +86,82 @@
       --tp-scrap: var(--tp-color-scrap);
       --tp-scrap-ink: var(--tp-color-ink);
       --tp-error: var(--tp-color-danger-ink);
-      --tp-bar-side: 0;
 
       color: var(--tp-color-ink);
-      background:
-        var(--tp-image-scrap-lip-t) 0 -1px repeat-x,
-        var(--tp-image-scrap-lip-b) 0 calc(100% + 1px) repeat-x,
-        linear-gradient(var(--tp-color-action-ink) 0 0) var(--tp-bar-side) 0 / 6px 100% no-repeat,
-        var(--tp-color-action-tint);
 
-      @variant rtl {
-        --tp-bar-side: 100%;
+      > :where(*) {
+        box-shadow: none;
       }
+
+      > :first-child::after {
+        --tp-ear: linear-gradient(to top right, var(--tp-color-action-ink) 50%, #0000 0);
+
+        background-color: var(--tp-color-action-tint);
+        background-image:
+          var(--tp-ear), var(--tp-scrap-lips),
+          linear-gradient(color-mix(in srgb, var(--tp-color-action-tint) 82%, transparent) 0 0), var(--tp-image-crumple);
+        background-repeat: no-repeat, var(--tp-edge-repeat), repeat, repeat;
+        background-position: 100% 0, 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0;
+        background-size: 16px 16px, auto, auto, auto, auto, auto, auto;
+        background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
+        mask-image: var(--tp-scrap-mask), linear-gradient(to top right, #0000 50%, #000 0);
+        mask-repeat: repeat, var(--tp-edge-repeat), no-repeat;
+        mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, 100% 0;
+        mask-size: auto, auto, auto, auto, auto, 16px 16px;
+        mask-composite: subtract, add, add, add, add;
+        clip-path: inset(1.5px);
+      }
+    }
+
+    /* A heading that sorts: the button fills the scrap, a folded corner points the way. */
+    :where(th:has(> button)) {
+      padding: 0;
+    }
+
+    :where(th > button) {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: inherit;
+      width: 100%;
+      min-height: 2.75rem;
+      padding: var(--tp-cell);
+      padding-block: var(--tp-cell-head);
+      font-weight: inherit;
+      text-align: inherit;
+      cursor: pointer;
+
+      &::after {
+        content: "";
+        flex: none;
+        width: 0.75rem;
+        height: 0.875rem;
+        background: currentColor;
+        clip-path: polygon(50% 0, 100% 42%, 0 42%, 0 58%, 100% 58%, 50% 100%, 0 58%, 0 42%);
+        opacity: 0.7;
+        print-color-adjust: exact;
+        forced-color-adjust: none;
+      }
+
+      &:hover {
+        text-decoration: underline 2px;
+        text-underline-offset: 0.35em;
+      }
+
+      &:focus-visible {
+        outline: 4px solid;
+        outline-offset: -10px; /* on the dark scrap, inside its torn edge */
+      }
+    }
+
+    :where(th[aria-sort="ascending"] > button)::after {
+      clip-path: polygon(50% 10%, 100% 80%, 0 80%);
+      opacity: 1;
+    }
+
+    :where(th[aria-sort="descending"] > button)::after {
+      clip-path: polygon(0 20%, 100% 20%, 50% 90%);
+      opacity: 1;
     }
 
     @media (forced-colors: active), (prefers-contrast: more), print {
@@ -92,6 +172,174 @@
       thead th {
         color: inherit;
 
+        &::after {
+          content: none;
+        }
+      }
+
+      :where(th > button) {
+        border: 1px solid;
+      }
+
+      :where(tbody tr[aria-selected="true"]) {
+        outline: 3px solid;
+        outline-offset: -3px;
+
+        > :first-child::after {
+          content: none;
+        }
+      }
+    }
+  }
+}
+
+/* Less air, for a table that people compare more than they read. */
+@utility tp-table-sm {
+  @layer tp {
+    --tp-cell: 6px 18px;
+    --tp-cell-head: 11px;
+    font-size: 0.9375rem;
+  }
+}
+
+/* On the only cell of a table without rows: the sheet goes on, creased but blank, with a few words on it. */
+@utility tp-table-empty {
+  @layer tp.base {
+    padding: 48px 20px;
+    text-align: center;
+  }
+}
+
+/*
+ * Every row is a small receipt: the name of the column (`data-label`), then the value. Meant for small screens:
+ * `max-sm:tp-table-stack`. Of the headings only those that sort stay.
+ */
+@utility tp-table-stack {
+  @layer tp {
+    &,
+    tbody,
+    tbody tr,
+    caption {
+      display: block;
+    }
+
+    thead tr {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block-end: 1rem;
+    }
+
+    thead th:not(:has(button)) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    tbody tr {
+      --tp-paper: var(--tp-color-sheet);
+      --tp-link: var(--tp-color-action-ink);
+      --tp-focus: var(--tp-color-action-ink);
+      --tp-muted: var(--tp-color-muted);
+      --tp-scrap: var(--tp-color-scrap);
+      --tp-scrap-ink: var(--tp-color-ink);
+      --tp-error: var(--tp-color-danger-ink);
+      --tp-ear: var(--tp-none);
+      --tp-ear-cut: var(--tp-none);
+      --tp-veil-row: 65%;
+
+      padding: 14px 20px 18px;
+      color: var(--tp-color-ink);
+
+      &:not(:last-child) {
+        margin-block-end: 1rem;
+      }
+
+      &[aria-selected="true"] {
+        --tp-paper: var(--tp-color-action-tint);
+        --tp-veil-row: 82%; /* a link must stay readable on it */
+        --tp-ear: linear-gradient(to top right, var(--tp-color-action-ink) 50%, #0000 0);
+        --tp-ear-cut: linear-gradient(to top right, #0000 50%, #000 0);
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+      }
+
+      &::before {
+        inset: 6px;
+        box-shadow: 0 3px 8px 2px rgb(var(--tp-shadow) / 0.32);
+      }
+
+      &::after {
+        inset: 0;
+        background-color: var(--tp-paper);
+        background-image:
+          var(--tp-ear), var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-paper) var(--tp-veil-row), transparent) 0 0),
+          var(--tp-image-crumple);
+        background-repeat: no-repeat, var(--tp-edge-repeat), repeat, repeat;
+        background-position: 100% 0, 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0;
+        background-size: 16px 16px, auto, auto, auto, auto, auto, auto;
+        background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
+        mask-image: var(--tp-scrap-mask), var(--tp-ear-cut);
+        mask-repeat: repeat, var(--tp-edge-repeat), no-repeat;
+        mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, 100% 0;
+        mask-size: auto, auto, auto, auto, auto, 16px 16px;
+        mask-composite: subtract, add, add, add, add;
+        clip-path: inset(1.5px);
+      }
+    }
+
+    tbody tr > * {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 8px 0;
+
+      &[colspan] {
+        display: block;
+        text-align: center;
+      }
+
+      &::before {
+        content: attr(data-label);
+        font-size: 0.875rem;
+        color: var(--tp-muted);
+      }
+
+      &::after {
+        content: none;
+      }
+
+      &:not(:last-child) {
+        box-shadow:
+          inset 0 -1px rgb(255 255 255 / var(--tp-crease-light)),
+          inset 0 -2px rgb(var(--tp-shadow) / 0.34);
+      }
+
+      &:last-child {
+        box-shadow: none;
+      }
+    }
+
+    @media (forced-colors: active), (prefers-contrast: more), print {
+      th,
+      tbody tr > :last-child {
+        border-bottom: 0;
+      }
+
+      tbody tr {
+        border: 1px solid;
+
+        &::before,
         &::after {
           content: none;
         }
