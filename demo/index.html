@@ -160,11 +160,11 @@
             </div>
           </form>
 
-          <div class="tp-tabs scroll-mt-6" id="tabs" data-tp="tabs" aria-label="Which invoices">
-            <button class="tp-tab max-sm:px-2 max-sm:text-sm" id="tab-all" aria-controls="list" aria-selected="true">All <span></span></button>
-            <button class="tp-tab max-sm:px-2 max-sm:text-sm" id="tab-unpaid" aria-controls="list">Unpaid <span></span></button>
-            <button class="tp-tab max-sm:px-2 max-sm:text-sm" id="tab-overdue" aria-controls="list">Overdue <span></span></button>
-            <button class="tp-tab max-sm:px-2 max-sm:text-sm" id="tab-paid" aria-controls="list">Paid <span></span></button>
+          <div class="tp-tabs scroll-mt-6 max-sm:px-3" id="tabs" data-tp="tabs" aria-label="Which invoices">
+            <button class="tp-tab max-sm:gap-1 max-sm:px-[11px] max-sm:text-sm" id="tab-all" aria-controls="list" aria-selected="true">All <span></span></button>
+            <button class="tp-tab max-sm:gap-1 max-sm:px-[11px] max-sm:text-sm" id="tab-unpaid" aria-controls="list">Unpaid <span></span></button>
+            <button class="tp-tab max-sm:gap-1 max-sm:px-[11px] max-sm:text-sm" id="tab-overdue" aria-controls="list">Overdue <span></span></button>
+            <button class="tp-tab max-sm:gap-1 max-sm:px-[11px] max-sm:text-sm" id="tab-paid" aria-controls="list">Paid <span></span></button>
           </div>
           <div class="tp-paper tp-torn-x tp-torn-b px-3 pt-4 pb-10 sm:px-6 sm:pt-6" id="list">
             <table class="tp-table max-md:tp-table-stack" aria-labelledby="invoices-title">
@@ -234,7 +234,7 @@
       needs its label. There are no menus: a press on the receipt opens the invoice, with the same buttons.
     -->
     <template id="row">
-      <tr class="cursor-pointer max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-4 max-md:*:p-0 max-md:*:shadow-none">
+      <tr class="cursor-pointer max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:px-4 max-md:*:p-0 max-md:*:shadow-none">
         <td><button class="tp-link min-h-11 cursor-pointer font-bold whitespace-nowrap" data-do="open" data-text="number"></button></td>
         <td class="wrap-anywhere max-md:order-first max-md:grow max-md:basis-[max(8rem,100%-7.5rem)]" data-text="customer"></td>
         <td class="whitespace-nowrap max-md:gap-x-1" data-label="Due" data-text="due"></td>
