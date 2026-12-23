@@ -146,7 +146,7 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | --- | --- |
 | `tp-heading` | Display type. Set the size with `text-*`. |
 | `tp-table` | On a `tp-paper`. Inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
-| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell whose value needs one. Only headings with something to press stay visible. To put cells side by side, lay out the `<tr>` with utilities; the [demo](demo/index.html) has receipts of two lines. Browsers may stop announcing it as a table then; the names of the columns are still read. |
+| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell whose value needs one. Cells without it share the first line: a checkbox, a name, a menu. Only headings with something to press stay visible. Your utilities on the cells can make it shorter still; the [demo](demo/index.html) has receipts of two lines. Browsers may stop announcing it as a table then; the names of the columns are still read. |
 | `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. |
 | `tp-fold` | An accordion, on `<details>` with one element after the `<summary>`. The same `name` on several keeps only one open. |
 | `tp-crease`, `tp-perforation` | On `<hr>`. A perforation comes before a part that can be detached, such as a total. |
@@ -159,9 +159,9 @@ What each class goes on, and what it needs. The [catalogue](#start) has the HTML
 | Navigation | |
 | --- | --- |
 | `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. |
-| `tp-tabs`, `tp-tab` | Right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. As links to other pages they need no script. |
+| `tp-tabs`, `tp-tab` | Right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. As links to other pages, or as filters with `aria-pressed`, they need no script. |
 | `tp-breadcrumb` | On the `<ol>`, with a `tp-link` in every step and `aria-current="page"` on the last. |
-| `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small. |
+| `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small. Seven fit next to each other on a phone only if you hide some, with `max-sm:hidden` on the `<li>`. |
 | `tp-steps` | On the `<ol>` of a task in several steps, with `aria-current="step"` on the `<li>` where people are. The steps before it get a tick. |
 
 | Above the page | |
@@ -197,7 +197,19 @@ An element takes part with one attribute. The script never needs or sets a class
 | `data-tp="dismiss"` on a button in a `tp-alert` | Hides the alert and moves the focus to what comes next. It first sends `tp:dismiss`; `preventDefault()` keeps the alert. | The alert stays |
 | `command="show-modal"` and `"close"` on a button for a `<dialog>` | Makes them work in browsers that do not know them | Works in current browsers |
 
-For a toast the page holds one hidden note that the script copies, so the words and the class names are yours. Its HTML is under “Toasts” in the [catalogue](#start). Then:
+For a toast the page holds one hidden note that the script copies, so the words and the class names are yours. Put this once in the page, for example right before `</body>`:
+
+```html
+<div class="tp-toasts" data-tp="toasts" popover="manual" role="status" aria-atomic="false">
+  <div class="tp-alert tp-toast" data-tp="toast" hidden>
+    <p data-tp="text"></p>
+    <button class="tp-btn tp-btn-sm" data-tp="action"></button>
+    <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" data-tp="dismiss" aria-label="Close">✕</button>
+  </div>
+</div>
+```
+
+Then:
 
 ```js
 import { toast } from 'thorn-paper-css/script'
@@ -291,7 +303,7 @@ What is up to you:
 
 ## Good to know
 
-- Buttons and inputs are 52px high, so the torn edge stays clear of the text. The `-sm` sizes also have a smaller tear.
+- Buttons and inputs are 52px high, so the torn edge stays clear of the text. The `-sm` sizes also have a smaller tear. Nothing is lower than 44px, for fingers; where people only use a mouse, `tp-btn tp-btn-sm h-8 min-h-0 py-0` makes a button of 32px.
 - Prefer `<button>` to `<input type="submit">`. An input has no pseudo-elements, so it has the paper but no shadow.
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
 - `tp-paper` and `tp-alert` work on an element with `popover`, `absolute`, `fixed` or `sticky`, and change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.

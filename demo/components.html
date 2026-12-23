@@ -153,7 +153,7 @@
             <div data-example="Choose one">
               <fieldset class="tp-field">
                 <legend class="tp-label">Show invoices per</legend>
-                <div class="tp-group">
+                <div class="tp-group max-sm:*:px-4">
                   <label class="tp-btn"><input type="radio" name="period" /> Day</label>
                   <label class="tp-btn"><input type="radio" name="period" checked /> Week</label>
                   <label class="tp-btn"><input type="radio" name="period" /> Month</label>
@@ -632,7 +632,7 @@
         <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[20px] py-8 sm:px-6" id="stacked-tables">
           <div class="px-2">
             <h2 class="tp-heading text-2xl">Sorted and stacked tables</h2>
-            <p class="tp-prose mt-2">With <code>max-sm:tp-table-stack</code> every row is a small receipt on a phone, and each cell names its column in <code>data-label</code>. Only headings that people can press stay. The sorting is your code: put <code>aria-sort</code> on the column that you sorted by.</p>
+            <p class="tp-prose mt-2">With <code>max-sm:tp-table-stack</code> every row is a small receipt on a phone. A cell with a <code>data-label</code> gets a line with that name; cells without one share the first line, such as a checkbox, a number and a menu. Only headings that people can press stay. The sorting is your code: put <code>aria-sort</code> on the column that you sorted by.</p>
           </div>
           <div data-example="Dense, sorted, receipts on a phone">
             <table class="tp-table tp-table-sm max-sm:tp-table-stack">
@@ -646,9 +646,9 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td data-label="Invoice">INV-2043</td><td data-label="Customer">Rani Oktavia</td><td data-label="Status"><span class="tp-badge tp-tone-danger">Failed</span></td><td data-label="Amount" class="text-end">Rp3.915.500</td></tr>
-                <tr aria-selected="true"><td data-label="Invoice">INV-2042</td><td data-label="Customer">Toko Sinar Abadi Sejahtera Bersama</td><td data-label="Status"><span class="tp-badge tp-tone-warn">Waiting</span></td><td data-label="Amount" class="text-end">Rp480.000</td></tr>
-                <tr><td data-label="Invoice">INV-2041</td><td data-label="Customer">Ilham Baskara</td><td data-label="Status"><span class="tp-badge tp-tone-ok">Paid</span></td><td data-label="Amount" class="text-end">Rp1.250.000</td></tr>
+                <tr><td class="font-bold">INV-2043</td><td data-label="Customer">Rani Oktavia</td><td class="max-sm:ms-auto"><span class="tp-badge tp-tone-danger">Failed</span></td><td data-label="Amount" class="text-end">Rp3.915.500</td></tr>
+                <tr aria-selected="true"><td class="font-bold">INV-2042</td><td data-label="Customer">Toko Sinar Abadi Sejahtera Bersama</td><td class="max-sm:ms-auto"><span class="tp-badge tp-tone-warn">Waiting</span></td><td data-label="Amount" class="text-end">Rp480.000</td></tr>
+                <tr><td class="font-bold">INV-2041</td><td data-label="Customer">Ilham Baskara</td><td class="max-sm:ms-auto"><span class="tp-badge tp-tone-ok">Paid</span></td><td data-label="Amount" class="text-end">Rp1.250.000</td></tr>
               </tbody>
             </table>
           </div>
