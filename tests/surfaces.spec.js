@@ -12,7 +12,7 @@ const papers = [
   ['tp-paper tp-stock-pink'],
   ['tp-paper tp-stock-blue'],
   ['tp-paper tp-stock-yellow'],
-  ...['info', 'ok', 'warn', 'danger'].map((tone) => [`tp-alert tp-tone-${tone}`, muted]),
+  ...['info', 'success', 'warning', 'danger'].map((tone) => [`tp-alert tp-tone-${tone}`, muted]),
   ['fold', muted, action, danger], // and a menu item under the pointer
 ]
 

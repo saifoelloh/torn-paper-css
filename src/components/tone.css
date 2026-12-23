@@ -6,16 +6,16 @@
   }
 }
 
-@utility tp-tone-ok {
+@utility tp-tone-success {
   @layer tp {
-    --tp-paper: var(--tp-color-ok-tint);
+    --tp-paper: var(--tp-color-success-tint);
     --tp-sign: var(--tp-image-sign-success);
   }
 }
 
-@utility tp-tone-warn {
+@utility tp-tone-warning {
   @layer tp {
-    --tp-paper: var(--tp-color-warn-tint);
+    --tp-paper: var(--tp-color-warning-tint);
     --tp-sign: var(--tp-image-sign-warning);
   }
 }

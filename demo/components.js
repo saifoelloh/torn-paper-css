@@ -39,9 +39,9 @@ document.addEventListener('click', async ({ target }) => {
   if (target.matches('[data-copy]')) {
     try {
       await navigator.clipboard.writeText(target.previousElementSibling.textContent)
-      toast('The HTML is copied', { tone: 'ok' })
+      toast('The HTML is copied', { tone: 'success' })
     } catch {
-      toast('This browser does not let the page copy. Select the text instead.', { tone: 'warn' })
+      toast('This browser does not let the page copy. Select the text instead.', { tone: 'warning' })
     }
   }
   // An app does this itself. The days of a calendar are for its script.

@@ -73,7 +73,7 @@ In React, write `className` and `htmlFor`. Nothing else changes.
 | --- | --- | --- |
 | `tp-<name>` | One component. Always needed. | `tp-btn`, `tp-paper`, `tp-input` |
 | `tp-<name>-<variant>` | A variant. Goes **next to** the component, never alone. | `tp-btn tp-btn-primary` |
-| `tp-tone-<status>` | A status colour for a badge or alert. | `tp-badge tp-tone-ok` |
+| `tp-tone-<status>` | A status colour for a badge or alert. | `tp-badge tp-tone-success` |
 | `tp-paper-<colour>` | A paper colour, for sheets, buttons, badges and alerts. | `tp-btn tp-paper-emerald-200` |
 
 States are not classes. They come from HTML, so what people see and what a screen reader says cannot differ:
@@ -282,7 +282,7 @@ Then:
 ```js
 import { toast } from 'thorn-paper-css/script'
 
-toast('Invoice saved', { tone: 'ok' }) // or 'info', 'warn', 'danger'
+toast('Invoice saved', { tone: 'success' }) // or 'info', 'warning', 'danger'
 const close = toast('Invoice deleted', { action: { label: 'Undo', onClick: restore } })
 ```
 
@@ -329,7 +329,7 @@ You can set all of these:
 | `--tp-color-ink`, `-muted`, `-placeholder` | Text, hints, an example in an empty field | `#1a2036`, `#2b3348`, `#5c6579` / `#f2f4f4`, `#b4bcc9`, `#98a1b1` |
 | `--tp-color-line` | Dotted lines and perforations | `#6b7388` / `#8791a3` |
 | `--tp-color-head`, `-on-head` | The head of a table and a tooltip, and the text on them | `#1a2036`, `#ffffff` / `#4a5468`, `#f2f4f4` |
-| `--tp-color-info-tint`, `-ok-tint`, `-warn-tint`, `-danger-tint` | Badges, alerts and toasts of that tone | pale / deep |
+| `--tp-color-info-tint`, `-success-tint`, `-warning-tint`, `-danger-tint` | Badges, alerts and toasts of that tone | pale / deep |
 | `--tp-font-display`, `--tp-font-body` | Headings, and everything else | Archivo, Atkinson Hyperlegible Next |
 | `--tp-crumple-ground`, `-sheet`, `-action` | How crumpled the page, a sheet and a coloured button are | `36%`, `35%`, `60%` / `90%`, `75%`, `45%` |
 | `--tp-control-height`, `--tp-control-pad` | The size of buttons and inputs, each also with `-sm` and `-lg` | `3.25rem`, `26px` |

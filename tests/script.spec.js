@@ -193,7 +193,7 @@ test('toast: its time stops while someone is on it, and there is none with an ac
   const notes = page.locator('.tp-toast:visible')
   await page.locator('#button').focus()
   await page.evaluate(() => {
-    tp.toast('<b>Saved</b>', { tone: 'ok' })
+    tp.toast('<b>Saved</b>', { tone: 'success' })
     tp.toast('Deleted', { action: { label: 'Undo', onClick: () => (window.undone = true) }, time: 1000 })
   })
   await expect(page.locator('#button')).toBeFocused()

@@ -54,13 +54,13 @@
       min-width: 0;
     }
 
-    &[data-tone="ok"] {
-      --tp-paper: var(--tp-color-ok-tint);
+    &[data-tone="success"] {
+      --tp-paper: var(--tp-color-success-tint);
       --tp-sign: var(--tp-image-sign-success);
     }
 
-    &[data-tone="warn"] {
-      --tp-paper: var(--tp-color-warn-tint);
+    &[data-tone="warning"] {
+      --tp-paper: var(--tp-color-warning-tint);
       --tp-sign: var(--tp-image-sign-warning);
     }
 

@@ -36,7 +36,7 @@ const nameOf = ({ number }) => `INV-${number}`
 const totalOf = ({ items }) => items.reduce((sum, [, price]) => sum + price, 0)
 const daysLate = ({ due }) => Math.round((inDays(0) - due) / 86_400_000)
 const statusOf = (invoice) => (invoice.paid ? 'Paid' : invoice.failed ? 'Not sent' : daysLate(invoice) > 0 ? 'Overdue' : 'Waiting')
-const tones = { Paid: 'tp-tone-ok', 'Not sent': 'tp-tone-danger', Overdue: 'tp-tone-warn', Waiting: 'tp-tone-info' }
+const tones = { Paid: 'tp-tone-success', 'Not sent': 'tp-tone-danger', Overdue: 'tp-tone-warning', Waiting: 'tp-tone-info' }
 
 // By the id of the tab: what it shows, and what it says when there is nothing to show.
 const filters = {
@@ -216,7 +216,7 @@ function show(invoice) {
 let closeNews
 function say(text) {
   closeNews?.()
-  closeNews = toast(text, { tone: 'ok' })
+  closeNews = toast(text, { tone: 'success' })
 }
 
 let closeUndo
@@ -355,7 +355,7 @@ function markPaid(invoice, paid) {
     invoice.paid = !paid
     show(invoice)
   }
-  offerUndo({ text: `${nameOf(invoice)} marked as ${paid ? 'paid' : 'unpaid'}.`, tone: paid ? 'ok' : 'info', restore })
+  offerUndo({ text: `${nameOf(invoice)} marked as ${paid ? 'paid' : 'unpaid'}.`, tone: paid ? 'success' : 'info', restore })
 }
 
 // Whoever closes the note with "Undo" by its ✕ is done with everything in it.

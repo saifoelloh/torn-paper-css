@@ -3,7 +3,7 @@ export function start(root?: Document | ShadowRoot): () => void
 
 export interface ToastOptions {
   /** Default: `'info'`. */
-  tone?: 'info' | 'ok' | 'warn' | 'danger'
+  tone?: 'info' | 'success' | 'warning' | 'danger'
   /** A button in the toast. A toast with an action stays until someone closes it. */
   action?: { label: string; onClick: () => void }
   /** Milliseconds until it goes away, 8000 by default. `0`: it stays. */

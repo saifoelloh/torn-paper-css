@@ -191,7 +191,7 @@
           </div>
           <div class="grid grid-cols-1 gap-4" data-example="Links">
             <p>This invoice has been waiting for <a class="tp-link" href="#links">approval by Rani Oktavia of the finance department</a> since yesterday.</p>
-            <div class="tp-alert tp-tone-warn">The address is not complete. <a class="tp-link" href="#fields">Complete the address</a></div>
+            <div class="tp-alert tp-tone-warning">The address is not complete. <a class="tp-link" href="#fields">Complete the address</a></div>
             <div class="tp-paper tp-stock-pink tp-torn p-[28px]">Due tomorrow. <a class="tp-link" href="#toasts">Send a reminder</a></div>
           </div>
         </section>
@@ -536,8 +536,8 @@
           <p class="flex flex-wrap items-start gap-2" data-example="Badges">
             <span class="tp-badge">Draft</span>
             <span class="tp-badge tp-tone-info">New</span>
-            <span class="tp-badge tp-tone-ok">Paid</span>
-            <span class="tp-badge tp-tone-warn">Waiting</span>
+            <span class="tp-badge tp-tone-success">Paid</span>
+            <span class="tp-badge tp-tone-warning">Waiting</span>
             <span class="tp-badge tp-tone-danger">Failed</span>
           </p>
         </section>
@@ -549,7 +549,7 @@
           </div>
           <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-2" data-example="Alerts">
             <div class="tp-alert tp-tone-danger" role="alert"><strong>Not sent.</strong> The address keuangan.pusat@tokosinarabadisejahtera.co.id was refused. <a class="tp-link" href="#fields">Correct the address</a></div>
-            <div class="tp-alert tp-tone-warn">
+            <div class="tp-alert tp-tone-warning">
               <h3 class="font-bold">Three invoices are unpaid</h3>
               <p>They are more than 14 days late.</p>
               <div class="mt-3 flex flex-wrap gap-3">
@@ -561,7 +561,7 @@
           </div>
           <div class="grid grid-cols-1 items-start gap-5 xl:grid-cols-2">
             <div class="tp-alert tp-tone-info"><strong>New.</strong> Invoices now go out at 8 in the morning.</div>
-            <div class="tp-alert tp-tone-ok">
+            <div class="tp-alert tp-tone-success">
               The payment by Toko Sinar is recorded.
               <button class="tp-btn tp-btn-ghost tp-btn-icon tp-btn-sm" data-tp="dismiss" aria-label="Close message">✕</button>
             </div>
@@ -574,7 +574,7 @@
             <p class="tp-prose mt-2">A short note about what just happened, at the edge of the screen. It goes after 8 seconds, or stays until it is closed if it has a button. Never put something in it that people have to read. It needs the script: the page holds one hidden note, and <code>toast()</code> from <code>thorn-paper-css/script</code> copies it.</p>
           </div>
           <div class="flex flex-wrap gap-4" data-example="Try it">
-            <button class="tp-btn" onclick="toast('Invoice INV-2043 is saved', { tone: 'ok' })">Save the invoice</button>
+            <button class="tp-btn" onclick="toast('Invoice INV-2043 is saved', { tone: 'success' })">Save the invoice</button>
             <button class="tp-btn" onclick="toast('Invoice INV-2043 is deleted', { action: { label: 'Undo', onClick() { toast('INV-2043 is back') } } })">Delete it</button>
           </div>
           <div class="grid grid-cols-1 gap-5 xl:grid-cols-2">
@@ -584,7 +584,7 @@
                 <button class="tp-btn tp-btn-sm">Undo</button>
                 <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
               </div>
-              <div class="tp-alert tp-toast tp-tone-ok">
+              <div class="tp-alert tp-toast tp-tone-success">
                 <p>The copy has been sent.</p>
                 <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
               </div>
@@ -595,7 +595,7 @@
                 <button class="tp-btn tp-btn-sm">Try again</button>
                 <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
               </div>
-              <div class="tp-alert tp-toast tp-tone-warn">
+              <div class="tp-alert tp-toast tp-tone-warning">
                 <p>The connection is slow. Your changes wait on this device.</p>
                 <button class="tp-btn tp-btn-ghost tp-btn-sm tp-btn-icon" aria-label="Close message">✕</button>
               </div>
@@ -678,8 +678,8 @@
                   <tr><th>Invoice</th><th>Customer</th><th>Status</th><th class="text-end">Amount</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>INV-2041</td><td>Ilham Baskara</td><td><span class="tp-badge tp-tone-ok">Paid</span></td><td class="text-end">Rp1.250.000</td></tr>
-                  <tr aria-selected="true"><td>INV-2042</td><td>Toko Sinar</td><td><span class="tp-badge tp-tone-warn">Waiting</span></td><td class="text-end">Rp480.000</td></tr>
+                  <tr><td>INV-2041</td><td>Ilham Baskara</td><td><span class="tp-badge tp-tone-success">Paid</span></td><td class="text-end">Rp1.250.000</td></tr>
+                  <tr aria-selected="true"><td>INV-2042</td><td>Toko Sinar</td><td><span class="tp-badge tp-tone-warning">Waiting</span></td><td class="text-end">Rp480.000</td></tr>
                   <tr><td>INV-2043</td><td>Rani Oktavia</td><td><span class="tp-badge tp-tone-danger">Failed</span></td><td class="text-end">Rp3.915.500</td></tr>
                 </tbody>
               </table>
@@ -705,8 +705,8 @@
               </thead>
               <tbody>
                 <tr><td class="font-bold">INV-2043</td><td data-label="Customer">Rani Oktavia</td><td class="max-sm:ms-auto"><span class="tp-badge tp-tone-danger">Failed</span></td><td data-label="Amount" class="text-end">Rp3.915.500</td></tr>
-                <tr aria-selected="true"><td class="font-bold">INV-2042</td><td data-label="Customer">Toko Sinar Abadi Sejahtera Bersama</td><td class="max-sm:ms-auto"><span class="tp-badge tp-tone-warn">Waiting</span></td><td data-label="Amount" class="text-end">Rp480.000</td></tr>
-                <tr><td class="font-bold">INV-2041</td><td data-label="Customer">Ilham Baskara</td><td class="max-sm:ms-auto"><span class="tp-badge tp-tone-ok">Paid</span></td><td data-label="Amount" class="text-end">Rp1.250.000</td></tr>
+                <tr aria-selected="true"><td class="font-bold">INV-2042</td><td data-label="Customer">Toko Sinar Abadi Sejahtera Bersama</td><td class="max-sm:ms-auto"><span class="tp-badge tp-tone-warning">Waiting</span></td><td data-label="Amount" class="text-end">Rp480.000</td></tr>
+                <tr><td class="font-bold">INV-2041</td><td data-label="Customer">Ilham Baskara</td><td class="max-sm:ms-auto"><span class="tp-badge tp-tone-success">Paid</span></td><td data-label="Amount" class="text-end">Rp1.250.000</td></tr>
               </tbody>
             </table>
           </div>
@@ -789,7 +789,7 @@
             <p class="flex flex-wrap items-center gap-4" data-example="Avatars">
               <span class="tp-avatar"><img src="./ilham.svg" alt="Ilham Baskara" /></span>
               <span class="tp-avatar" role="img" aria-label="Toko Sinar">TS</span>
-              <span class="tp-avatar tp-tone-warn size-9 text-sm" role="img" aria-label="Dewi Lestari">DL</span>
+              <span class="tp-avatar tp-tone-warning size-9 text-sm" role="img" aria-label="Dewi Lestari">DL</span>
               <span class="tp-avatar tp-stock-pink size-20 text-2xl" role="img" aria-label="Agus Wibowo">AW</span>
             </p>
             <p class="flex flex-wrap items-center gap-4">

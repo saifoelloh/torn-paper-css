@@ -41,7 +41,7 @@ const board = `
         <p class="tp-heading text-4xl">Rp1.070.000</p>
       </section>
       <div class="tp-alert tp-tone-danger"><strong>Not sent.</strong> The address was refused.</div>
-      <div class="tp-alert tp-tone-ok"><strong>Paid.</strong> Toko Sinar paid today.</div>
+      <div class="tp-alert tp-tone-success"><strong>Paid.</strong> Toko Sinar paid today.</div>
       <div class="tp-group">
         <button class="tp-btn">Day</button><button class="tp-btn" aria-pressed="true">Week</button><button class="tp-btn">Month</button>
       </div>
@@ -68,7 +68,7 @@ const board = `
           </ul>
         </div>
         <p class="grid justify-items-start gap-3 pt-3">
-          <span class="tp-badge">Draft</span><span class="tp-badge tp-tone-info">New</span><span class="tp-badge tp-tone-ok">Paid</span><span class="tp-badge tp-tone-warn">Waiting</span><span class="tp-badge tp-tone-danger">Failed</span>
+          <span class="tp-badge">Draft</span><span class="tp-badge tp-tone-info">New</span><span class="tp-badge tp-tone-success">Paid</span><span class="tp-badge tp-tone-warning">Waiting</span><span class="tp-badge tp-tone-danger">Failed</span>
         </p>
       </div>
     </div>
