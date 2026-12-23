@@ -22,11 +22,12 @@
       position: relative;
       padding-inline-start: 2.5rem;
 
-      /* the browser counts, so `start` and `reversed` work */
+      /* The browser counts, so `start` and `reversed` work. A long number grows away from the text. */
       &::before {
         content: counter(list-item) ".";
         position: absolute;
-        inset-inline-start: 4px;
+        inset-inline-end: calc(100% - 2.25rem);
+        min-width: calc(2.25rem - 4px);
         font-weight: 700;
       }
     }

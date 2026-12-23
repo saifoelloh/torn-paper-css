@@ -68,6 +68,16 @@ test('receipts on a phone keep every heading that can be pressed, no higher than
   expect((await sizes())[2][0]).toBe(true)
 })
 
+test('a long number in a list grows away from the text', async ({ page }) => {
+  await page.goto(catalogue)
+  const besideNumber = async (start) => {
+    await page.$eval('ol.tp-list', (list, start) => (list.outerHTML = `<ol class="tp-list" start="${start}"><li><br></li></ol>`), start)
+    const { x, y } = await page.locator('ol.tp-list > li').boundingBox()
+    return picture(page, { fullPage: true, clip: { x: x + 38, y, width: 24, height: 40 } })
+  }
+  expect(await besideNumber(1000)).toBe(await besideNumber(1))
+})
+
 test('states do not depend on colour alone', async ({ page }) => {
   await page.goto(catalogue)
   const style = (selector, property) => page.$eval(selector, (element, property) => getComputedStyle(element).getPropertyValue(property) || getComputedStyle(element)[property], property)
