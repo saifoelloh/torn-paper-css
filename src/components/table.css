@@ -85,6 +85,7 @@
       --tp-muted: var(--tp-color-muted);
       --tp-scrap: var(--tp-color-scrap);
       --tp-scrap-ink: var(--tp-color-ink);
+      --tp-scrap-off: var(--tp-color-tray);
       --tp-error: var(--tp-color-danger-ink);
 
       color: var(--tp-color-ink);
@@ -207,6 +208,11 @@
   @layer tp.base {
     padding: 48px 20px;
     text-align: center;
+
+    /* nothing to press, so it does not react to the pointer */
+    &::after {
+      content: none;
+    }
   }
 }
 
@@ -246,6 +252,7 @@
       --tp-muted: var(--tp-color-muted);
       --tp-scrap: var(--tp-color-scrap);
       --tp-scrap-ink: var(--tp-color-ink);
+      --tp-scrap-off: var(--tp-color-tray);
       --tp-error: var(--tp-color-danger-ink);
       --tp-ear: var(--tp-none);
       --tp-ear-cut: var(--tp-none);

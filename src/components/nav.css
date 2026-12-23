@@ -34,6 +34,7 @@
         --tp-focus: inherit;
         --tp-scrap: inherit;
         --tp-scrap-ink: inherit;
+        --tp-scrap-off: inherit;
 
         position: static;
         display: block;

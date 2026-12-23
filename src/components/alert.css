@@ -10,6 +10,7 @@
     --tp-muted: var(--tp-color-muted);
     --tp-scrap: var(--tp-color-scrap);
     --tp-scrap-ink: var(--tp-color-ink);
+    --tp-scrap-off: var(--tp-color-tray);
     --tp-error: var(--tp-color-ink);
     --tp-sign: var(--tp-image-sign-info);
     --tp-start: left;

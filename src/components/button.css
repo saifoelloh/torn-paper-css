@@ -181,8 +181,8 @@
     }
 
     &&:is(:disabled, [aria-disabled="true"], :has(> :disabled)):not([aria-busy="true"]) {
-      --tp-paper: var(--tp-color-tray);
-      --tp-ink: var(--tp-ink-off, var(--tp-color-muted));
+      --tp-paper: var(--tp-scrap-off, var(--tp-color-tray));
+      --tp-ink: var(--tp-ink-off, var(--tp-scrap-ink, var(--tp-color-ink)));
       --tp-crumple: 15%;
       cursor: not-allowed;
       opacity: 0.6;

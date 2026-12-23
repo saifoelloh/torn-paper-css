@@ -40,6 +40,7 @@
     --tp-muted: var(--tp-color-muted);
     --tp-scrap: var(--tp-color-scrap);
     --tp-scrap-ink: var(--tp-color-ink);
+    --tp-scrap-off: var(--tp-color-tray);
     --tp-error: var(--tp-color-danger-ink);
     --tp-crumple: var(--tp-crumple-sheet);
     --tp-depth: 18px;
@@ -262,6 +263,7 @@
     --tp-muted: #fff;
     --tp-scrap: #fff;
     --tp-scrap-ink: #1a2036;
+    --tp-scrap-off: #e2e7e6;
     --tp-error: #fff;
     --tp-crumple: 70%;
   }
@@ -276,6 +278,7 @@
     --tp-muted: #fff;
     --tp-scrap: #fff;
     --tp-scrap-ink: #1a2036;
+    --tp-scrap-off: #e2e7e6;
     --tp-error: #fff;
     --tp-crumple: 70%;
   }
@@ -290,6 +293,7 @@
     --tp-muted: #1a2036;
     --tp-scrap: #fff;
     --tp-scrap-ink: #1a2036;
+    --tp-scrap-off: #e2e7e6;
     --tp-error: #1a2036;
     --tp-crumple: 45%;
   }

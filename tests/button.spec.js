@@ -117,6 +117,8 @@ test('what the browser finds wrong is torn on, also around the input and the but
   expect(await torn()).toEqual([false, false, false])
   await page.click('form > button')
   expect(await torn()).toEqual([true, true, true])
+  await page.$eval('form', (form) => (form.noValidate = true)) // then the app decides, and aria-invalid says so
+  expect(await torn()).toEqual([false, false, false])
 })
 
 test('chosen and busy are visible without colour, also with forced colours', async ({ page }) => {
@@ -141,6 +143,9 @@ test('in dark mode a button on coloured paper is light, and one on a dark strip 
   await show(page, '<div class="tp-paper tp-stock-pink"><button id="on" class="tp-btn">a</button><div class="tp-alert"><button id="in" class="tp-btn">a</button></div></div>', 'dark')
   expect(await style(page, '#on', 'backgroundColor', '::after')).toBe('rgb(255, 255, 255)')
   expect(await style(page, '#in', 'backgroundColor', '::after')).toBe('rgb(74, 84, 104)')
+  await page.$$eval('button', (buttons) => buttons.forEach((button) => (button.disabled = true)))
+  expect(await style(page, '#on', 'backgroundColor', '::after')).toBe('rgb(226, 231, 230)')
+  expect(await style(page, '#in', 'backgroundColor', '::after')).toBe('rgb(39, 45, 56)')
 })
 
 test('a disabled ghost button does not react to hover', async ({ page }) => {
