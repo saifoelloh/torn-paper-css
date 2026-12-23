@@ -231,12 +231,15 @@
     }
 
     thead tr {
+      column-gap: 0; /* the scraps are smaller than their cells */
       margin-block-end: 1rem;
     }
 
     thead tr > * {
       position: relative;
       isolation: isolate;
+      display: flex; /* the button is as high as its scrap, also beside a higher one */
+      gap: 0.5rem;
 
       &:nth-child(even) {
         --tp-shift: 137px;

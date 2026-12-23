@@ -64,8 +64,8 @@ test('receipts on a phone keep every heading that can be pressed, no higher than
   const headings = page.locator('#stacked-tables table').first().locator('th')
   const sizes = () => headings.evaluateAll((all) => all.map((heading) => [heading.offsetWidth > 1, heading.offsetHeight - heading.querySelector('button')?.offsetHeight]))
   expect(await sizes()).toEqual([[true, 0], [true, 0], [false, NaN], [true, 0]])
-  await headings.nth(2).evaluate((heading) => (heading.innerHTML = '<input class="tp-check" type="checkbox">'))
-  expect((await sizes())[2][0]).toBe(true)
+  await headings.nth(2).evaluate((heading) => (heading.innerHTML = '<label class="tp-choice"><input class="tp-check" type="checkbox"> All</label>'))
+  expect(await sizes()).toEqual([[true, 0], [true, 0], [true, NaN], [true, 0]]) // also beside a higher one
 })
 
 test('a long number in a list grows away from the text', async ({ page }) => {
