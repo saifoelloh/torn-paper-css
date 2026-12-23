@@ -16,29 +16,31 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await press('Enter')
   await expect(field('Customer')).toBeFocused()
   await expect(field('Customer')).toHaveValue('') // not the example again
+  await toast.getByRole('button', { name: 'Undo' }).click()
+  await expect(field('Customer')).toHaveValue('Harbour Cafe')
+  await page.locator('#clear').click()
 
   await keyboard.type('Harbour Cafe')
   await press(next)
   await keyboard.type('orders@harbour')
   await press(next)
   await expect(field('Email')).toHaveAccessibleDescription('Check the address. It should look like name@example.com.')
-  await keyboard.type('Olive oil')
   await press(next)
   await keyboard.type('12,50')
   await press('Enter')
   await expect(field('Email')).toBeFocused() // the first one that is wrong
-  await expect(field('Amount')).toHaveAttribute('aria-invalid', 'true')
+  await expect(field('What did you sell?')).toHaveAttribute('aria-invalid', 'true')
 
   await press('End')
   await keyboard.type('.example.com')
   await expect(field('Email')).not.toHaveAttribute('aria-invalid') // right, so the message is gone at once
   await expect(field('Email')).toHaveAccessibleDescription('')
-  await press(next, next, 'ControlOrMeta+a')
-  await keyboard.type('12.50')
+  await press(next)
+  await keyboard.type('Olive oil')
   await press('Enter', 'Enter') // the second one, while it is saving, does nothing
   await expect(toast).toContainText('INV-2048 saved and sent to Harbour Cafe.')
   await expect(row).toHaveAttribute('aria-selected', 'true')
-  await expect(row).toContainText('$12.50')
+  await expect(row).toContainText('$12.50') // the comma was read as a point
   await expect(page.locator('#new [aria-invalid]')).toHaveCount(0)
   await expect(page.locator('#shown')).toHaveText('8 invoices, page 1 of 2')
 

@@ -154,12 +154,13 @@ function writeOverdue() {
   const oldest = plural(Math.max(...late.map(daysLate)), 'day')
   $('overdue-title').textContent = `${['Nothing is', 'One invoice is', 'Two invoices are'][late.length]} overdue`
   $('overdue-text').textContent = late.length
-    ? `${late.length > 1 ? 'The oldest' : 'It'} is ${oldest} late.${isReminded ? ' Reminders went out today, so the next ones can go tomorrow.' : ''}`
+    ? `${late.length > 1 ? 'The oldest' : 'It'} is ${oldest} late.${isReminded ? ' You can send the next reminders tomorrow.' : ''}`
     : 'Nobody needs a reminder today.'
   $('overdue').classList.toggle('tp-stock-pink', late.length > 0)
   $('overdue').classList.toggle('tp-stock-blue', !late.length)
   $('remind-all').hidden = !late.length
   $('remind-all').ariaDisabled = isReminded ? 'true' : null // not `disabled`, which would drop the focus
+  $('remind-all').textContent = isReminded ? 'Reminders sent today' : 'Send reminders'
   $('show-overdue').textContent = late.length ? 'Show them' : 'Show all invoices'
 }
 
@@ -200,14 +201,12 @@ function show(invoice) {
   $(`open-${invoice.number}`).scrollIntoView({ block: 'center' })
 }
 
-let closeNews = () => {}
-const undos = []
-/** News goes when the next note comes, and only two notes with "Undo" stay, or they cover the list on a phone. */
+const close = {}
+/** One note with news and one with "Undo" at a time, or they cover the list on a phone. */
 function say(text, options) {
-  closeNews()
-  const close = toast(text, options)
-  if (!options.action) closeNews = close
-  else if (undos.push(close) > 2) undos.shift()()
+  const kind = options.action ? 'undo' : 'news'
+  close[kind]?.()
+  close[kind] = toast(text, options)
 }
 
 /** Stands for a call to a server. A second press while it runs does nothing. */
@@ -227,7 +226,9 @@ function work(button, label, done) {
 
 /* ---- what is wrong with a field ---- */
 
-const amountOf = (text) => Number(text.replace(/[$,\s]/g, ''))
+/** 12,50 is 12.50, and 1,250 is 1250. */
+const pointed = (text) => text.replace(/^([^.,]*),(\d{1,2})$/, '$1.$2')
+const amountOf = (text) => Number(pointed(text.trim()).replace(/[$,\s]/g, ''))
 
 /** A sentence that says how to fix it, or nothing when the field is right. */
 function problem({ name, value }) {
@@ -240,7 +241,7 @@ function problem({ name, value }) {
   }
   if (name === 'amount') {
     if (!text) return 'Write the amount, for example: 120.50.'
-    if (!/^\$?\s*(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(text)) return 'Use digits, and a point before the cents: 120.50.'
+    if (!/^\$?\s*(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(pointed(text))) return 'Use digits, and a point before the cents: 120.50.'
     if (!amountOf(text)) return 'The amount has to be more than 0.'
     if (amountOf(text) >= 1_000_000) return 'The amount has to be less than 1,000,000.'
   }
@@ -403,8 +404,14 @@ function clearForm() {
 }
 
 $('clear').addEventListener('click', () => {
+  const written = [...$('new').elements].filter(({ name }) => name).map((field) => [field, field.value, field.checked])
   clearForm()
   $('customer').focus()
+  const restore = () => {
+    for (const [field, value, checked] of written) Object.assign(field, { value, checked })
+    $('customer').focus()
+  }
+  say('The form is empty.', undo(restore))
 })
 
 $('new').addEventListener('submit', (event) => {

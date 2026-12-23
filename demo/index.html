@@ -21,7 +21,6 @@
             <li><a class="tp-menu-item" href="#invoices" aria-current="page">Invoices</a></li>
             <li><a class="tp-menu-item" href="#new">New invoice</a></li>
             <li><a class="tp-menu-item" href="#questions">Questions</a></li>
-            <li><a class="tp-menu-item" href="./components.html">All components</a></li>
           </ul>
         </div>
       </nav>
@@ -32,7 +31,7 @@
         <div>
           <h1 class="tp-heading max-w-[10ch] text-[clamp(2.75rem,8.4vw,6rem)]">Know who still owes you</h1>
           <p class="mt-5 max-w-md text-lg">Write an invoice in a minute, see what is late, and remind everybody with one button.</p>
-          <p class="mt-3 max-w-md">This is a demo of thorn-paper-css. Press everything: nothing is stored or sent.</p>
+          <p class="mt-3 max-w-md">Corner Grocer is not a real shop. It shows what <a class="tp-link" href="./components.html">thorn-paper-css</a> can do, so press everything: nothing is stored or sent.</p>
           <noscript><p class="mt-3 max-w-md font-bold">This demo needs JavaScript. The components do not.</p></noscript>
         </div>
         <article class="tp-paper tp-torn tp-crumple-60 rotate-[1.5deg] px-[28px] py-10" id="newest" aria-label="Newest invoice"></article>
@@ -141,9 +140,9 @@
         <section class="scroll-mt-6 lg:col-span-5" id="invoices" aria-labelledby="invoices-title">
           <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
             <h2 class="tp-heading text-4xl" id="invoices-title">Invoices</h2>
-            <div class="flex gap-3">
+            <div class="flex flex-wrap gap-3">
               <a class="tp-btn" href="#new">New invoice</a>
-              <button class="tp-btn tp-btn-icon" id="download" aria-label="Download this list" aria-describedby="download-tip">↓</button>
+              <button class="tp-btn" id="download" aria-describedby="download-tip">Download</button>
               <span class="tp-badge tp-tooltip" role="tooltip" id="download-tip" data-tp="tooltip"></span>
             </div>
           </div>
@@ -162,10 +161,10 @@
           </form>
 
           <div class="tp-tabs scroll-mt-6" id="tabs" data-tp="tabs" aria-label="Which invoices">
-            <button class="tp-tab max-sm:px-3" id="tab-all" aria-controls="list" aria-selected="true">All <span class="max-sm:hidden"></span></button>
-            <button class="tp-tab max-sm:px-3" id="tab-unpaid" aria-controls="list">Unpaid <span class="max-sm:hidden"></span></button>
-            <button class="tp-tab max-sm:px-3" id="tab-overdue" aria-controls="list">Overdue <span class="max-sm:hidden"></span></button>
-            <button class="tp-tab max-sm:px-3" id="tab-paid" aria-controls="list">Paid <span class="max-sm:hidden"></span></button>
+            <button class="tp-tab max-sm:px-2 max-sm:text-sm" id="tab-all" aria-controls="list" aria-selected="true">All <span></span></button>
+            <button class="tp-tab max-sm:px-2 max-sm:text-sm" id="tab-unpaid" aria-controls="list">Unpaid <span></span></button>
+            <button class="tp-tab max-sm:px-2 max-sm:text-sm" id="tab-overdue" aria-controls="list">Overdue <span></span></button>
+            <button class="tp-tab max-sm:px-2 max-sm:text-sm" id="tab-paid" aria-controls="list">Paid <span></span></button>
           </div>
           <div class="tp-paper tp-torn-x tp-torn-b px-3 pt-4 pb-10 sm:px-6 sm:pt-6" id="list">
             <table class="tp-table max-md:tp-table-stack" aria-labelledby="invoices-title">
@@ -216,7 +215,7 @@
 
     <!-- What app.js copies. `data-text` names the text that goes in, `data-do` what a button does. -->
     <template id="receipt">
-      <h2 class="tp-heading text-2xl" data-text="number"></h2>
+      <h2 class="tp-heading text-[min(1.5rem,10vw)] whitespace-nowrap" data-text="number"></h2>
       <p class="wrap-anywhere" data-text="who"></p>
       <hr class="tp-crease my-4" />
       <dl class="grid gap-2 tabular-nums"></dl>
@@ -230,14 +229,17 @@
       <div class="flex flex-wrap justify-between gap-x-4"><dt class="wrap-anywhere" data-text="what"></dt><dd class="ms-auto" data-text="price"></dd></div>
     </template>
 
-    <!-- On a phone the list has no menus: a press on the receipt opens the invoice, with the same buttons. -->
+    <!--
+      On a phone every invoice is a receipt of two lines: customer and amount, then number, date and status. Only the date
+      needs its label. There are no menus: a press on the receipt opens the invoice, with the same buttons.
+    -->
     <template id="row">
-      <tr class="cursor-pointer">
-        <td data-label="Invoice"><button class="tp-link min-h-11 cursor-pointer font-bold whitespace-nowrap" data-do="open" data-text="number"></button></td>
-        <td class="wrap-anywhere" data-label="Customer" data-text="customer"></td>
-        <td class="whitespace-nowrap" data-label="Due" data-text="due"></td>
-        <td data-label="Status"><span class="tp-badge whitespace-nowrap" data-text="status"></span></td>
-        <td class="max-md:shadow-none md:text-end" data-label="Amount" data-text="total"></td>
+      <tr class="cursor-pointer max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-4 max-md:*:p-0 max-md:*:shadow-none">
+        <td><button class="tp-link min-h-11 cursor-pointer font-bold whitespace-nowrap" data-do="open" data-text="number"></button></td>
+        <td class="wrap-anywhere max-md:order-first max-md:grow max-md:basis-[max(8rem,100%-7.5rem)]" data-text="customer"></td>
+        <td class="whitespace-nowrap max-md:gap-x-1" data-label="Due" data-text="due"></td>
+        <td class="max-md:ms-auto"><span class="tp-badge whitespace-nowrap" data-text="status"></span></td>
+        <td class="max-md:-order-1 max-md:font-bold md:text-end" data-text="total"></td>
         <td class="max-md:hidden">
           <button class="tp-btn tp-btn-sm tp-btn-icon text-2xl">⋯</button>
           <div class="tp-paper tp-torn tp-popover p-5" popover data-tp="menu">
