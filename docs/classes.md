@@ -107,7 +107,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-popover` | On a `tp-paper` with `popover`: places it at its button. Without anchor positioning in the browser it opens in the middle. To open it above the button, add `[position-area:block-start_span-inline-end]`. |
 | `tp-menu`, `tp-menu-item` | A list of links and buttons, in a `tp-popover` or a `tp-nav`, or on a sheet beside the page. Also the list under a field [to search in](script.md#a-list-to-search-in). `tp-menu-item-danger` for what cannot be undone. |
 | `tp-tooltip` | With `tp-badge`, right after the control that names it in `aria-describedby`. A touch screen does not show it. |
-| `tp-dialog`, `tp-dialog-body` | On `<dialog>`, around a `tp-paper` with the scrolling part inside. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
+| `tp-dialog`, `tp-dialog-body` | On `<dialog>`, around a `tp-paper` with the scrolling part inside. While there is more to see, the part shows a folded strip with an arrow. Sizes: `tp-dialog-sm`, `tp-dialog-lg`. |
 | `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
 | `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
 

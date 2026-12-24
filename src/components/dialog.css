@@ -59,5 +59,48 @@
     margin: -6px;
     padding: 6px; /* room for focus rings, which scroll containers clip */
     overflow-y: auto;
+    scroll-padding-block-end: 2.5rem; /* what gets the focus stays clear of the strip below */
+
+    /* While there is more to see, the rest of the sheet is folded up over the lower end. A fade made a button look disabled. */
+    @supports (animation-timeline: scroll()) {
+      &::after {
+        --tp-back: color-mix(in srgb, var(--tp-paper) 88%, rgb(var(--tp-shadow)));
+
+        content: "";
+        position: sticky;
+        inset-block-end: -6px;
+        z-index: 1;
+        display: block;
+        height: 34px;
+        margin: -34px -6px 0;
+        pointer-events: none;
+        background:
+          var(--tp-image-chevron) 50% 65% no-repeat, var(--tp-image-scrap-lip-t) repeat-x, var(--tp-image-scrap-lip-l) repeat-y, var(--tp-image-scrap-lip-r) 100% 0 repeat-y,
+          linear-gradient(color-mix(in srgb, var(--tp-back) 55%, transparent) 0 0), var(--tp-image-crumple), var(--tp-back);
+        background-blend-mode: normal, normal, normal, normal, normal, multiply;
+        mask: var(--tp-image-solid), var(--tp-image-scrap-tear-t) repeat-x, var(--tp-image-scrap-tear-l) repeat-y, var(--tp-image-scrap-tear-r) 100% 0 repeat-y;
+        mask-composite: subtract, add, add;
+        opacity: 0;
+        animation: tp-folded-up linear both;
+        animation-timeline: scroll();
+        animation-range: calc(100% - 1rem) 100%;
+
+        @media (forced-colors: active), (prefers-contrast: more), print {
+          background: var(--tp-image-chevron) 50% no-repeat var(--tp-paper);
+          border-top: 2px solid;
+          mask: none;
+        }
+
+        @media print {
+          content: none;
+        }
+      }
+    }
+  }
+}
+
+@keyframes tp-folded-up {
+  from {
+    opacity: 1;
   }
 }

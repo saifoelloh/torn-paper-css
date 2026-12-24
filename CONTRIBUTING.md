@@ -63,7 +63,7 @@ Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
 
 1. One comment that says which paper it is.
 2. `@utility tp-badge`, so Tailwind variants work and unused components are left out.
-3. The base is in `@layer tp.base`. Variants and states go in `@layer tp`, so they win over the base, and your own utilities win over both (see [`tone.css`](src/components/tone.css)).
+3. The base is in `@layer tp.base`. Variants and states go in `@layer tp`, so they win over the base, and your own utilities win over both (see [`tone.css`](src/components/tone.css)). A variant is a `@utility` of its own, such as `tp-dialog-sm` in [`dialog.css`](src/components/dialog.css).
 4. It sets `--tp-paper` again, so it does not inherit the colour of the paper around it. All components use the same names: `--tp-paper`, `--tp-ink`, `--tp-crumple`, `--tp-lift`, `--tp-mark`, `--tp-shift`.
 5. The background is the torn edge, a veil of the paper colour, and the crumple texture. The mask cuts the tear, and `clip-path` cuts off the outer pixels.
 6. With forced colours, more contrast or print, it is plain paper with a border.

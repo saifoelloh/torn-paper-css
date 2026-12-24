@@ -79,4 +79,8 @@ test('dialog is centred, keeps focus rings whole and scrolls inside the paper', 
   expect(paper.y).toBeGreaterThanOrEqual(0)
   expect(paper.y + paper.height).toBeLessThanOrEqual(420)
   expect(await page.$eval('.tp-dialog-body', (body) => body.scrollHeight > body.clientHeight)).toBe(true)
+  const strip = () => page.$eval('.tp-dialog-body', (body) => getComputedStyle(body, '::after').opacity)
+  await expect.poll(strip, 'says that there is more to see').toBe('1')
+  await page.$eval('.tp-dialog-body', (body) => body.scrollTo(0, body.scrollHeight))
+  await expect.poll(strip, 'at the end').toBe('0')
 })

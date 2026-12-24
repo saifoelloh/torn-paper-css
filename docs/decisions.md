@@ -206,6 +206,10 @@ Two calendars beside one field would confuse. Chrome and Safari have a name for 
 
 `step` was dropped: a closed day is a list of dates more often than a rhythm. Two months side by side and choosing a year from a list were left out; for a birthday people type.
 
+## A dialog says that it goes on
+
+On a small screen the sheet of a dialog ended in its torn edge while buttons were still hidden below, so it looked finished. The fade of a wide table was tried first: it made the last button look disabled. A crease with a shadow looked like a divider. Now a strip of the sheet, folded up, lies over the lower end with an arrow, until people have scrolled to it. A browser without scroll timelines shows no strip.
+
 ## The README installs a packed copy
 
 `npm install ../thorn-paper-css` makes a link. Next.js finds the styles through it, but not the script, because Turbopack does not follow a link out of the project. Its `turbopack.root` helps, and then it builds in a second folder. `npm install --install-links` copies, but the next `npm install` makes a link of it again. A `.tgz` stays what it is, in every bundler.
