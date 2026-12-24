@@ -388,6 +388,15 @@ test('combobox: the list is as wide as the field and never over it, also with li
   }
   await page.evaluate(() => (document.documentElement.dir = 'rtl'))
   for (const [top, height, side] of [[40, 640, 'below'], [500, 640, 'above'], [20, 260, 'below']]) expect(await place(top, height)).toEqual([side, 4])
+
+  // An app that shows or hides a message above the field while people type.
+  await page.$eval('form', (form) => form.addEventListener('input', () => (form.style.top = '60px')))
+  await field.fill('ba')
+  const gap = async () => {
+    const [at, list] = [await field.boundingBox(), await sheet.boundingBox()]
+    return Math.round(list.y - at.y - at.height)
+  }
+  await expect.poll(gap).toBe(4)
 })
 
 test('combobox: the app replaces the options while people type', async ({ page }) => {

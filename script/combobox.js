@@ -48,6 +48,7 @@ export function combobox({ all, named, on, set, usable }) {
     if (active && (active.hidden || !list.contains(active) || textOf(active) !== activeText)) activate()
     showCount(count)
     place()
+    requestAnimationFrame(place) // the app hears of the text after us, and may move the field with a message
   }
 
   /** Below the field, or above it where there is more room. An on-screen keyboard makes only the visual viewport smaller. */
