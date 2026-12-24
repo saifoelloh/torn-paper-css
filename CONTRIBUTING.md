@@ -68,6 +68,8 @@ Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
 6. With forced colours, more contrast or print, it is plain paper with a border.
 7. Right to left it is mirrored: `margin-inline-start` and not `margin-left`. What has a side anyway, such as an image, gets a `@variant tp-rtl`, as in [`alert.css`](src/components/alert.css), and around the `&::before`. Inside it, the rule is left out without a warning, because nothing may follow a pseudo-element in a selector.
 
+What is only ink, such as [`link.css`](src/components/link.css), has no paper, and 4 to 6 are not for it.
+
 [docs/decisions.md](docs/decisions.md) explains why, and what Safari does differently.
 
 ## Add a component
@@ -84,7 +86,7 @@ Done means:
 - [ ] Same variable names as the others. No class name inside a selector, no `@apply` inside `@utility`.
 - [ ] Colours come from the tokens in `src/tokens.css`.
 - [ ] Every state and variant is in the catalogue, in realistic use.
-- [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left (`?dir=rtl`), forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
+- [ ] Looked at, not only tested: light, dark, on `tp-ground` and on one bright paper (in the developer tools, change the class of its section to `tp-ground`, or add `tp-stock-yellow`), at 320px, with text at 200%, right to left (`?dir=rtl`), forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
 - [ ] If it needs the script or the user's own JavaScript, `docs/script.md` says in one line what is missing without it.
 - [ ] One row in `docs/classes.md`, and its name in the table of the README. The example is in the catalogue, and `npm run docs` has copied it to `docs/components.md`. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
