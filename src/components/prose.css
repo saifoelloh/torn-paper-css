@@ -120,6 +120,17 @@
         overflow-x: auto;
         direction: ltr; /* code is, in every language */
         font-size: 0.9375rem;
+
+        /* The far side fades while there is more to see, as in tp-table-scroll. Here the mask also tears the edges. */
+        @supports (animation-timeline: scroll()) {
+          mask-image: linear-gradient(to right, #000 calc(100% - var(--tp-fade)), #0000), var(--tp-scrap-mask);
+          mask-repeat: no-repeat, repeat, var(--tp-edge-repeat);
+          mask-position: 0 0, 0 0, 0 0, 0 100%, 0 0, 100% 0;
+          mask-composite: intersect, subtract, add, add, add;
+          animation: tp-fade-code linear both;
+          animation-timeline: scroll(self inline);
+          animation-range: calc(100% - 4rem) 100%;
+        }
       }
 
       /* it can be focused when it scrolls; a mask would cut the frame off */
@@ -172,5 +183,17 @@
         }
       }
     }
+  }
+}
+
+@property --tp-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes tp-fade-code {
+  from {
+    --tp-fade: 4rem;
   }
 }
