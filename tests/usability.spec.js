@@ -20,7 +20,7 @@ test('nothing widens the page: text at 200%, or a word that cannot be broken', a
   await page.goto(catalogue)
   await unfold(page)
   await page.evaluate(() => {
-    for (const element of document.querySelectorAll('h2, summary, legend, .tp-alert, .tp-badge, .tp-label, .tp-hint, .tp-error, .tp-fold > p, .tp-list > li:not(.flex), dd, .tp-prose > p, p.tp-prose, blockquote, caption span, .tp-table-empty > p'))
+    for (const element of document.querySelectorAll('h2, summary, legend, .tp-alert, .tp-badge, .tp-label, .tp-hint, .tp-error, .tp-fold > p, .tp-list > li:not(.flex), dd, .tp-prose > p, p.tp-prose, blockquote, caption span, .tp-table-empty > p, .tp-breadcrumb [aria-current]'))
       if (!element.closest('td:not(.tp-table-empty), th')) element.append(' keuangan.pusat@tokosinarabadisejahterabersama.co.id')
   })
   expect(await overflow(page), 'long words at 320px').toBe(0)

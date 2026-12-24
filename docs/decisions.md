@@ -78,6 +78,10 @@ The navigation is one list, not two. From `md` CSS shows the closed popover as a
 
 A fixed fade on the right also covered the last column, often the amounts, after scrolling to the end. The fade is now driven by the scroll position and disappears at the end. Browsers without scroll-driven animations show no fade; the cut-off column is the hint there.
 
+## Buttons keep their words whole
+
+`overflow-wrap: anywhere` on `tp-btn` and `tp-choice` would keep a long email address on a phone. It also makes the smallest width of a button one letter wide: next to a sentence in a flex row, "Remind" shrank from 109px to 73px and broke in the middle. A short word next to a long text is far more common, so whoever puts an address in a button adds `wrap-anywhere`. The steps of `tp-breadcrumb` go to the next line first, so they can have it.
+
 ## Padding is in px
 
 The depth of a tear is in px, so the padding that keeps text clear of it is too. With padding in rem, text at 200% left so little room on a phone that words broke in the middle. Heights and font sizes stay in rem and grow with the text.
