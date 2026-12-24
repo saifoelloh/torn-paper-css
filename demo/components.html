@@ -306,7 +306,7 @@
         <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:px-10" id="input-groups">
           <div>
             <h2 class="tp-heading text-2xl">Input groups and sizes</h2>
-            <p class="tp-prose mt-2">An input and what belongs to it, in one hole. Name the unit in <code>aria-describedby</code> too, so that a screen reader says “Price, 1.250.000, Rp”. The small and the large size are as high as the buttons of that size.</p>
+            <p class="tp-prose mt-2">An input and what belongs to it, in one hole. A phone number keeps <code>dir="ltr"</code> on an Arabic page. Name the unit in <code>aria-describedby</code> too, so that a screen reader says “Price, 1.250.000, Rp”. The small and the large size are as high as the buttons of that size.</p>
           </div>
           <div class="grid grid-cols-1 gap-5 md:grid-cols-2" data-example="Units and buttons">
             <div class="tp-field">
@@ -340,13 +340,22 @@
             </div>
           </div>
           <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div class="tp-field">
-              <label class="tp-label" for="share">Link to the invoice</label>
-              <div class="tp-input tp-input-group"><input id="share" value="shop.example/i/2041" readonly /><button class="tp-btn tp-btn-sm">Copy link</button></div>
+            <div data-example="A choice before the input">
+              <div class="tp-field">
+                <label class="tp-label" for="phone">Phone</label>
+                <div class="tp-input tp-input-group" dir="ltr">
+                  <select aria-label="Country code"><option>+62</option><option>+49</option></select>
+                  <input id="phone" type="tel" value="812 3456 7890" />
+                </div>
+              </div>
             </div>
             <div class="tp-field">
               <label class="tp-label" for="tax">Tax, fixed by law</label>
               <div class="tp-input tp-input-group"><input id="tax" value="11" disabled aria-describedby="tax-unit" /><span id="tax-unit">%</span></div>
+            </div>
+            <div class="tp-field md:col-span-2">
+              <label class="tp-label" for="share">Link to the invoice</label>
+              <div class="tp-input tp-input-group"><input id="share" value="shop.example/i/2041" readonly /><button class="tp-btn tp-btn-sm">Copy link</button></div>
             </div>
           </div>
           <div class="flex flex-wrap gap-3" data-example="Small">

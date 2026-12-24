@@ -55,6 +55,11 @@
       --tp-end: left;
     }
 
+    /* A phone number stays left to right on an Arabic page. Not `:dir(ltr)`: Chrome can match it after a script has turned the page. */
+    &[dir="ltr"] {
+      --tp-end: right;
+    }
+
     :nth-child(even) > & {
       --tp-shift: 137px;
     }

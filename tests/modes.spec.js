@@ -64,6 +64,7 @@ test('a wrong field differs from a right one with forced colours', async ({ page
   for (const field of await controls(page, ':is(input, select, textarea):not([type=submit], :disabled, [readonly], [aria-invalid], :checked, :indeterminate)')) {
     const changed = await changedPixels(page, field, () => field.evaluate((element) => element.setAttribute('aria-invalid', 'true')), 2)
     if (changed < 40) unmarked.push(`${await tag(field)}: ${changed} px`)
+    await field.evaluate((element) => element.removeAttribute('aria-invalid')) // or a second field in the same hole changes nothing
   }
   expect(unmarked).toEqual([])
 })

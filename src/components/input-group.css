@@ -31,6 +31,33 @@
       }
     }
 
+    /* A country code or a currency: as wide as its words, with our arrow and the perforation as images, for a select has no ::after */
+    & > select:has(+ input) {
+      flex: none;
+      padding-inline-end: 42px;
+      appearance: none;
+      background-image: radial-gradient(circle, var(--tp-color-line) 1.5px, #0000 2px), var(--tp-image-chevron), linear-gradient(currentColor 0 0);
+      background-repeat: repeat-y, no-repeat, no-repeat;
+      background-position: var(--tp-end) 50%, var(--tp-end) 14px center, 0 calc(50% + 0.7em);
+      background-size: 4px 8px, auto, 100% 0;
+      background-origin: padding-box, padding-box, content-box;
+
+      /* The frame is around both, so a line under the words says which one it is. Firefox does not underline a select. */
+      &:focus-visible {
+        background-size: 4px 8px, auto, 100% 3px;
+      }
+
+      @media (forced-colors: active) {
+        padding-inline-end: 0;
+        appearance: auto;
+        background-image: none;
+
+        &:focus-visible {
+          outline: 2px solid;
+        }
+      }
+    }
+
     & > span {
       display: flex;
       flex: none;

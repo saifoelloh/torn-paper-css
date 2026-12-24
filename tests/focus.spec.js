@@ -16,7 +16,7 @@ for (const [theme, part] of ['light', 'dark'].flatMap((theme) => Array.from({ le
     const all = await controls(page, ':not(:disabled, a:not([href]))')
     for (const control of all.filter((_, index) => index % parts === part)) {
       await page.evaluate(() => document.activeElement.blur())
-      const framed = await control.evaluateHandle((element) => (element.matches('.tp-input-group > input') ? element.parentElement : element))
+      const framed = await control.evaluateHandle((element) => (element.matches('.tp-input-group > :is(input, select)') ? element.parentElement : element))
       const changed = await changedPixels(page, framed, () => control.focus())
       const needed = await framed.evaluate((element) => {
         const boxes = [...element.getClientRects()]

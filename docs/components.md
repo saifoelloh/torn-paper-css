@@ -194,7 +194,7 @@ A control with its label, a hint and what is wrong with it. Name the hint and th
 
 ### Input groups and sizes
 
-An input and what belongs to it, in one hole. Name the unit in `aria-describedby` too, so that a screen reader says “Price, 1.250.000, Rp”. The small and the large size are as high as the buttons of that size.
+An input and what belongs to it, in one hole. A phone number keeps `dir="ltr"` on an Arabic page. Name the unit in `aria-describedby` too, so that a screen reader says “Price, 1.250.000, Rp”. The small and the large size are as high as the buttons of that size.
 
 ```html
 <!-- Units and buttons -->
@@ -226,6 +226,15 @@ An input and what belongs to it, in one hole. Name the unit in `aria-describedby
     <input id="fee" value="five thousand" aria-invalid="true" aria-describedby="fee-unit fee-error" />
   </div>
   <p class="tp-error" id="fee-error">Write it in digits, such as 5.000.</p>
+</div>
+
+<!-- A choice before the input -->
+<div class="tp-field">
+  <label class="tp-label" for="phone">Phone</label>
+  <div class="tp-input tp-input-group" dir="ltr">
+    <select aria-label="Country code"><option>+62</option><option>+49</option></select>
+    <input id="phone" type="tel" value="812 3456 7890" />
+  </div>
 </div>
 
 <!-- Small -->
