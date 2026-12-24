@@ -15,6 +15,7 @@ Tested in light and dark:
 
 - Say the status in words. The signs of the tones help, but a badge has none, so write "**Failed.** Check the address" and not only a red strip.
 - Connect hints and errors to their control with `aria-describedby`.
+- Do not limit a text with `maxlength`: it silently cuts what people paste. Say the limit in a `tp-hint`, and mark a longer text as wrong. A code of a fixed length, as in `tp-otp`, is fine.
 - Use `readonly` for a value that people need to read, and `disabled` only for what is not available yet. Disabled fields are faded.
 - Give a button that shows only an icon an `aria-label`.
 - A link that skips the navigation is a `tp-btn` out of sight: `tp-btn fixed start-2 -top-40 z-10 focus:top-2`. With `sr-only` and `not-sr-only` it would lose its padding.

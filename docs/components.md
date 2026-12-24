@@ -801,7 +801,7 @@ The last step of a breadcrumb is the page itself, with `aria-current="page"`. Sa
 
 ### Steps
 
-Where people are in a task of several steps. Put `aria-current="step"` on one of them; those before it get a tick. It only shows the place: the buttons to go on or back are yours.
+Where people are in a task of several steps. Put `aria-current="step"` on one of them; those before it get a tick. The last one is the result, such as “Delivered”, and people are there when all is done. It only shows the place: the buttons to go on or back are yours.
 
 ```html
 <!-- Steps -->
