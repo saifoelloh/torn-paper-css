@@ -2,6 +2,7 @@
 @utility tp-badge {
   @layer tp.base {
     --tp-paper: var(--tp-color-tray);
+    --tp-ink: var(--tp-color-ink);
 
     display: inline-block;
     max-width: 100%;
@@ -9,7 +10,7 @@
     font-size: 0.8125rem;
     font-weight: 700;
     line-height: 1.4;
-    color: var(--tp-color-ink);
+    color: var(--tp-ink);
     background-color: var(--tp-paper);
     background-image: var(--tp-scrap-lips), linear-gradient(color-mix(in srgb, var(--tp-paper) 65%, transparent) 0 0), var(--tp-image-crumple);
     background-repeat: var(--tp-edge-repeat), repeat, repeat;

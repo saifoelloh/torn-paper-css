@@ -5,6 +5,7 @@
 @utility tp-alert {
   @layer tp.base {
     --tp-paper: var(--tp-color-info-tint);
+    --tp-ink: var(--tp-color-ink);
     --tp-link: var(--tp-color-ink); /* blue is too faint in the folds of a tint */
     --tp-focus: var(--tp-color-action-ink);
     --tp-muted: var(--tp-color-muted);
@@ -19,7 +20,7 @@
     isolation: isolate;
     padding: 20px 28px;
     padding-inline-start: calc(36px + 1.5rem);
-    color: var(--tp-color-ink);
+    color: var(--tp-ink);
 
     @variant rtl {
       --tp-start: right;

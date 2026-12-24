@@ -28,7 +28,7 @@ Put `tp-ground` on the body and everything else on sheets. Tear the sides where 
 
 ### Coloured sheets
 
-For the one thing on a page that must be seen. On pink, blue and yellow, text, links and buttons stay readable. For any other colour use `tp-paper-*` and choose the text colour yourself; dark text also needs `tp-crumple-45`, because dark mode makes folds stronger. `bg-*` is wrong here: it shows as a rectangle behind the torn edge.
+For the one thing on a page that must be seen. On pink, blue and yellow, text, links and buttons stay readable. For any other colour use `tp-paper-*`: text, links and hints on it turn black or white, whichever is readable. Black text also needs `tp-crumple-45`, because dark mode makes folds stronger. `bg-*` is wrong here: it shows as a rectangle behind the torn edge.
 
 ```html
 <!-- Coloured sheets -->
@@ -47,7 +47,7 @@ For the one thing on a page that must be seen. On pink, blue and yellow, text, l
   <label class="tp-choice"><input class="tp-check" type="checkbox" /> Mail me this every Monday</label>
   <div class="mt-2 flex flex-wrap gap-4"><button class="tp-btn">Save</button><a class="tp-btn tp-btn-ghost" href="#tables">Show invoices</a></div>
 </div>
-<div class="tp-paper tp-paper-emerald-200 tp-crumple-45 tp-torn p-[28px] text-emerald-950">
+<div class="tp-paper tp-paper-emerald-200 tp-crumple-45 tp-torn p-[28px]">
   <h3 class="tp-heading text-xl">All paid up</h3>
   <p class="mt-2">Any colour of Tailwind or your own.</p>
 </div>

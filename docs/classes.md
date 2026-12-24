@@ -43,7 +43,7 @@ The order of the classes never matters, variants such as `md:` and `hover:` work
 | `tp-torn-5`, `tp-torn-[24px]` | How deep the tear is, next to one of the classes above. The default is 18px. |
 | `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text, and at most 70 under dark text. |
 | `tp-stock-pink`, `tp-stock-blue`, `tp-stock-yellow` | Coloured sheets, with a text colour that stays readable. The plain `tp-btn` stands out on them; `tp-btn-primary` is blue, also on blue paper. |
-| `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. You choose the text colour. With dark text add `tp-crumple-45`, because dark mode makes folds stronger. |
+| `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. Text, links, hints and errors on it turn black or white, whichever is readable. That needs the browsers named under [one brand colour](theming.md#colours-and-dark-mode); for older ones choose the text colour yourself. A sheet with black text also needs `tp-crumple-45`, because dark mode makes folds stronger. |
 | `tp-rip` | With `tp-paper`: the page itself torn open across the full width. Use one per page. |
 
 Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `tp-btn tp-paper-emerald-200`. A background shows as a rectangle behind the torn edge.

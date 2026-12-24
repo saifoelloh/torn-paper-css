@@ -12,6 +12,7 @@ const papers = [
   ['tp-paper tp-stock-pink'],
   ['tp-paper tp-stock-blue'],
   ['tp-paper tp-stock-yellow'],
+  ['tp-paper tp-paper-emerald-200 tp-crumple-45'],
   ...['info', 'success', 'warning', 'danger'].map((tone) => [`tp-alert tp-tone-${tone}`, muted]),
   ['fold', muted, action, danger], // and a menu item under the pointer
 ]
@@ -41,7 +42,7 @@ for (const theme of ['light', 'dark']) {
     const pressed = ['tp-btn', 'tp-btn tp-btn-primary', 'tp-btn tp-btn-danger'].map(
       (name) => `<button class="${name}" style="--tp-crumple:var(--tp-crumple-pressed)">Pressed ${name}, wide enough for a fold</button>`,
     )
-    await page.evaluate((html) => (document.body.innerHTML = html), [...blocks, ...papers.slice(0, 5).map(([paper]) => nested(paper)), ...pressed].join(''))
+    await page.evaluate((html) => (document.body.innerHTML = html), [...blocks, ...papers.slice(0, 6).map(([paper]) => nested(paper)), ...pressed].join(''))
     const worst = {}
     for (const { text, ratio } of await measureText(page)) worst[text] = Math.min(worst[text] ?? Infinity, ratio)
     expect(Object.entries(worst).filter(([, ratio]) => ratio < 4.5)).toEqual([])

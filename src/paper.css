@@ -160,9 +160,29 @@
   }
 }
 
+/*
+ * What is written on it follows: white, or black on a paper that is too bright for white, as for `on-action` in tokens.css.
+ * Not in print, where the paper is left out.
+ */
 @utility tp-paper-* {
   @layer tp {
     --tp-paper: --value(--color-tp-*, --color-*, [*]);
+
+    @media not print {
+      @supports (color: color(from red xyz-d65 calc(x + 1) y z)) {
+        --tp-ink: color(
+          from var(--tp-paper) xyz-d65 clamp(0, (0.183 - y) * 99999, 0.9505) clamp(0, (0.183 - y) * 99999, 1) clamp(0, (0.183 - y) * 99999, 1.089) / 1
+        );
+        --tp-link: var(--tp-ink);
+        --tp-muted: var(--tp-ink);
+        --tp-error: var(--tp-ink);
+
+        /* The ring around a button lies on the sheet, not on the paper of the button. */
+        &:not(button, a, input, label) {
+          --tp-focus: var(--tp-ink);
+        }
+      }
+    }
   }
 }
 

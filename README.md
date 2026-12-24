@@ -51,7 +51,7 @@ The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
 
 - A variant goes next to its component: `tp-btn tp-btn-primary`. Your own utilities always win: `tp-btn px-10`.
 - States come from HTML, not from classes: `disabled`, `aria-invalid="true"`, `aria-busy="true"`.
-- Paper takes its colour from `tp-paper-*`, not from `bg-*`: `tp-btn tp-paper-emerald-200`.
+- Paper takes its colour from `tp-paper-*`, not from `bg-*`: `tp-btn tp-paper-emerald-200`. The text on it turns black or white.
 - One brand colour is enough, for light and dark mode: `:root { --tp-color-action: #7a1fa2; }`.
 
 ## Components
