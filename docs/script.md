@@ -108,7 +108,7 @@ toast('Invoice saved', { tone: 'success' }) // or 'info', 'warning', 'danger'
 const close = toast('Invoice deleted', { action: { label: 'Undo', onClick: restore } })
 ```
 
-- It goes away after 8 seconds; `time` sets other milliseconds, and `0` lets it stay. The time starts again after the pointer or the focus was on a toast, or the window was hidden. With an `action` it always stays until someone closes it.
+- It goes away after 8 seconds; `time` sets other milliseconds, and `0` lets it stay. The time starts again after the pointer or the focus was on a toast, or the window was hidden. With an `action` it stays until someone closes it. Give a `time` there only if the page has the same button somewhere else: not everyone gets to a toast in time.
 - A screen reader reads it out, and the focus stays where it is. Say nothing important only in a toast.
 - An open modal dialog blocks everything outside it. If you show toasts from inside one, put a second copy of the region in that dialog.
 

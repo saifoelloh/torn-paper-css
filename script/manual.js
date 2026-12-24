@@ -305,7 +305,7 @@ function watch() {
 }
 
 /** Copies the note that waits, hidden, in the region. So the class names are the page's own, with any prefix. */
-export function toast(text, { tone = 'info', action, time = 8000 } = {}) {
+export function toast(text, { tone = 'info', action, time = action ? 0 : 8000 } = {}) {
   const modal = [...document.querySelectorAll('dialog:modal')].pop()
   const pattern = modal?.querySelector('[data-tp="toast"]') ?? document.querySelector('[data-tp="toast"]')
   if (!pattern) {
@@ -329,7 +329,7 @@ export function toast(text, { tone = 'info', action, time = 8000 } = {}) {
   }
   function wait() {
     clearTimeout(timer)
-    if (!action && time > 0 && time < Infinity && !isHeld()) timer = setTimeout(close, time)
+    if (time > 0 && time < Infinity && !isHeld()) timer = setTimeout(close, time)
   }
 
   note.querySelector('[data-tp="text"]').textContent = text

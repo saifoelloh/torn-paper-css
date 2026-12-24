@@ -187,7 +187,7 @@ test('an alert that is closed gives the focus to what comes next, and the app ca
   await expect(page.locator('#before')).toBeFocused()
 })
 
-test('toast: its time stops while someone is on it, and there is none with an action', async ({ page }) => {
+test('toast: its time stops while someone is on it, and with an action it has one only if you say so', async ({ page }) => {
   await page.clock.install()
   await open(page, `<button id="button">Save</button>${toasts('toasts')}<dialog id="dialog" aria-label="Send">${toasts('inside')}</dialog>
     <button id="low" style="position: absolute; top: 650px">Low</button><p style="height: 200vh"></p>`)
@@ -195,7 +195,7 @@ test('toast: its time stops while someone is on it, and there is none with an ac
   await page.locator('#button').focus()
   await page.evaluate(() => {
     tp.toast('<b>Saved</b>', { tone: 'success' })
-    tp.toast('Deleted', { action: { label: 'Undo', onClick: () => (window.undone = true) }, time: 1000 })
+    tp.toast('Deleted', { action: { label: 'Undo', onClick: () => (window.undone = true) } })
   })
   await expect(page.locator('#button')).toBeFocused()
   await expect(notes.locator('p')).toHaveText(['Deleted', '<b>Saved</b>'])
@@ -225,8 +225,10 @@ test('toast: its time stops while someone is on it, and there is none with an ac
   await expect(notes).toHaveCount(0)
   await expect(page.locator('#button')).toBeFocused()
 
-  await page.evaluate(() => (document.getElementById('dialog').showModal(), tp.toast('Sent')))
+  await page.evaluate(() => (document.getElementById('dialog').showModal(), tp.toast('Sent', { action: { label: 'Undo', onClick() {} }, time: 1000 })))
   await expect(page.locator('#inside .tp-toast:visible')).toHaveText(/Sent/)
+  await page.clock.runFor(1000)
+  await expect(notes).toHaveCount(0)
 })
 
 test('a dialog opens and closes in a browser without command and commandfor', async ({ page }) => {

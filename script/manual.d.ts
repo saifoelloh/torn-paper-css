@@ -4,9 +4,9 @@ export function start(root?: Document | ShadowRoot): () => void
 export interface ToastOptions {
   /** Default: `'info'`. */
   tone?: 'info' | 'success' | 'warning' | 'danger'
-  /** A button in the toast. A toast with an action stays until someone closes it. */
+  /** A button in the toast. A toast with an action stays until someone closes it, unless you give a `time`. */
   action?: { label: string; onClick: () => void }
-  /** Milliseconds until it goes away, 8000 by default. `0`: it stays. */
+  /** Milliseconds until it goes away. `0`: it stays. Default: 8000, or 0 with an `action`. */
   time?: number
 }
 
