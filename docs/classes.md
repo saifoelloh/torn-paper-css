@@ -85,12 +85,12 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-heading` | Display type. Set the size with `text-*`. |
 | `tp-table` | On a `tp-paper`. Inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
 | `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell whose value needs one. Cells without it share the first line: a checkbox, a name, a menu. Only headings with something to press stay visible; a checkbox there needs words, such as `<span class="sm:hidden">All</span>`. For shorter receipts, `max-sm:flex-none max-sm:shadow-none` on a cell with a short value puts it beside its neighbours. Browsers may stop announcing it as a table then; the names of the columns are still read. |
-| `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. If your code changes `start` later, make the list again: Chrome and Safari keep the old numbers. |
+| `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. `type="a"` on an `<ol>` counts with letters. If your code changes `start` later, make the list again: Chrome and Safari keep the old numbers. |
 | `tp-fold` | An accordion, on `<details>` with one element after the `<summary>`. The same `name` on several keeps only one open. |
 | `tp-crease`, `tp-perforation` | On `<hr>`. A perforation comes before a part that can be detached, such as a total. |
 | `tp-avatar` | Around an `<img>`, or around two letters with `role="img"` and an `aria-label`. Set the size with `size-*`. |
 | `tp-kbd` | A key, on `<kbd>`. |
-| `tp-prose` | Around text from an editor. Put `tp-crumple-15` on the sheet. Components inside the text keep their own look. |
+| `tp-prose` | Around text from an editor. Put `tp-crumple-15` on the sheet. `type="a"` or `"i"` on an `<ol>` counts with letters or Roman numbers, always small ones; for capitals add `list-[upper-alpha]`. Components inside the text keep their own look. |
 | `tp-calendar` | On a `<table>`. The [script](script.md) fills it, and writes the chosen day or period in date fields. Without it, only the look for a date script of your own, with a `<button>` per day. |
 | `tp-carousel` | On a list of sheets that scrolls sideways and snaps. It needs `tabindex="0"` and an `aria-label`. |
 

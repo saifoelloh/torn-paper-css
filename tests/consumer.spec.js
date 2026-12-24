@@ -29,7 +29,8 @@ test('utilities beat modifiers, and modifiers beat bases, in any class order', a
     <div id="hex" class="tp-paper tp-paper-[#0000ff]">a</div>
     <button id="green" class="tp-btn tp-paper-[#00ff00]">a</button>
     <div class="tp-alert tp-tone-danger"><span id="badge" class="tp-badge">a</span></div>
-    <div class="tp-prose"><a id="in-text" class="tp-btn" href="#">a</a><a id="link" href="#">a</a></div>
+    <div class="tp-prose"><a id="in-text" class="tp-btn" href="#">a</a><a id="link" href="#">a</a><h6 id="small-heading">a</h6><ol id="letters" type="a"><li>a</li></ol></div>
+    <ol class="tp-list" type="a"><li id="lettered">a</li></ol>
     <select id="select" class="tp-input" aria-invalid="true"></select>
     <div dir="rtl" lang="en"><select id="rtl" class="tp-input"></select><span id="spinner" class="tp-spinner"></span><div dir="ltr"><select id="back" class="tp-input"></select></div></div>
     <h2 id="arabic" class="tp-heading text-5xl" lang="ar">a</h2><h2 id="loose" class="tp-heading text-5xl leading-loose" lang="ar">a</h2>
@@ -45,6 +46,9 @@ test('utilities beat modifiers, and modifiers beat bases, in any class order', a
   expect(await style(page, '#badge', 'background-color')).toBe('rgb(226, 231, 230)') // not the tone of the alert
   expect(await style(page, '#link', 'text-decoration-line')).toBe('underline')
   expect(await style(page, '#in-text', 'text-decoration-line')).toBe('none') // tp-prose styles plain elements only
+  expect(await style(page, '#small-heading', 'font-weight')).toBe('800') // an editor offers six levels
+  expect(await style(page, '#letters', 'list-style-type')).toBe('lower-alpha') // or "see point b" points at nothing
+  expect(await style(page, '#lettered', 'content', '::before')).toContain('lower-alpha')
   expect(await style(page, '#hex', 'background-color', '::after')).toBe('rgb(0, 0, 255)')
   expect(await style(page, '#green', 'background-color', '::after')).toBe('rgb(0, 255, 0)')
   expect(await style(page, '#hex', 'color')).toBe('color(xyz-d65 0.9505 1 1.089)') // white on dark paper, black on bright paper

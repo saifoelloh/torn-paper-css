@@ -12,7 +12,7 @@
         margin-block-start: 1rem;
       }
 
-      :where(h1, h2, h3, h4) {
+      :where(h1, h2, h3, h4, h5, h6) {
         font-family: var(--tp-font-display);
         font-stretch: 75%;
         font-weight: 800;
@@ -37,7 +37,7 @@
         font-size: 1.25rem;
       }
 
-      > :where(* + :is(h1, h2, h3, h4)) {
+      > :where(* + :is(h1, h2, h3, h4, h5, h6)) {
         margin-block-start: 2rem;
       }
 
@@ -64,6 +64,15 @@
 
       :where(ol) {
         list-style: decimal;
+      }
+
+      /* "See point b." A selector does not tell `a` from `A`. */
+      :where(ol[type="a"]) {
+        list-style: lower-alpha;
+      }
+
+      :where(ol[type="i"]) {
+        list-style: lower-roman;
       }
 
       :where(li + li, li > :is(ul, ol)) {

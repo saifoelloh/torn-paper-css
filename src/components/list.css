@@ -18,13 +18,25 @@
       }
     }
 
+    &:is(ol) {
+      --tp-count: decimal;
+    }
+
+    &:is(ol[type="a"]) {
+      --tp-count: lower-alpha;
+    }
+
+    &:is(ol[type="i"]) {
+      --tp-count: lower-roman;
+    }
+
     &:is(ol) > :where(li) {
       position: relative;
       padding-inline-start: 2.5rem;
 
       /* The browser counts, so `start` and `reversed` work. A long number grows away from the text. */
       &::before {
-        content: counter(list-item) ".";
+        content: counter(list-item, var(--tp-count)) ".";
         position: absolute;
         inset-inline-end: calc(100% - 2.25rem);
         min-width: calc(2.25rem - 4px);
