@@ -1,6 +1,7 @@
 /* A sheet pushed in from the side of the screen. Only its inner edge is torn: tp-torn-l, or tp-torn-r and tp-torn-t for the variants. */
 @utility tp-drawer {
   @layer tp.base {
+    --tp-close: 18px; /* for tp-dialog-close */
     --tp-from: 100% 0;
 
     width: min(24rem, 100% - 48px);

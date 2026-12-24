@@ -38,11 +38,12 @@
   }
 }
 
-/* The corner for a close button. It stands before the scrolling part, so it stays put, and the title makes room for it. */
+/* The corner for a close button. It stands before the scrolling part, so it stays put, and the title makes room for it.
+   It sticks out at the top, so it does not lie on what scrolls. In a drawer it cannot: that ends at the edge of the screen. */
 @utility tp-dialog-close {
   @layer tp.base {
     position: absolute;
-    inset-block-start: 18px;
+    inset-block-start: var(--tp-close, -6px);
     inset-inline-end: 18px;
     z-index: 1;
 
