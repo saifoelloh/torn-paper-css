@@ -138,6 +138,7 @@ Talk about a change in an issue or in the pull request. When it settles how some
 ## Commits and language
 
 - One goal per commit. Do not mix a refactor with a change in behaviour.
-- The first line is a short imperative sentence without a prefix or full stop: `Show the focus frame on a date field in Safari`. If the reason is not obvious, add it in the body.
+- The first line follows [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), `type(scope): description`: `fix(input): show the focus frame on a date field in Safari`. The description is imperative, in lower case and without a full stop. If the reason is not obvious, add it in the body.
+- The type is `feat` for something new, `fix` for a repair, or `docs`, `test`, `refactor`, `perf`, `build`, `ci` or `chore`. The scope is the component or the part, such as `tabs`, `script`, `demo` or `readme`. A change that breaks the pages of others has `!` before the colon.
 - No attribution lines.
 - Write everything in English: code, comments, documents, commits, issues, and the text of the catalogue. The catalogue tells about one small Indonesian shop that sends invoices, so the names and the amounts are Indonesian: Toko Sinar, Rp1.250.000.
