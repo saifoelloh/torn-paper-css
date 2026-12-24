@@ -102,7 +102,7 @@
           content: "";
           position: absolute;
           top: 3px;
-          inset-inline-end: 3px;
+          right: 3px; /* from right to left too, as every folded corner */
           width: 10px;
           height: 10px;
           background: currentColor;
