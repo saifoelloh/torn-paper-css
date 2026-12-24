@@ -21,7 +21,8 @@ export const tooWide = (page) =>
       const { left, right } = element.getBoundingClientRect()
       return Math.abs(right + scrollX - innerWidth - wide) < 2 || Math.abs(left + scrollX + wide) < 2 // the second one from right to left
     })
-    return [`${wide}px too wide`, ...farthest.map((element) => element.outerHTML.slice(0, 120))]
+    const innermost = farthest.filter((element) => !farthest.some((other) => other !== element && element.contains(other)))
+    return [`${wide}px too wide`, ...innermost.map((element) => element.outerHTML.slice(0, 120))]
   })
 
 /** How many pixels of an element and its surroundings change by at least `ratio` to 1 when `change` runs. */
