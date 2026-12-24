@@ -39,6 +39,11 @@
       );
     }
 
+    /* Chosen, a plain one is of the paper that lies back. In dark mode the folds alone do not tell it from its neighbours. */
+    &:is([aria-pressed="true"], [aria-current]:not([aria-current="false"]), :has(> :checked)) {
+      --tp-paper: var(--tp-scrap-off, var(--tp-color-tray));
+    }
+
     /* neighbours start elsewhere on the strip, so no two scraps are torn alike */
     &:nth-child(even) {
       --tp-shift: 137px;

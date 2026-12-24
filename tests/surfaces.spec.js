@@ -40,7 +40,7 @@ for (const theme of ['light', 'dark']) {
         : `<div class="${paper}" style="${size}">${texts(paper, colours)}</div>`,
     )
     const pressed = ['tp-btn', 'tp-btn tp-btn-primary', 'tp-btn tp-btn-danger'].map(
-      (name) => `<button class="${name}" style="--tp-crumple:var(--tp-crumple-pressed)">Pressed ${name}, wide enough for a fold</button>`,
+      (name) => `<button class="${name}" aria-pressed="true">Pressed ${name}, wide enough for a fold</button>`,
     )
     await page.evaluate((html) => (document.body.innerHTML = html), [...blocks, ...papers.slice(0, 6).map(([paper]) => nested(paper)), ...pressed].join(''))
     const worst = {}

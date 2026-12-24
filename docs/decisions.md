@@ -142,7 +142,7 @@ A ring looks like any other website, and a crumpling ball needs room that a smal
 
 ## Chosen is a folded corner
 
-A second colour would mean something else on every paper and nothing without colour. A chosen button stays pressed flat, and a corner is folded over, as one marks a page. A ghost button has no corner to fold, so the chosen one gets a scrap.
+A second colour would mean something else on every paper and nothing without colour. A chosen button stays pressed flat, on the paper that lies back, and a corner is folded over, as one marks a page. A ghost button has no corner to fold, so the chosen one gets a scrap.
 
 ## Only what you fill in is a hole
 

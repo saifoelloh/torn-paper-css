@@ -47,7 +47,7 @@
     --tp-crumple-ground: 36%;
     --tp-crumple-sheet: 35%;
     --tp-crumple-action: 60%;
-    --tp-crumple-pressed: 90%;
+    --tp-crumple-pressed: 80%;
 
     /* Controls. Height grows with the text; the padding keeps it clear of the tear, whose depth is in px. */
     --tp-control-height-sm: 2.75rem;
