@@ -62,12 +62,13 @@ function copy(id, texts) {
 }
 
 function receipt(invoice) {
-  const { customer, email, sent, due, payment, remind, note } = invoice
+  const { customer, email, sent, due, payment, remind, reminded, note } = invoice
+  const today = reminded ? ' Reminder sent today.' : ''
   const terms = {
     Paid: `Paid ${payment}.`,
     'Not sent': 'Not sent, because the email address is wrong.',
-    Overdue: `Due ${longDate(due)}, ${plural(daysLate(invoice), 'day')} late.`,
-    Waiting: `Due ${longDate(due)}, ${payment}.${remind ? ' The customer gets a reminder three days before.' : ''}`,
+    Overdue: `Due ${longDate(due)}, ${plural(daysLate(invoice), 'day')} late.${today}`,
+    Waiting: `Due ${longDate(due)}, ${payment}.${remind ? ' The customer gets a reminder three days before.' : ''}${today}`,
   }
   const part = copy('receipt', {
     number: nameOf(invoice),
@@ -159,17 +160,19 @@ function writeFailed() {
 /** The strip across the page. Only two of the examples are late, and a new invoice is not. */
 function writeOverdue() {
   const late = listOf('tab-overdue')
-  const isReminded = late.every(({ reminded }) => reminded)
+  const reminded = late.filter(({ reminded }) => reminded)
+  const [next] = late.filter(({ reminded }) => !reminded)
   const oldest = plural(Math.max(...late.map(daysLate)), 'day')
   $('overdue-title').textContent = `${['Nothing is', 'One invoice is', 'Two invoices are'][late.length]} overdue`
+  const news = !next ? ' You can send the next reminders tomorrow.' : reminded.length ? ` ${reminded[0].customer} got a reminder today.` : ''
   $('overdue-text').textContent = late.length
-    ? `${late.map(({ customer }) => customer).join(' and ')} ${late.length > 1 ? 'owe' : 'owes'} you ${sumOf(late)}. ${late.length > 1 ? 'The oldest' : 'It'} is ${oldest} late.${isReminded ? ' You can send the next reminders tomorrow.' : ''}`
+    ? `${late.map(({ customer }) => customer).join(' and ')} ${late.length > 1 ? 'owe' : 'owes'} you ${sumOf(late)}. ${late.length > 1 ? 'The oldest' : 'It'} is ${oldest} late.${news}`
     : 'Nobody needs a reminder today.'
   $('overdue').classList.toggle('tp-stock-pink', late.length > 0)
   $('overdue').classList.toggle('tp-stock-blue', !late.length)
   $('remind-all').hidden = !late.length
-  $('remind-all').ariaDisabled = isReminded ? 'true' : null // not `disabled`, which would drop the focus
-  $('remind-all').textContent = isReminded ? 'Reminders sent today' : 'Send reminders'
+  $('remind-all').ariaDisabled = next ? null : 'true' // not `disabled`, which would drop the focus
+  $('remind-all').textContent = !next ? 'Reminders sent today' : reminded.length ? `Remind ${next.customer}` : 'Send reminders'
   $('show-overdue').textContent = late.length ? 'Show them' : 'Show all invoices'
 }
 
@@ -233,10 +236,16 @@ function offerUndo(...undo) {
   closeUndo = toast(`${last.name} ${last.done}.${more}`, { tone: last.tone, action: { label: `Undo ${last.name}`, onClick } })
 }
 
-/** Stands for a call to a server. A second press while it runs does nothing. */
+/**
+ * Stands for a call to a server. A second press while it runs does nothing, and nobody can write in the form: that text
+ * would be lost.
+ */
 function work(button, label, done) {
   if (button.ariaBusy === 'true') return
   const text = button.textContent
+  const others = [...(button.form?.elements ?? [])].filter((element) => element !== button)
+  button.focus({ preventScroll: true }) // before its field cannot have the focus any more
+  for (const element of others) element.inert = true
   button.style.minWidth = `${button.offsetWidth}px` // a shorter word must not move what stands next to it
   button.ariaBusy = 'true'
   button.textContent = label
@@ -244,14 +253,15 @@ function work(button, label, done) {
     button.style.minWidth = ''
     button.ariaBusy = null
     button.textContent = text
+    for (const element of others) element.inert = false
     done()
   }, 900)
 }
 
 /* ---- what is wrong with a field ---- */
 
-/** 12,50 is 12.50, and 1,250 and 1 250 are 1250. */
-const pointed = (text) => text.replace(/^([^.,]*),(\d{1,2})$/, '$1.$2')
+/** 12,50 is 12.50, and 1.250,50 is 1250.50. `amountOf` also reads 1,250 and 1 250. */
+const pointed = (text) => text.replace(/^([^.,]*|\$?\s*\d{1,3}(?:\.\d{3})+),(\d{1,2})$/, (_, whole, cents) => `${whole.replaceAll('.', '')}.${cents}`)
 const noteLength = 200 // not as `maxlength`, which silently cuts what people paste
 const amountOf = (text) => Number(pointed(text.trim()).replace(/[$,\s]/g, ''))
 
@@ -266,7 +276,7 @@ function problem({ name, value }) {
   }
   if (name === 'amount') {
     if (!text) return 'Write the amount, for example: 120.50.'
-    if (/^\$?\s*\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(text)) return 'Leave out the point for thousands, and write one only before the cents: 1234.50.'
+    if (/^\$?\s*\d{1,3}(\.\d{3})+$/.test(text)) return 'Write it like this: 1250.50.' // 1.250 can be more than one amount
     if (!/^\$?\s*(\d+|\d{1,3}([,\s]\d{3})+)(\.\d{1,2})?$/.test(pointed(text))) return 'Use digits, and a point before the cents: 120.50.'
     if (!amountOf(text)) return 'The amount has to be more than 0.'
     if (amountOf(text) >= 1_000_000) return 'The amount has to be less than 1,000,000.'
@@ -481,7 +491,7 @@ let cleared // what stood in the form, until people write in it again
 function keepCleared(before) {
   cleared = before
   $('clear').textContent = cleared ? 'Bring my text back' : 'Clear the form'
-  $('new-text').textContent = cleared ? 'To get your text back, press "Bring my text back" at the end of the form.' : 'Only the note can stay empty.'
+  $('new-text').textContent = cleared ? 'To get your text back, press "Bring my text back" before you write.' : 'Only the note can stay empty.'
 }
 
 function clearForm() {

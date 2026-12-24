@@ -49,14 +49,16 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await press('Enter')
   await keyboard.type('Bread')
   await press(next)
-  await keyboard.type('4')
+  await keyboard.type('1.250,50')
   await page.locator('#add-item').click()
   await page.getByRole('button', { name: 'Remove item 3' }).click()
-  await expect(page.locator('#sum')).toHaveText('$16.50') // the comma was read as a point
-  await press('Enter', 'Enter') // the second one, while it is saving, does nothing
+  await expect(page.locator('#sum')).toHaveText('$1,263.00') // the commas were read as points
+  await press('Enter')
+  expect(await page.locator('#note').evaluate((note) => note.inert)).toBe(true) // or what people write now would be lost
+  await press('Enter') // while it is saving, it does nothing
   await expect(toast).toContainText('INV-2048 saved and sent to orders@harbour.example.com.')
   await expect(row).toHaveAttribute('aria-selected', 'true')
-  await expect(row).toContainText('$16.50')
+  await expect(row).toContainText('$1,263.00')
   await expect(page.locator('#new [aria-invalid]')).toHaveCount(0)
   await expect(page.locator('#shown')).toHaveText('8 invoices, page 1 of 2')
 
@@ -83,4 +85,13 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await undo.click()
   await expect(row).toContainText('Harbour Cafe')
   await expect(row.getByRole('button', { name: 'INV-2048', exact: true })).toBeFocused()
+
+  // One of the two late customers gets a reminder, and the page still says so later.
+  const late = page.getByRole('button', { name: 'INV-2044', exact: true })
+  await late.press('Enter')
+  await page.locator('#dialog').getByRole('button', { name: 'Send a reminder' }).press('Enter')
+  await expect(page.locator('#overdue-text')).toContainText('Mill Street Bakery got a reminder today.')
+  await expect(page.locator('#remind-all')).toHaveText('Remind Station Kiosk')
+  await late.press('Enter')
+  await expect(page.locator('#opened')).toContainText('Reminder sent today.')
 })
