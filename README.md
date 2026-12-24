@@ -108,7 +108,7 @@ The order of the classes never matters, variants such as `md:` and `hover:` work
 | `tp-torn` | Tears all edges. Like `border`, it takes sides: `tp-torn-x`, `-y`, `-t`, `-r`, `-b`, `-l`. |
 | `tp-torn-5`, `tp-torn-[24px]` | How deep the tear is, next to one of the classes above. The default is 18px. |
 | `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text, and at most 70 under dark text. |
-| `tp-stock-pink`, `tp-stock-blue`, `tp-stock-yellow` | Coloured sheets, with a text colour that stays readable. |
+| `tp-stock-pink`, `tp-stock-blue`, `tp-stock-yellow` | Coloured sheets, with a text colour that stays readable. The plain `tp-btn` stands out on them; `tp-btn-primary` is blue, also on blue paper. |
 | `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. You choose the text colour. With dark text add `tp-crumple-45`, because dark mode makes folds stronger. |
 | `tp-rip` | With `tp-paper`: the page itself torn open across the full width. Use one per page. |
 
