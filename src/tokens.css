@@ -21,7 +21,7 @@
     --tp-color-danger: #9a220a;
     --tp-color-on-danger: #ffffff;
     --tp-color-danger-ink: var(--tp-color-danger);
-    --tp-color-info-tint: #d2e3f8;
+    --tp-color-info-tint: #bce4ee; /* not the tint of action, or it would vanish on a chosen row */
     --tp-color-success-tint: #d3eacb;
     --tp-color-warning-tint: #ffeda6;
     --tp-color-danger-tint: #fbd8ce;
@@ -103,7 +103,7 @@
         --tp-color-action: #94c0ff;
         --tp-color-action-tint: #1d3b66;
         --tp-color-danger: #ffaa96;
-        --tp-color-info-tint: #1d3b66;
+        --tp-color-info-tint: #0c4a5c;
         --tp-color-success-tint: #24472a;
         --tp-color-warning-tint: #4d3c08;
         --tp-color-danger-tint: #5e2014;
