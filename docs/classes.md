@@ -41,7 +41,7 @@ The order of the classes never matters, variants such as `md:` and `hover:` work
 | `tp-paper` | A sheet. Add your own padding, at least as large as the tear. |
 | `tp-torn` | Tears all edges. Like `border`, it takes sides: `tp-torn-x`, `-y`, `-t`, `-r`, `-b`, `-l`. |
 | `tp-torn-5`, `tp-torn-[24px]` | How deep the tear is, next to one of the classes above. The default is 18px. |
-| `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text, and at most 70 under dark text. |
+| `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text or a table of numbers, and at most 70 under dark text. |
 | `tp-stock-pink`, `tp-stock-blue`, `tp-stock-yellow` | Coloured sheets, with a text colour that stays readable. The plain `tp-btn` stands out on them; `tp-btn-primary` is blue, also on blue paper. |
 | `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. Text, links, hints and errors on it turn black or white, whichever is readable. That needs the browsers named under [one brand colour](theming.md#colours-and-dark-mode); for older ones choose the text colour yourself. A sheet with black text also needs `tp-crumple-45`, because dark mode makes folds stronger. |
 | `tp-rip` | With `tp-paper`: the page itself torn open across the full width. Use one per page. |
@@ -84,7 +84,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | --- | --- |
 | `tp-heading` | Display type. Set the size with `text-*`. |
 | `tp-table` | On a `tp-paper`. Inside a `tp-table-scroll` if it can be wider than a phone. `tp-table-sm` has less air. `tp-table-empty` goes on the only cell of a table without rows. |
-| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell whose value needs one. Cells without it share the first line: a checkbox, a name, a menu. Only headings with something to press stay visible; a checkbox there needs words, such as `<span class="sm:hidden">All</span>`. For shorter receipts, `max-sm:flex-none max-sm:shadow-none` on a cell with a short value puts it beside its neighbours. Browsers may stop announcing it as a table then; the names of the columns are still read. |
+| `tp-table-stack` | Every row becomes a small receipt: `max-sm:tp-table-stack`, with a `data-label` on every cell whose value needs one. Cells without it share the first line: a checkbox, a name, a menu. If they do not fit there, give one a `data-label` too, such as the status. Only headings with something to press stay visible; a checkbox there needs words, such as `<span class="sm:hidden">All</span>`. For shorter receipts, `max-sm:flex-none max-sm:shadow-none` on a cell with a short value puts it beside its neighbours. Browsers may stop announcing it as a table then; the names of the columns are still read. |
 | `tp-list` | Rows on `<ul>` or `<ol>`. On a `<dl>` with a `<div>` around every pair: a receipt, word left, value right. `type="a"` on an `<ol>` counts with letters. If your code changes `start` later, make the list again: Chrome and Safari keep the old numbers. |
 | `tp-fold` | An accordion, on `<details>` with one element after the `<summary>`. The same `name` on several keeps only one open. |
 | `tp-crease`, `tp-perforation` | On `<hr>`. A perforation comes before a part that can be detached, such as a total. |
@@ -117,7 +117,7 @@ A button opens a dialog without JavaScript with `command="show-modal"` and `comm
 
 ## Good to know
 
-- Buttons and inputs are 52px high, so the torn edge stays clear of the text. The `-sm` sizes also have a smaller tear. Nothing is lower than 44px, for fingers; where people only use a mouse, `tp-btn tp-btn-sm h-8 min-h-0 py-0` makes a button of 32px.
+- Buttons and inputs are 52px high, so the torn edge stays clear of the text. The `-sm` sizes also have a smaller tear. Nothing is lower than 44px, for fingers; where people only use a mouse, `tp-btn tp-btn-sm h-8 min-h-0 py-0` makes a button of 32px, and `tp-choice min-h-0 py-0` a checkbox that does not hold a table row open.
 - Prefer `<button>` to `<input type="submit">`. An input has no pseudo-elements, so it has the paper but no shadow.
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
 - `tp-paper` and `tp-alert` work on an element with `popover`, `absolute`, `fixed` or `sticky`, and change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.
