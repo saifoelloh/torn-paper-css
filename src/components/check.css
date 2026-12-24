@@ -11,6 +11,7 @@
     width: 1.75rem;
     height: 1.75rem;
     margin-block: -0.125rem; /* sits on a 1.5rem line of text */
+    vertical-align: middle; /* without a tp-choice around it */
     border: 0;
     border-radius: 0;
     background-color: var(--tp-paper);

@@ -34,7 +34,7 @@ export async function measureText(page) {
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const element = node.parentElement
       if (!node.data.trim() || !element.checkVisibility() || element.closest('script, option, :disabled')) continue
-      if (getComputedStyle(element.closest('caption, th') ?? element).clipPath === 'inset(50%)') continue // only for screen readers
+      if ([element, element.closest('caption, th')].some((one) => one && getComputedStyle(one).clipPath === 'inset(50%)')) continue // only for screen readers
       // only what is visible: an overflowing table or carousel fades out over its last 48px, at the far side
       const scroller = element.closest('.tp-table-scroll, .tp-carousel, pre')
       const fades = scroller?.scrollWidth > scroller?.clientWidth && getComputedStyle(scroller).direction

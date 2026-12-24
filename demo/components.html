@@ -685,14 +685,14 @@
           </div>
           <div data-example="Table that scrolls">
             <div class="tp-table-scroll" tabindex="0" role="region" aria-label="Invoices">
-              <table class="tp-table min-w-140">
+              <table class="tp-table min-w-160">
                 <thead>
-                  <tr><th>Invoice</th><th>Customer</th><th>Status</th><th class="text-end">Amount</th></tr>
+                  <tr><th class="w-16"><span class="sr-only">Chosen</span></th><th>Invoice</th><th>Customer</th><th>Status</th><th class="text-end">Amount</th></tr>
                 </thead>
                 <tbody>
-                  <tr><td>INV-2041</td><td>Ilham Baskara</td><td><span class="tp-badge tp-tone-success">Paid</span></td><td class="text-end">Rp1.250.000</td></tr>
-                  <tr aria-selected="true"><td>INV-2042</td><td>Toko Sinar</td><td><span class="tp-badge tp-tone-warning">Waiting</span></td><td class="text-end">Rp480.000</td></tr>
-                  <tr><td>INV-2043</td><td>Rani Oktavia</td><td><span class="tp-badge tp-tone-danger">Failed</span></td><td class="text-end">Rp3.915.500</td></tr>
+                  <tr><td><label class="tp-choice -m-2 max-w-none px-2"><input class="tp-check" type="checkbox" /><span class="sr-only">INV-2041</span></label></td><td>INV-2041</td><td>Ilham Baskara</td><td><span class="tp-badge tp-tone-success">Paid</span></td><td class="text-end">Rp1.250.000</td></tr>
+                  <tr aria-selected="true"><td><label class="tp-choice -m-2 max-w-none px-2"><input class="tp-check" type="checkbox" checked /><span class="sr-only">INV-2042</span></label></td><td>INV-2042</td><td>Toko Sinar</td><td><span class="tp-badge tp-tone-warning">Waiting</span></td><td class="text-end">Rp480.000</td></tr>
+                  <tr><td><label class="tp-choice -m-2 max-w-none px-2"><input class="tp-check" type="checkbox" /><span class="sr-only">INV-2043</span></label></td><td>INV-2043</td><td>Rani Oktavia</td><td><span class="tp-badge tp-tone-danger">Failed</span></td><td class="text-end">Rp3.915.500</td></tr>
                 </tbody>
               </table>
             </div>
