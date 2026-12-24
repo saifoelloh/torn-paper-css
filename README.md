@@ -402,6 +402,7 @@ What is up to you:
 - When Chrome fills in a field for the user, it replaces the paper with its own flat colour. The torn shape stays.
 - `tp-paper` and `tp-alert` work on an element with `popover`, `absolute`, `fixed` or `sticky`, and change nothing about its place. Tailwind removes the margin that centres a popover; `m-auto` brings it back.
 - For a period in a `tp-calendar` without the script, write `data-range` with `start`, `middle` or `end` on every `<td>` of it, and `aria-pressed="true"` on every button. For one date in a form, `<input class="tp-input" type="date">` needs no script.
+- With more `tp-tabs` than fit on a phone, Chrome starts at the current one. For Safari and Firefox, scroll the row to it yourself.
 - `tp-tabs`, `tp-table-scroll` and `tp-carousel` scroll sideways only if what is around them does not grow with them. In a grid write `grid-cols-1`, and in a flex row `min-w-0` on the item, as for everything that scrolls in Tailwind.
 - The script needs a browser with `popover`: Chrome 114, Firefox 125 or Safari 17.
 - The images are inlined, about 33 KB after gzip, and always included. Component styles are only included when you use them.

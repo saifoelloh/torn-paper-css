@@ -101,6 +101,9 @@
     &:is([aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
       --tp-behind: var(--tp-paper);
       --tp-shade: var(--tp-none);
+      /* In sight on a phone, after a part of the tabs before it. Chrome only, so far. */
+      scroll-initial-target: nearest;
+      scroll-margin-inline-start: 8rem;
       min-height: 3.25rem;
       color: var(--tp-ink);
       outline-color: var(--tp-focus);
