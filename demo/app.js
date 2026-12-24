@@ -140,6 +140,8 @@ function writeList() {
 
 /** Customer → the address of the newest invoice. */
 const addresses = () => new Map(invoices.toReversed().map(({ customer, email }) => [customer, email]))
+/** The same customer, also when people write the name in small letters: [customer, address] or nothing. */
+const known = (name) => [...addresses()].find(([customer]) => customer.toLowerCase() === name.trim().toLowerCase()) ?? []
 
 function writeCustomers() {
   $('customers').replaceChildren(...[...addresses()].sort().map(([customer, email]) => copy('customer-option', { customer, email })))
@@ -523,11 +525,13 @@ $('clear').addEventListener('click', () => {
 $('new').addEventListener('input', () => keepCleared())
 // A customer brings the address along. Another name does not keep it, or the invoice would go to somebody else.
 $('customer').addEventListener('input', ({ target }) => {
-  const known = addresses()
-  const email = known.get(target.value.trim()) ?? ''
-  if (!email && ![...known.values()].includes($('email').value)) return // people wrote it themselves
+  const [, email = ''] = known(target.value)
+  if (!email && ![...addresses().values()].includes($('email').value)) return // people wrote it themselves
   $('email').value = email
   tell($('email'), email && problem($('email')))
+})
+$('customer').addEventListener('change', ({ target }) => {
+  target.value = known(target.value)[0] ?? target.value // or the list would have the customer twice
 })
 
 $('new').addEventListener('submit', (event) => {

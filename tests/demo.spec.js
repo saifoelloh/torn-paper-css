@@ -26,6 +26,11 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await expect(field('Email')).toHaveValue('hello@millstreet.example.com')
   await field('Customer').fill('')
   await expect(field('Email')).toHaveValue('') // or the invoice would go to Mill Street
+  await field('Customer').fill('mill street bakery') // nobody types capitals on a phone
+  await expect(field('Email')).toHaveValue('hello@millstreet.example.com')
+  await field('Customer').blur()
+  await expect(field('Customer')).toHaveValue('Mill Street Bakery') // not a second customer
+  await field('Customer').fill('')
 
   await keyboard.type('Harbour Cafe')
   await expect(page.locator('#clear')).toHaveText('Clear the form') // the example cannot come back over it
