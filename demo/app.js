@@ -36,8 +36,8 @@ const nameOf = ({ number }) => `INV-${number}`
 const totalOf = ({ items }) => items.reduce((sum, [, price]) => sum + price, 0)
 const sumOf = (list) => money(list.reduce((sum, invoice) => sum + totalOf(invoice), 0))
 const daysLate = ({ due }) => Math.round((inDays(0) - due) / 86_400_000)
-const statusOf = (invoice) => (invoice.paid ? 'Paid' : invoice.failed ? 'Not sent' : daysLate(invoice) > 0 ? 'Overdue' : 'Waiting')
-const tones = { Paid: 'tp-tone-success', 'Not sent': 'tp-tone-danger', Overdue: 'tp-tone-warning', Waiting: 'tp-tone-info' }
+const statusOf = (invoice) => (invoice.paid ? 'Paid' : invoice.failed ? 'Not sent' : daysLate(invoice) > 0 ? 'Overdue' : 'Unpaid')
+const tones = { Paid: 'tp-tone-success', 'Not sent': 'tp-tone-danger', Overdue: 'tp-tone-warning', Unpaid: 'tp-tone-info' }
 
 // By the id of the tab: what it shows, and what it says when there is nothing to show.
 const filters = {
@@ -68,7 +68,7 @@ function receipt(invoice) {
     Paid: `Paid ${payment}.`,
     'Not sent': 'Not sent, because the email address is wrong.',
     Overdue: `Due ${longDate(due)}, ${plural(daysLate(invoice), 'day')} late.${today}`,
-    Waiting: `Due ${longDate(due)}, ${payment}.${remind ? ' The customer gets a reminder three days before.' : ''}${today}`,
+    Unpaid: `Due ${longDate(due)}, ${payment}.${remind ? ' The customer gets a reminder three days before.' : ''}${today}`,
   }
   const part = copy('receipt', {
     number: nameOf(invoice),
@@ -85,7 +85,7 @@ function receipt(invoice) {
 /** Shows only the buttons that make sense for this invoice. */
 function offer(part, invoice) {
   const open = ['paid', invoice.reminded ? 'reminded' : 'remind']
-  const possible = ['open', 'delete', ...{ Paid: ['unpaid'], 'Not sent': ['correct'], Overdue: open, Waiting: open }[statusOf(invoice)]]
+  const possible = ['open', 'delete', ...{ Paid: ['unpaid'], 'Not sent': ['correct'], Overdue: open, Unpaid: open }[statusOf(invoice)]]
   for (const button of part.querySelectorAll('[data-do]')) button.hidden = !possible.includes(button.dataset.do)
 }
 
@@ -215,14 +215,15 @@ function show(invoice) {
   $(`open-${invoice.number}`).scrollIntoView({ block: 'center' })
 }
 
-let closeNews
-function say(text) {
-  closeNews?.()
-  closeNews = toast(text, { tone: 'success' })
+let closeNote
+/** One at a time, or they cover the list on a phone. */
+function note(text, options) {
+  closeNote?.()
+  closeNote = toast(text, options)
 }
+const say = (text) => note(text, { tone: 'success' })
 
 const undos = [] // what can be undone, the last one at the end: { where, done, label, restore }
-let closeUndo
 
 /** Below the list, on top of the form and at its items: what was done there last, and a button that undoes it. */
 function writeUndos() {
@@ -237,14 +238,19 @@ function writeUndos() {
 function offerUndo(undo) {
   undos.push(undo)
   writeUndos()
-  if (undo.where !== 'list') return
-  // The place below the list can be out of sight, so there is a note as well. It goes soon, or it would cover the page on a phone.
-  closeUndo?.()
-  closeUndo = toast(undo.done, { tone: undo.tone, time: 10_000, action: { label: undo.label, onClick: () => takeBack(undo) } })
+}
+
+/** For a change in the list. A note says it as well if the row is gone and the place below the list is out of sight. */
+function offerUndoOf(invoice, done, restore) {
+  const undo = { where: 'list', done: `${nameOf(invoice)} ${done}.`, label: `Undo ${nameOf(invoice)}`, restore }
+  offerUndo(undo)
+  const { top, bottom } = document.querySelector('[data-undo="list"]').getBoundingClientRect()
+  if ($(`open-${invoice.number}`) || (top >= 0 && bottom <= innerHeight)) return
+  note(undo.done, { time: 10_000, action: { label: undo.label, onClick: () => takeBack(undo) } })
 }
 
 function takeBack(undo) {
-  closeUndo?.()
+  closeNote?.()
   undos.splice(undos.indexOf(undo), 1)
   writeUndos()
   undo.restore()
@@ -279,10 +285,11 @@ function work(button, label, done) {
 
 /* ---- what is wrong with a field ---- */
 
-/** 12,50 is 12.50, 1.250,50 is 1250.50 and 1.250 is 1250. `amountOf` also reads 1,250 and 1 250. */
-const pointed = (text) => (/^([^.,]*|\$?\s*\d{1,3}(\.\d{3})+)(,\d{1,2})?$/.test(text) ? text.replaceAll('.', '').replace(',', '.') : text)
+/** 12,50 is 12.50, 1.250,50 is 1250.50 and 1.250.000 is 1250000. `amountOf` also reads 1,250 and 1 250. */
+const pointed = (text) => (/^([^.,]*|\$?\s*[1-9]\d{0,2}(\.\d{3})+)(,\d{1,2})?$/.test(text) ? text.replaceAll('.', '').replace(',', '.') : text)
 const noteLength = 200 // not as `maxlength`, which silently cuts what people paste
 const amountOf = (text) => Number(pointed(text.trim()).replace(/[$,\s]/g, ''))
+const inDigits = (amount) => money(amount).slice(1)
 
 /** A sentence that says how to fix it, or nothing when the field is right. */
 function problem({ name, value }) {
@@ -295,6 +302,7 @@ function problem({ name, value }) {
   }
   if (name === 'amount') {
     if (!text) return 'Write the amount, for example: 120.50.'
+    if (/^\$?\s*[1-9]\d{0,2}\.\d{3}$/.test(text)) return `Do you mean ${inDigits(amountOf(text))} or ${inDigits(+text.replace('$', ''))}? Write it like that.`
     if (!/^\$?\s*(\d+|\d{1,3}([,\s]\d{3})+)(\.\d{1,2})?$/.test(pointed(text))) return 'Use digits, and a point before the cents: 120.50.'
     if (!amountOf(text)) return 'The amount has to be more than 0.'
     if (amountOf(text) >= 1_000_000) return 'The amount has to be less than 1,000,000.'
@@ -373,7 +381,7 @@ const actions = {
       invoices = [...invoices, invoice].sort((a, b) => b.number - a.number)
       show(invoice)
     }
-    offerUndo({ where: 'list', done: `${nameOf(invoice)} deleted.`, label: `Undo ${nameOf(invoice)}`, restore })
+    offerUndoOf(invoice, 'deleted', restore)
   },
 }
 
@@ -384,7 +392,7 @@ function markPaid(invoice, paid) {
     invoice.paid = !paid
     show(invoice)
   }
-  offerUndo({ where: 'list', done: `${nameOf(invoice)} marked as ${paid ? 'paid' : 'unpaid'}.`, label: `Undo ${nameOf(invoice)}`, tone: paid ? 'success' : 'info', restore })
+  offerUndoOf(invoice, `marked as ${paid ? 'paid' : 'unpaid'}`, restore)
 }
 
 // The menu marks the part of the page that people went to.
@@ -484,9 +492,9 @@ function addItem(what = '', amount = '') {
 
 $('add-item').addEventListener('click', () => addItem().querySelector('input').focus())
 $('items').addEventListener('input', writeItems)
-// People see at once how their 1.250 was read.
+// People see at once how their 1.250,5 was read.
 $('items').addEventListener('change', ({ target }) => {
-  if (target.name === 'amount' && !problem(target)) target.value = money(amountOf(target.value)).slice(1)
+  if (target.name === 'amount' && !problem(target)) target.value = inDigits(amountOf(target.value))
 })
 $('items').addEventListener('click', ({ target }) => {
   if (!target.closest('[data-remove]')) return

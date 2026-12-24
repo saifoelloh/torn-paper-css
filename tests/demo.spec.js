@@ -57,10 +57,11 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await press(next)
   await keyboard.type('1.250')
   await page.locator('#add-item').click()
-  await expect(field('Amount').nth(1)).toHaveValue('1,250.00') // people see how it was read
+  await expect(field('Amount').nth(1)).toHaveAccessibleDescription('$ Do you mean 1,250.00 or 1.25? Write it like that.')
   await field('Amount').nth(1).fill('1.250,50')
   await page.getByRole('button', { name: 'Remove item 3' }).click()
   await expect(page.locator('#sum')).toHaveText('$1,263.00') // the commas were read as points
+  await expect(field('Amount').nth(1)).toHaveValue('1,250.50') // people see how
   await press('Enter')
   expect(await page.locator('#note').evaluate((note) => note.inert)).toBe(true) // or what people write now would be lost
   await press('Enter') // while it is saving, it does nothing
@@ -78,9 +79,11 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   }
   await press(next)
   await chooseLast()
-  await expect(toast).toContainText('INV-2048 deleted.')
+  await expect(page.locator('[data-undo="list"]')).toContainText('INV-2048 deleted.')
   await expect(row).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Actions for INV-2047' })).toBeFocused() // the row that took its place
+  const actions = page.getByRole('button', { name: 'Actions for INV-2047' })
+  await expect(actions).toBeFocused() // the row that took its place
+  await actions.evaluate((button) => button.scrollIntoView({ block: 'end' })) // the place below the list is out of sight, so a note says it too
   await chooseLast()
   await expect(toast).toContainText('INV-2047 deleted.')
 
