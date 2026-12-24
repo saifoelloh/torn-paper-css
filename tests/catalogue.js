@@ -12,6 +12,18 @@ export const controls = (page, filter = '*') => page.locator(`:is(${operable}):i
 /** The opening tag, to name an element in a failed test. */
 export const tag = (element) => element.evaluate((element) => element.outerHTML.match(/^<[^>]*>/)[0])
 
+/** What makes the page scroll sideways: how many pixels, and the elements that reach that far. `[]` if it does not. */
+export const tooWide = (page) =>
+  page.evaluate(() => {
+    const wide = document.documentElement.scrollWidth - innerWidth
+    if (wide <= 0) return []
+    const farthest = [...document.body.querySelectorAll('*')].filter((element) => {
+      const { left, right } = element.getBoundingClientRect()
+      return Math.abs(right + scrollX - innerWidth - wide) < 2 || Math.abs(left + scrollX + wide) < 2 // the second one from right to left
+    })
+    return [`${wide}px too wide`, ...farthest.map((element) => element.outerHTML.slice(0, 120))]
+  })
+
 /** How many pixels of an element and its surroundings change by at least `ratio` to 1 when `change` runs. */
 export async function changedPixels(page, element, change, ratio = 3) {
   await element.evaluate((element) => element.scrollIntoView({ block: 'center' }))

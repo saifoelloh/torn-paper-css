@@ -4,7 +4,6 @@ import * as walk from './catalogue.js'
 import { picture } from './contrast.js'
 
 const catalogue = `${walk.catalogue}?theme=light`
-const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
 const unfold = (page) => page.$$eval('details', (all) => all.forEach((one) => (one.open = true)))
 
 test('nothing widens the page: text at 200%, or a word that cannot be broken', async ({ page }) => {
@@ -13,7 +12,7 @@ test('nothing widens the page: text at 200%, or a word that cannot be broken', a
     await page.goto(path)
     await page.addStyleTag({ content: 'html { font-size: 200% }' })
     await unfold(page)
-    expect(await overflow(page), `text at 200% on ${path}`).toBe(0)
+    expect(await walk.tooWide(page), `text at 200% on ${path}`).toEqual([])
   }
   const tab = page.getByRole('link', { name: 'Payments' })
   await tab.evaluate((tab) => tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }))
@@ -26,7 +25,7 @@ test('nothing widens the page: text at 200%, or a word that cannot be broken', a
     for (const element of document.querySelectorAll('h2, summary, legend, .tp-alert, .tp-badge, .tp-label, .tp-hint, .tp-error, .tp-fold > p, .tp-list > li:not(.flex), dd, .tp-prose > p, p.tp-prose, blockquote, caption span, .tp-table-empty > p, .tp-breadcrumb [aria-current]'))
       if (!element.closest('td:not(.tp-table-empty), th')) element.append(' keuangan.pusat@tokosinarabadisejahterabersama.co.id')
   })
-  expect(await overflow(page), 'long words at 320px').toBe(0)
+  expect(await walk.tooWide(page), 'long words at 320px').toEqual([])
 })
 
 test('everything you press is at least 44px high and wide', async ({ page }) => {

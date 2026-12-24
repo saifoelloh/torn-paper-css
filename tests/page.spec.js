@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { catalogue } from './catalogue.js'
+import { catalogue, tooWide } from './catalogue.js'
 import { measureText, tooFaint } from './contrast.js'
 
 const pages = { page: '/demo/', components: catalogue }
@@ -14,8 +14,7 @@ for (const [name, path] of Object.entries(pages)) {
       await page.goto(`${path}?theme=${theme}${project.name === 'right-to-left' ? '&dir=rtl' : ''}`)
       await page.evaluate(() => document.fonts.ready)
 
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
-      expect(overflow, 'horizontal overflow in px').toBe(0)
+      expect(await tooWide(page)).toEqual([])
       if (name === 'components') {
         expect(await page.locator('main > :not(h1, section)').count(), 'outside a <section>, so not in any picture').toBe(0)
         for (const section of await page.locator('main > section').all()) {
