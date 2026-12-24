@@ -63,7 +63,7 @@
 
           <form class="tp-alert tp-tone-danger mb-8 pb-7" id="failed" aria-labelledby="failed-title" autocomplete="off" novalidate hidden>
             <h3 class="font-bold" id="failed-title"></h3>
-            <p>Correct the address, then send the invoice again.</p>
+            <p>It went to <strong class="wrap-anywhere" id="failed-to"></strong>. Correct the address, then send the invoice again.</p>
             <div class="mt-3 flex flex-wrap items-start gap-4">
               <div class="tp-field max-w-md grow basis-60">
                 <label class="tp-label" for="failed-email" id="failed-label"></label>
@@ -106,13 +106,14 @@
 
         <form class="tp-paper tp-torn scroll-mt-6 px-[28px] pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-14 lg:col-span-3" id="new" aria-labelledby="new-title" autocomplete="off" novalidate>
           <h2 class="tp-heading text-2xl" id="new-title">New invoice</h2>
-          <p class="mt-1 text-tp-muted" id="new-text">Here is an example. Save it, or clear the form and write your own.</p>
+          <p class="mt-1 text-tp-muted max-sm:min-h-[2lh]" id="new-text">Here is an example. Save it, or clear the form and write your own.</p>
 
           <!-- No `required` and no type="email": the browser would mark those fields as well, at another moment than app.js. -->
           <div class="mt-6 grid gap-5 sm:grid-cols-2">
             <div class="tp-field">
               <label class="tp-label" for="customer">Customer</label>
-              <input class="tp-input" id="customer" name="customer" value="Riverside Hostel" maxlength="80" autocomplete="off" data-tp="combobox" aria-controls="customers" aria-required="true" aria-describedby="customer-error" />
+              <input class="tp-input" id="customer" name="customer" value="Riverside Hostel" maxlength="80" autocomplete="off" data-tp="combobox" aria-controls="customers" aria-required="true" aria-describedby="customer-hint customer-error" />
+              <p class="tp-hint" id="customer-hint">Choose one, or write a new name.</p>
               <p class="tp-error" id="customer-error" hidden></p>
               <div class="tp-paper tp-torn tp-popover p-[20px]" popover="manual">
                 <ul class="tp-menu" id="customers" aria-label="Customers"></ul>
@@ -145,7 +146,9 @@
             </div>
             <div class="tp-field sm:col-span-2">
               <label class="tp-label" for="note">Note on the invoice (optional)</label>
-              <textarea class="tp-input" id="note" name="note" rows="3" maxlength="200" placeholder="For example: picked up at the shop"></textarea>
+              <textarea class="tp-input" id="note" name="note" rows="3" placeholder="For example: picked up at the shop" aria-describedby="note-hint note-error"></textarea>
+              <p class="tp-hint" id="note-hint">There is room for 200 letters.</p>
+              <p class="tp-error" id="note-error" hidden></p>
             </div>
           </div>
 

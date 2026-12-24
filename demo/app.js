@@ -150,7 +150,7 @@ function writeFailed() {
   if (failed && $('failed').hidden) {
     $('failed-title').textContent = `${nameOf(failed)} was not sent`
     $('failed-label').textContent = `Email of ${failed.customer}`
-    $('failed-email').value = failed.email
+    $('failed-to').textContent = $('failed-email').value = failed.email // a long one does not fit in the field on a phone
     tell($('failed-email'), problem($('failed-email')))
   }
   $('failed').hidden = !failed
@@ -229,9 +229,8 @@ function offerUndo(...undo) {
     last.restore()
     offerUndo()
   }
-  const name = nameOf(last.invoice)
   const more = undos.length > 1 ? ` You can undo ${undos.length} changes, one by one.` : ''
-  closeUndo = toast(`${name} ${last.done}.${more}`, { tone: last.tone, action: { label: `Undo ${name}`, onClick } })
+  closeUndo = toast(`${last.name} ${last.done}.${more}`, { tone: last.tone, action: { label: `Undo ${last.name}`, onClick } })
 }
 
 /** Stands for a call to a server. A second press while it runs does nothing. */
@@ -251,8 +250,9 @@ function work(button, label, done) {
 
 /* ---- what is wrong with a field ---- */
 
-/** 12,50 is 12.50, and 1,250 is 1250. */
+/** 12,50 is 12.50, and 1,250 and 1 250 are 1250. */
 const pointed = (text) => text.replace(/^([^.,]*),(\d{1,2})$/, '$1.$2')
+const noteLength = 200 // not as `maxlength`, which silently cuts what people paste
 const amountOf = (text) => Number(pointed(text.trim()).replace(/[$,\s]/g, ''))
 
 /** A sentence that says how to fix it, or nothing when the field is right. */
@@ -267,10 +267,11 @@ function problem({ name, value }) {
   if (name === 'amount') {
     if (!text) return 'Write the amount, for example: 120.50.'
     if (/^\$?\s*\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(text)) return 'Leave out the point for thousands, and write one only before the cents: 1234.50.'
-    if (!/^\$?\s*(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(pointed(text))) return 'Use digits, and a point before the cents: 120.50.'
+    if (!/^\$?\s*(\d+|\d{1,3}([,\s]\d{3})+)(\.\d{1,2})?$/.test(pointed(text))) return 'Use digits, and a point before the cents: 120.50.'
     if (!amountOf(text)) return 'The amount has to be more than 0.'
     if (amountOf(text) >= 1_000_000) return 'The amount has to be less than 1,000,000.'
   }
+  if (name === 'note' && text.length > noteLength) return `Make it shorter. It has ${text.length} letters, and ${noteLength} fit.`
   return ''
 }
 
@@ -344,7 +345,7 @@ const actions = {
       invoices = [...invoices, invoice].sort((a, b) => b.number - a.number)
       show(invoice)
     }
-    offerUndo({ invoice, done: 'deleted', restore })
+    offerUndo({ name: nameOf(invoice), done: 'deleted', restore })
   },
 }
 
@@ -355,7 +356,7 @@ function markPaid(invoice, paid) {
     invoice.paid = !paid
     show(invoice)
   }
-  offerUndo({ invoice, done: `marked as ${paid ? 'paid' : 'unpaid'}`, tone: paid ? 'success' : 'info', restore })
+  offerUndo({ name: nameOf(invoice), done: `marked as ${paid ? 'paid' : 'unpaid'}`, tone: paid ? 'success' : 'info', restore })
 }
 
 // The menu marks the part of the page that people went to.
@@ -390,6 +391,7 @@ $('pages').addEventListener('click', ({ target }) => {
   if (!target.id) return
   page = Number(target.id.slice('page-'.length))
   render()
+  $('tabs').scrollIntoView({ block: 'nearest' }) // a shorter page can pull the list out of sight
 })
 
 $('tabs').addEventListener('tp:select', () => {
@@ -461,17 +463,25 @@ $('items').addEventListener('input', writeItems)
 $('items').addEventListener('click', ({ target }) => {
   if (!target.closest('[data-remove]')) return
   const row = target.closest('[role="group"]')
-  const next = row.nextElementSibling ?? row.previousElementSibling
+  const next = row.nextElementSibling
+  const [what, amount] = row.querySelectorAll('input')
   row.remove()
   writeItems()
-  next.querySelector('input').focus()
+  ;(next ?? itemRows().at(-1)).querySelector('input').focus()
+  if (!what.value && !amount.value) return
+  const restore = () => {
+    $('items').insertBefore(row, next?.isConnected ? next : null)
+    writeItems()
+    what.focus()
+  }
+  offerUndo({ name: what.value.trim() || 'The item', done: 'removed', isItem: true, restore })
 })
 
 let cleared // what stood in the form, until people write in it again
 function keepCleared(before) {
   cleared = before
   $('clear').textContent = cleared ? 'Bring my text back' : 'Clear the form'
-  $('new-text').textContent = cleared ? 'The form is empty. "Bring my text back", at its end, undoes that.' : 'Only the note can stay empty.'
+  $('new-text').textContent = cleared ? 'To get your text back, press "Bring my text back" at the end of the form.' : 'Only the note can stay empty.'
 }
 
 function clearForm() {
@@ -480,6 +490,7 @@ function clearForm() {
   for (const field of $('new').querySelectorAll('input[value]:not([type="radio"])')) field.defaultValue = ''
   $('items').replaceChildren()
   addItem()
+  if (undos.some(({ isItem }) => isItem)) offerUndo(...undos.splice(0).filter(({ isItem }) => !isItem)) // that form is gone
   $('number').defaultValue = nameOf({ number: nextNumber })
   $('new').reset()
   for (const field of $('new').querySelectorAll('[aria-invalid]')) tell(field, '')
