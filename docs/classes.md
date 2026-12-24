@@ -62,7 +62,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | --- | --- |
 | `tp-field` | Around one control with its `tp-label`, `tp-hint` and `tp-error`, or on a `<fieldset>` with a `<legend class="tp-label">`. |
 | `tp-error`, `tp-warning`, `tp-success` | What is wrong, what to look at again, what was accepted. In words; each has its own torn sign. |
-| `tp-input` | On `<input>`, `<textarea>` or `<select>`. With `py-10` on a file input there is room to drop a file on it. |
+| `tp-input` | On `<input>`, `<textarea>` or `<select>`. With `py-10` on a file input there is room to drop a file on it. The list of a `<select multiple>` is small and grey in Safari, which draws it itself: for a few choices use `tp-check`. |
 | `tp-input-sm`, `tp-input-lg` | As high as `tp-btn-sm` and `tp-btn-lg`. |
 | `tp-input-group` | With `tp-input`, on a `<div>` around one `<input>`, a `<span>` with the unit, and a `tp-btn-sm` at the end. |
 | `tp-otp` | With `tp-input`: a code from an SMS, in one input. `--tp-length` is the number of cells, 6 by default; keep `maxlength` the same. The cells get smaller on a phone, but not in a narrow column: there six digits need 295px. |

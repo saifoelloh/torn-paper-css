@@ -13,7 +13,7 @@
       flex: 1;
       align-self: stretch;
       min-width: 0;
-      background: none;
+      background: oklch(from var(--tp-paper) l c h / 0); /* no colour, but Safari only makes an empty date pale on a light one */
       outline: none;
     }
 
