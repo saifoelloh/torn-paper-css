@@ -31,7 +31,9 @@ test('utilities beat modifiers, and modifiers beat bases, in any class order', a
     <div class="tp-alert tp-tone-danger"><span id="badge" class="tp-badge">a</span></div>
     <div class="tp-prose"><a id="in-text" class="tp-btn" href="#">a</a><a id="link" href="#">a</a></div>
     <select id="select" class="tp-input" aria-invalid="true"></select>
-    <div dir="rtl" lang="en"><select id="rtl" class="tp-input"></select></div>`
+    <div dir="rtl" lang="en"><select id="rtl" class="tp-input"></select><span id="spinner" class="tp-spinner"></span></div>
+    <h2 id="arabic" class="tp-heading text-5xl" lang="ar">a</h2><h2 id="loose" class="tp-heading text-5xl leading-loose" lang="ar">a</h2>
+    <fieldset role="radiogroup" aria-invalid="true"><input id="answer" class="tp-check" type="radio"></fieldset>`
   await page.setContent(`<style>${build(html)}</style>${html}`)
   const plain = await style(page, '#nested', 'background-color', '::after')
 
@@ -47,6 +49,10 @@ test('utilities beat modifiers, and modifiers beat bases, in any class order', a
   expect(await style(page, '#green', 'background-color', '::after')).toBe('rgb(0, 255, 0)')
   expect(await style(page, '#select', '--tp-arrow')).toBe(await style(page, '#rtl', '--tp-arrow')) // an invalid select keeps its arrow
   expect(await style(page, '#rtl', '--tp-end')).toBe('left')
+  expect(await style(page, '#spinner', 'animation-direction')).toBe('reverse')
+  expect(await style(page, '#arabic', 'line-height')).toBe('67.2px') // text-5xl alone would set it to 48px, the size of the letters
+  expect(await style(page, '#loose', 'line-height')).toBe('96px')
+  expect(await style(page, '#answer', '--tp-rim')).toBe(await style(page, '#answer', '--tp-torn-radio')) // the question is wrong, so every answer is
   expect(await style(page, '#red', 'background-color', '::after')).not.toBe(plain)
   expect(plain).toBe('rgb(244, 246, 246)') // a nested paper does not inherit the red
   expect(await style(page, '#edge', '--tp-cut-b')).toBe('1')

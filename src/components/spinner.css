@@ -14,7 +14,7 @@
     background-color: var(--tp-paper);
     background-image:
       var(--tp-scrap-lips),
-      linear-gradient(90deg, #0000 50%, color-mix(in srgb, var(--tp-paper) 75%, transparent) 0),
+      linear-gradient(var(--tp-punch-from), #0000 50%, color-mix(in srgb, var(--tp-paper) 75%, transparent) 0),
       radial-gradient(circle, currentColor 2px, #0000 2.6px),
       linear-gradient(color-mix(in srgb, var(--tp-paper) 55%, transparent) 0 0), var(--tp-image-crumple);
     background-repeat: var(--tp-edge-repeat), no-repeat, repeat-x, repeat, repeat;
@@ -27,7 +27,7 @@
     mask-size: auto, auto 8px, auto 8px, 8px auto, 8px auto;
     mask-composite: subtract, add, add, add;
     clip-path: inset(1px);
-    animation: var(--tp-punch);
+    animation: var(--tp-punch) var(--tp-punch-way);
 
     @media (forced-colors: active), (prefers-contrast: more), print {
       --tp-scrap-lips: var(--tp-none), var(--tp-none), var(--tp-none), var(--tp-none);

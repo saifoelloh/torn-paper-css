@@ -43,6 +43,8 @@ The fonts are Archivo, with its width axis, and Atkinson Hyperlegible Next. They
 @import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
 ```
 
+They have only Latin letters. For Arabic and others, see [Languages](#languages).
+
 ## Start
 
 ```html
@@ -356,6 +358,23 @@ Most colours are also Tailwind colours, such as `text-tp-muted`, `bg-tp-tray` an
 Dark mode follows your Tailwind `dark` variant: the system setting by default, or a class if you redefined the variant. In that case the class must be on `<html>`.
 
 The thin red layer in a wrong field is an image, so it does not follow `danger`. Replace `--tp-torn-edge`, `--tp-torn-check` and `--tp-torn-radio` with your own.
+
+## Languages
+
+`dir="rtl"` on `<html>` mirrors every component, with its torn edges. Only the folded corner of a chosen one stays at the top right. The browser mirrors `‹` and `›` as well: write them as you would from left to right.
+
+For letters that the two fonts do not have, add a font **behind** them, so that Latin names and numbers keep their look:
+
+```css
+@import "@fontsource-variable/noto-sans-arabic/wght.css";
+
+:root:lang(ar) {
+  --tp-font-display: "Archivo Variable", "Noto Sans Arabic Variable", sans-serif;
+  --tp-font-body: "Atkinson Hyperlegible Next Variable", "Noto Sans Arabic Variable", sans-serif;
+}
+```
+
+Headings in Arabic, Kurdish, Pashto, Persian and Urdu get more height by themselves, from the `lang` of the page. In other scripts with tall letters, such as Thai, give them `leading-snug`.
 
 ## Accessibility
 

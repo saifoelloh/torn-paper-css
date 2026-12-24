@@ -75,9 +75,9 @@
     &:indeterminate {
       --tp-strip: none;
       --tp-mark:
-        linear-gradient(90deg, #0000 50%, color-mix(in srgb, var(--tp-slot) 80%, transparent) 0),
+        linear-gradient(var(--tp-punch-from), #0000 50%, color-mix(in srgb, var(--tp-slot) 80%, transparent) 0),
         radial-gradient(circle, currentColor 2px, #0000 2.6px);
-      animation: var(--tp-punch);
+      animation: var(--tp-punch) var(--tp-punch-way);
     }
 
     @media (forced-colors: active), (prefers-contrast: more), print {

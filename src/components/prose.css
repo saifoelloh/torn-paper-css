@@ -17,7 +17,12 @@
         font-stretch: 75%;
         font-weight: 800;
         line-height: 1.1;
+        word-spacing: 0.08em;
         text-wrap: balance;
+
+        &:is(:lang(ar), :lang(ckb), :lang(fa), :lang(ps), :lang(ur)) {
+          line-height: 1.4; /* as in tp-heading */
+        }
       }
 
       :where(h1) {

@@ -6,6 +6,14 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.01em;
+    word-spacing: 0.08em; /* the spaces of a narrow font are narrow too */
     text-wrap: balance;
+
+    /* Joined letters are taller and may not be pushed together. text-* brings its own line height unless --tw-leading is set. */
+    &:is(:lang(ar), :lang(ckb), :lang(fa), :lang(ps), :lang(ur)) {
+      --tw-leading: 1.4;
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
   }
 }

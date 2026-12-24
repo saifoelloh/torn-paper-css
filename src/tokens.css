@@ -52,6 +52,8 @@
 
     /* The working of tp-spinner and of a busy button. The holes fill in place, so reduced motion only slows them down. */
     --tp-punch: tp-punch 1.6s steps(16) infinite;
+    --tp-punch-from: 90deg;
+    --tp-punch-way: normal;
 
     @media (prefers-reduced-motion: reduce) {
       --tp-punch: tp-punch 8s steps(16) infinite;
@@ -158,6 +160,17 @@
         }
       }
     }
+  }
+
+  /* holes are punched in the direction in which people read */
+  [dir="rtl"] {
+    --tp-punch-from: 270deg;
+    --tp-punch-way: reverse;
+  }
+
+  [dir="ltr"] {
+    --tp-punch-from: 90deg;
+    --tp-punch-way: normal;
   }
 }
 

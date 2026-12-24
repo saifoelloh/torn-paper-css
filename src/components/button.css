@@ -168,7 +168,7 @@
     &&[aria-busy="true"] {
       --tp-lift: 0.2;
       --tp-mark:
-        linear-gradient(90deg, #0000 50%, color-mix(in srgb, var(--tp-paper) 75%, transparent) 0),
+        linear-gradient(var(--tp-punch-from), #0000 50%, color-mix(in srgb, var(--tp-paper) 75%, transparent) 0),
         radial-gradient(circle, currentColor 2px, #0000 2.6px);
       cursor: progress;
       translate: none;
@@ -176,7 +176,7 @@
 
       &::after,
       &:is(input) {
-        animation: var(--tp-punch);
+        animation: var(--tp-punch) var(--tp-punch-way);
       }
     }
 
@@ -317,7 +317,7 @@
           margin-inline: 0;
           height: 6px;
           background: radial-gradient(circle, currentColor 2px, #0000 2.6px) 0 0 / 10px 6px repeat-x;
-          mask: linear-gradient(90deg, #000 50%, rgb(0 0 0 / 0.25) 0) var(--tp-run) 0 / 200% 100%;
+          mask: linear-gradient(var(--tp-punch-from), #000 50%, rgb(0 0 0 / 0.25) 0) var(--tp-run) 0 / 200% 100%;
           clip-path: none;
         }
       }
