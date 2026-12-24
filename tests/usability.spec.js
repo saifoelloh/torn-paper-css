@@ -15,6 +15,9 @@ test('nothing widens the page: text at 200%, or a word that cannot be broken', a
     await unfold(page)
     expect(await overflow(page), `text at 200% on ${path}`).toBe(0)
   }
+  const tab = page.getByRole('link', { name: 'Payments' })
+  await tab.evaluate((tab) => tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }))
+  await expect(tab, 'a tab at 200%').toBeInViewport({ ratio: 0.99 })
 
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto(catalogue)
