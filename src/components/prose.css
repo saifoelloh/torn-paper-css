@@ -90,16 +90,16 @@
         background-blend-mode: normal, multiply;
       }
 
+      /* a box, so that a name such as tp-spinner does not break at its hyphen, unless it is longer than a line */
       :where(code) {
-        padding: 1px 6px 2px;
+        display: inline-block;
+        max-width: 100%;
+        margin-block: 0; /* a <p> can be the tp-prose, and then the code is one of its parts */
+        padding: 2px 6px 3px;
+        direction: ltr; /* code is, in every language */
         font-size: 0.9em;
-        box-decoration-break: clone;
-
-        /* only then, because Safari drops the padding after a line break in the code */
-        @variant tp-rtl {
-          direction: ltr;
-          unicode-bidi: isolate;
-        }
+        line-height: 1.2; /* or it would make its line higher */
+        clip-path: inset(0.9px 0); /* the layers of the paper end at different pixels, which shows as a straight line */
       }
 
       :where(blockquote, pre) {
@@ -127,7 +127,7 @@
 
       :where(pre) {
         overflow-x: auto;
-        direction: ltr; /* code is, in every language */
+        direction: ltr;
         font-size: 0.9375rem;
 
         /* The far side fades while there is more to see, as in tp-table-scroll. Here the mask also tears the edges. */
@@ -150,8 +150,11 @@
       }
 
       :where(pre code) {
+        display: inline;
         padding: 0;
         font-size: inherit;
+        line-height: inherit;
+        clip-path: none;
         background: none;
       }
 
