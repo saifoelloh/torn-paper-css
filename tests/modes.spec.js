@@ -47,7 +47,7 @@ test('paper turns plain when the reader asks for it', async ({ page }) => {
         })
         .map((element) => element.outerHTML.slice(0, 80)),
     )
-    expect(invisible, JSON.stringify(mode)).toEqual([])
+    expect(invisible, `no border without paper, ${JSON.stringify(mode)}`).toEqual([])
     if (mode.media) {
       expect(await paleInk(page)).toEqual([])
       const cut = await page.$$eval('.tp-carousel, .tp-table-scroll', (all) => all.map((one) => [getComputedStyle(one).overflowX, one.scrollWidth - one.clientWidth]))

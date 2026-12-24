@@ -23,11 +23,10 @@ You need Node 20.19 or newer in the 20 line, or 22.12 or newer. In your clone:
 ```sh
 npm ci
 npx playwright install chromium firefox webkit
-npm test -- --update-snapshots   # first time: makes your reference pictures
-npm test                         # should now pass
+npm test -- page.spec.js frameworks.spec.js --update-snapshots   # first time: makes your reference pictures
 ```
 
-All tests take 10 to 15 minutes on a laptop with 8 GB of memory, and longer when other programs need it.
+While you work, run what you touch, such as `npm test -- focus.spec.js`, and all of it with `npm test` before a pull request. That takes 10 to 15 minutes on a laptop with 8 GB of memory. When memory is short, add `--workers=1`: it is slower, and fewer tests run out of time.
 
 On Linux, `npx playwright install --with-deps chromium firefox webkit` also installs the system libraries.
 
@@ -67,7 +66,7 @@ Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
 4. It sets `--tp-paper` again, so it does not inherit the colour of the paper around it. All components use the same names: `--tp-paper`, `--tp-ink`, `--tp-crumple`, `--tp-lift`, `--tp-mark`, `--tp-shift`.
 5. The background is the torn edge, a veil of the paper colour, and the crumple texture. The mask cuts the tear, and `clip-path` cuts off the outer pixels.
 6. With forced colours, more contrast or print, it is plain paper with a border.
-7. Right to left it is mirrored: `margin-inline-start` and not `margin-left`. What has a side anyway, such as an image, gets a `@variant rtl` around the `&::before`. Inside it, the rule is left out without a warning, because nothing may follow a pseudo-element in a selector.
+7. Right to left it is mirrored: `margin-inline-start` and not `margin-left`. What has a side anyway, such as an image, gets a `@variant rtl`, as in [`alert.css`](src/components/alert.css), and around the `&::before`. Inside it, the rule is left out without a warning, because nothing may follow a pseudo-element in a selector.
 
 [docs/decisions.md](docs/decisions.md) explains why, and what Safari does differently.
 
@@ -75,7 +74,7 @@ Read [`src/components/badge.css`](src/components/badge.css), from top to bottom:
 
 1. Search `src/` for something close. Reuse its variables and images.
 2. Write `src/components/<name>.css` and import it in `src/index.css`.
-3. Put it in `demo/components.html`: a `<section>` with an `id` and an `<h2>`, as a direct child of `<main>`. Say in one or two sentences what it is for and what people get wrong. Put the HTML that they should copy in a `<div data-example="Name">`; the page shows what is inside it, without that `<div>`. What is only a test case gets no `data-example`.
+3. Put it in `demo/components.html`: a `<section>` with an `id` and an `<h2>`, as a direct child of `<main>`, with the classes of the section next to it. `data-group` stands only on the first section of a group in the menu. Say in one or two sentences what it is for and what people get wrong. Put the HTML that they should copy in a `<div data-example="Name">`; the page shows what is inside it, without that `<div>`. What is only a test case gets no `data-example`.
 4. Run the tests, then look at it yourself. The first run fails because the new section has no reference picture yet, and makes one. When you change the section again, delete its pictures in `tests/screenshots/` first.
 
 The tests find controls in the catalogue by tag and role, but only visible ones: what sits in a closed dialog or menu is not tested. A new kind of paper with text on it must be added to the list in `tests/surfaces.spec.js`.
@@ -88,7 +87,7 @@ Done means:
 - [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left (`?dir=rtl`), forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
 - [ ] If it needs the script or the user's own JavaScript, `docs/script.md` says in one line what is missing without it.
-- [ ] One row in `docs/classes.md`. The example is in the catalogue, and `npm run docs` has copied it to `docs/components.md`. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
+- [ ] One row in `docs/classes.md`, and its name in the table of the README. The example is in the catalogue, and `npm run docs` has copied it to `docs/components.md`. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
 - [ ] One commit for the component.
 
 ## Change the script
