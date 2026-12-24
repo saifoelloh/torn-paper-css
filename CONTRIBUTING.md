@@ -76,7 +76,7 @@ What is only ink, such as [`link.css`](src/components/link.css), has no paper, a
 
 1. Search `src/` for something close. Reuse its variables and images.
 2. Write `src/components/<name>.css` and import it in `src/index.css`.
-3. Put it in `demo/components.html`: a `<section>` with an `id` and an `<h2>`, as a direct child of `<main>`, with the classes of the section next to it. `data-group` stands only on the first section of a group in the menu. Say in one or two sentences what it is for and what people get wrong. Put the HTML that they should copy in a `<div data-example="Name">`; the page shows what is inside it, without that `<div>`. What is only a test case gets no `data-example`.
+3. Put it in `demo/components.html`: a `<section>` with an `id` and an `<h2>`, as a direct child of `<main>`, with the classes of `#badges`. `data-group` stands only on the first section of a group in the menu. Say in one or two sentences what it is for and what people get wrong. Put the HTML that they should copy in a `<div data-example="Name">`; the page shows what is inside it, without that `<div>`. What is only a test case gets no `data-example`.
 4. Run the tests, then look at it yourself. The first run fails because the new section has no reference picture yet, and makes one, whatever it looks like. So the second run proves nothing about its look. When you change the section again, delete its pictures in `tests/screenshots/` first.
 
 The tests find controls in the catalogue by tag and role, but only visible ones: what sits in a closed dialog or menu is not tested. A new kind of paper with text on it must be added to the list in `tests/surfaces.spec.js`.

@@ -859,6 +859,19 @@ A popover opens when people press its button, so it can hold anything they need.
   <p>The address of the customer is not complete.</p>
 </div>
 
+<!-- Choose several -->
+<button class="tp-btn tp-btn-sm" popovertarget="several">Customers</button>
+<div class="tp-paper tp-torn tp-popover px-7 py-6" popover id="several">
+  <fieldset class="-m-1 max-h-60 overflow-y-auto p-1">
+    <legend class="sr-only">Customers</legend>
+    <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Toko Sinar</label>
+    <label class="tp-choice"><input class="tp-check" type="checkbox" checked /> Rani Oktavia</label>
+    <label class="tp-choice"><input class="tp-check" type="checkbox" /> Ilham Baskara</label>
+  </fieldset>
+</div>
+<button class="tp-btn tp-btn-sm" aria-label="Remove Toko Sinar">Toko Sinar ✕</button>
+<button class="tp-btn tp-btn-sm" aria-label="Remove Rani Oktavia">Rani Oktavia ✕</button>
+
 <!-- Tooltip -->
 <button class="tp-btn tp-btn-icon" aria-label="Download" aria-describedby="tip">↓</button>
 <span class="tp-badge tp-tooltip" data-tp="tooltip" role="tooltip" id="tip">PDF, 240 KB</span>

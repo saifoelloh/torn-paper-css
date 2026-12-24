@@ -41,7 +41,7 @@ The order of the classes never matters, variants such as `md:` and `hover:` work
 | `tp-paper` | A sheet. Add your own padding, at least as large as the tear. |
 | `tp-torn` | Tears all edges. Like `border`, it takes sides: `tp-torn-x`, `-y`, `-t`, `-r`, `-b`, `-l`. |
 | `tp-torn-5`, `tp-torn-[24px]` | How deep the tear is, next to one of the classes above. The default is 18px. |
-| `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text or a table of numbers, and at most 70 under dark text. |
+| `tp-crumple-60`, `tp-crumple-[12%]` | How crumpled it is, from 0 to 100. Use about 15 under long text, a long form or a table of numbers, and at most 70 under dark text. |
 | `tp-stock-pink`, `tp-stock-blue`, `tp-stock-yellow` | Coloured sheets, with a text colour that stays readable. The plain `tp-btn` stands out on them; `tp-btn-primary` is blue, also on blue paper. |
 | `tp-paper-red-500`, `tp-paper-[#123456]` | Any other paper colour. Text, links, hints and errors on it turn black or white, whichever is readable. That needs the browsers named under [one brand colour](theming.md#colours-and-dark-mode); for older ones choose the text colour yourself. A sheet with black text also needs `tp-crumple-45`, because dark mode makes folds stronger. |
 | `tp-rip` | With `tp-paper`: the page itself torn open across the full width. Use one per page. |
@@ -111,7 +111,7 @@ Change the colour of paper with `tp-paper-*`, not with `bg-*`, on buttons too: `
 | `tp-dialog-close` | The corner for a close button, right before the `tp-dialog-body`, in a dialog or a drawer. |
 | `tp-drawer` | On `<dialog>`: a sheet from the end side of the screen. With `tp-drawer-start` or `tp-drawer-bottom` from another side. Tear the inner edge yourself, on the `tp-paper` inside: `ltr:tp-torn-l rtl:tp-torn-r`. |
 
-Not included: sorting or filtering of tables, and choosing more than one thing from a list to search in. Take a library that has only the behaviour, and put these classes on its parts.
+Not included: sorting or filtering of tables, and choosing more than one thing from a list to search in. For a list that needs no search, there is an example with checkboxes in a popover, [Choose several](components.md#popovers-and-tooltips). For the rest take a library that has only the behaviour, and put these classes on its parts.
 
 A button opens a dialog without JavaScript with `command="show-modal"` and `commandfor`, from Chrome 135, Firefox 144 and Safari 26.2. In an older browser it does nothing, unless you load the script or call `showModal()` yourself.
 
