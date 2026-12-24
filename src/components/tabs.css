@@ -17,6 +17,7 @@
     margin-bottom: -2px;
     padding-inline: 20px; /* beside the torn edge of the sheet */
     overflow: auto hidden;
+    scroll-padding-inline-start: 8rem; /* what scrolls into sight keeps the tab before it in sight too */
     scrollbar-width: none; /* it would lie between the tab and its sheet */
 
     /* the far side fades while there is more to see, as in tp-table-scroll */
@@ -101,9 +102,7 @@
     &:is([aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])) {
       --tp-behind: var(--tp-paper);
       --tp-shade: var(--tp-none);
-      /* In sight on a phone, after a part of the tabs before it. Chrome only, so far. */
-      scroll-initial-target: nearest;
-      scroll-margin-inline-start: 8rem;
+      scroll-initial-target: nearest; /* in sight on a phone; Chrome only, so far */
       min-height: 3.25rem;
       color: var(--tp-ink);
       outline-color: var(--tp-focus);
