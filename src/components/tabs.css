@@ -38,7 +38,7 @@
 @utility tp-tab {
   @layer tp.base {
     --tp-behind: var(--tp-color-tray);
-    --tp-shade: linear-gradient(0deg, rgb(var(--tp-shadow) / 0.4) 1px, rgb(var(--tp-shadow) / 0) 13px); /* the sheet lies in front */
+    --tp-shade: linear-gradient(0deg, rgb(var(--tp-shadow) / 0.3) 1px, rgb(var(--tp-shadow) / 0) 13px); /* the sheet lies in front; darker, its last row is a line */
     --tp-shift: 0px;
 
     position: relative;
