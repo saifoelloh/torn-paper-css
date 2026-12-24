@@ -859,7 +859,7 @@ A popover opens when people press its button, so it can hold anything they need.
 
 ### Dialogs and drawers
 
-A dialog asks what has to be answered first. Name the button after what it does, not “Yes”, and put `autofocus` on the safe choice. A drawer is a dialog at the side, for filters or details; tear only its inner edge.
+A dialog asks what has to be answered first. Name the button after what it does, not “Yes”. Put the safe choice first, with `autofocus`: React does not pass that on to the page, and then the order keeps Enter away from “Delete”. A drawer is a dialog at the side, for filters or details; tear only its inner edge.
 
 ```html
 <!-- Dialog -->
@@ -871,8 +871,8 @@ A dialog asks what has to be answered first. Name the button after what it does,
       <h3 class="tp-heading text-2xl" id="dialog-title">Delete INV-2043?</h3>
       <p class="mt-3">The invoice and its payments are gone for good.</p>
       <form class="mt-6 flex flex-wrap gap-4" method="dialog">
-        <button class="tp-btn tp-btn-danger">Delete invoice</button>
         <button class="tp-btn" autofocus>Cancel</button>
+        <button class="tp-btn tp-btn-danger">Delete invoice</button>
       </form>
     </div>
   </div>

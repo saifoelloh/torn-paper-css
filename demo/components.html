@@ -1168,7 +1168,7 @@
         <section class="tp-paper tp-torn grid grid-cols-1 gap-5 px-[28px] py-8 xl:grid-cols-[17rem_minmax(0,1fr)] xl:gap-x-10 xl:px-10" id="dialogs">
           <div>
             <h2 class="tp-heading text-2xl">Dialogs and drawers</h2>
-            <p class="tp-prose mt-2">A dialog asks what has to be answered first. Name the button after what it does, not “Yes”, and put <code>autofocus</code> on the safe choice. A drawer is a dialog at the side, for filters or details; tear only its inner edge.</p>
+            <p class="tp-prose mt-2">A dialog asks what has to be answered first. Name the button after what it does, not “Yes”. Put the safe choice first, with <code>autofocus</code>: React does not pass that on to the page, and then the order keeps Enter away from “Delete”. A drawer is a dialog at the side, for filters or details; tear only its inner edge.</p>
           </div>
           <div class="grid grid-cols-1 items-start gap-6 sm:grid-cols-[1fr_15rem]">
             <div class="flex flex-wrap gap-4">
@@ -1181,8 +1181,8 @@
                       <h3 class="tp-heading text-2xl" id="dialog-title">Delete INV-2043?</h3>
                       <p class="mt-3">The invoice and its payments are gone for good.</p>
                       <form class="mt-6 flex flex-wrap gap-4" method="dialog">
-                        <button class="tp-btn tp-btn-danger">Delete invoice</button>
                         <button class="tp-btn" autofocus>Cancel</button>
+                        <button class="tp-btn tp-btn-danger">Delete invoice</button>
                       </form>
                     </div>
                   </div>
