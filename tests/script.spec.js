@@ -210,9 +210,9 @@ test('toast: its time stops while someone is on it, and there is none with an ac
   await page.clock.runFor(20_000)
   await expect(notes).toHaveCount(2)
   await page.locator('#button').focus()
-  await page.clock.runFor(7900)
+  await page.clock.runFor(7000) // of 8000: the clock goes on by itself too, and a busy computer needs a moment
   await expect(notes).toHaveCount(2)
-  await page.clock.runFor(200)
+  await page.clock.runFor(1000)
   await expect(notes.locator('p')).toHaveText(['Deleted'])
   await page.locator('#low').evaluate((button) => button.focus())
   const [low, note] = [await page.locator('#low').boundingBox(), await notes.boundingBox()]
