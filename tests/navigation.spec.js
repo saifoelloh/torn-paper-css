@@ -97,7 +97,7 @@ test('what opens moves into place, but not with reduced motion', async ({ page }
 test('the catalogue lists every section, and shows and copies its HTML', async ({ page, browserName }) => {
   await open(page)
   const sections = await page.$$eval('main > section:has(h2)', (all) => all.map((section) => [`#${section.id}`, section.querySelector('details:last-child > div > pre')?.textContent.includes('class="tp-')]))
-  expect(sections.filter(([, hasCode]) => !hasCode)).toEqual([])
+  expect(sections.filter(([, hasCode]) => !hasCode), 'sections without a class name in the HTML they show: data-example goes on an element around the component').toEqual([])
   expect(await page.$$eval('#contents a', (all) => all.map((link) => link.getAttribute('href')))).toEqual(sections.map(([id]) => id))
 
   await page.getByRole('button', { name: 'Contents' }).click()
