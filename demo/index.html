@@ -125,18 +125,10 @@
               <input class="tp-input" id="email" name="email" inputmode="email" autocapitalize="none" value="desk@riverside.example.com" maxlength="120" aria-required="true" aria-describedby="email-error" />
               <p class="tp-error" id="email-error" hidden></p>
             </div>
-            <div class="tp-field">
-              <label class="tp-label" for="what">What did you sell?</label>
-              <input class="tp-input" id="what" name="what" value="Olive oil, 2 cases" maxlength="80" aria-required="true" aria-describedby="what-error" />
-              <p class="tp-error" id="what-error" hidden></p>
-            </div>
-            <div class="tp-field">
-              <label class="tp-label" for="amount">Amount</label>
-              <div class="tp-input tp-input-group">
-                <span id="unit">$</span>
-                <input id="amount" name="amount" value="84.00" inputmode="decimal" maxlength="20" aria-required="true" aria-describedby="unit amount-error" />
-              </div>
-              <p class="tp-error" id="amount-error" hidden></p>
+            <div class="grid grid-cols-1 gap-5 sm:col-span-2" id="items"></div>
+            <div class="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
+              <button class="tp-btn tp-btn-sm" id="add-item" type="button">Add an item</button>
+              <p>Total <strong class="tabular-nums" id="sum"></strong></p>
             </div>
             <div class="tp-field">
               <label class="tp-label" for="payment">Payment</label>
@@ -235,6 +227,26 @@
 
     <template id="item">
       <div class="flex flex-wrap justify-between gap-x-4"><dt class="wrap-anywhere" data-text="what"></dt><dd class="ms-auto" data-text="price"></dd></div>
+    </template>
+
+    <!-- One thing on a new invoice. app.js puts its number in the place of the 0 in every id. -->
+    <template id="item-fields">
+      <div class="flex flex-wrap items-start gap-x-3 gap-y-5" role="group">
+        <div class="tp-field grow basis-full sm:basis-0">
+          <label class="tp-label" for="what-0">What did you sell?</label>
+          <input class="tp-input" id="what-0" name="what" maxlength="80" aria-required="true" aria-describedby="what-0-error" />
+          <p class="tp-error" id="what-0-error" hidden></p>
+        </div>
+        <div class="tp-field grow basis-0 sm:grow-0 sm:basis-40">
+          <label class="tp-label" for="amount-0">Amount</label>
+          <div class="tp-input tp-input-group">
+            <span id="unit-0">$</span>
+            <input id="amount-0" name="amount" inputmode="decimal" maxlength="20" aria-required="true" aria-describedby="unit-0 amount-0-error" />
+          </div>
+          <p class="tp-error" id="amount-0-error" hidden></p>
+        </div>
+        <button class="tp-btn tp-btn-ghost tp-btn-icon mt-7" type="button" data-remove>✕</button>
+      </div>
     </template>
 
     <!--

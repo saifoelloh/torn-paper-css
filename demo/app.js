@@ -34,6 +34,7 @@ let chosen // opened, saved or brought back last; its row is marked
 const perPage = 5
 const nameOf = ({ number }) => `INV-${number}`
 const totalOf = ({ items }) => items.reduce((sum, [, price]) => sum + price, 0)
+const sumOf = (list) => money(list.reduce((sum, invoice) => sum + totalOf(invoice), 0))
 const daysLate = ({ due }) => Math.round((inDays(0) - due) / 86_400_000)
 const statusOf = (invoice) => (invoice.paid ? 'Paid' : invoice.failed ? 'Not sent' : daysLate(invoice) > 0 ? 'Overdue' : 'Waiting')
 const tones = { Paid: 'tp-tone-success', 'Not sent': 'tp-tone-danger', Overdue: 'tp-tone-warning', Waiting: 'tp-tone-info' }
@@ -162,7 +163,7 @@ function writeOverdue() {
   const oldest = plural(Math.max(...late.map(daysLate)), 'day')
   $('overdue-title').textContent = `${['Nothing is', 'One invoice is', 'Two invoices are'][late.length]} overdue`
   $('overdue-text').textContent = late.length
-    ? `${late.length > 1 ? 'The oldest' : 'It'} is ${oldest} late.${isReminded ? ' You can send the next reminders tomorrow.' : ''}`
+    ? `${late.map(({ customer }) => customer).join(' and ')} ${late.length > 1 ? 'owe' : 'owes'} you ${sumOf(late)}. ${late.length > 1 ? 'The oldest' : 'It'} is ${oldest} late.${isReminded ? ' You can send the next reminders tomorrow.' : ''}`
     : 'Nobody needs a reminder today.'
   $('overdue').classList.toggle('tp-stock-pink', late.length > 0)
   $('overdue').classList.toggle('tp-stock-blue', !late.length)
@@ -174,7 +175,6 @@ function writeOverdue() {
 
 /** The yellow sheet, and the receipt next to the title. */
 function writeSums() {
-  const sumOf = (list) => money(list.reduce((sum, invoice) => sum + totalOf(invoice), 0))
   const owed = listOf('tab-unpaid')
   const late = listOf('tab-overdue')
   $('owed').textContent = sumOf(owed)
@@ -230,7 +230,7 @@ function offerUndo(...undo) {
     offerUndo()
   }
   const name = nameOf(last.invoice)
-  const more = undos.length > 1 ? ` After it you can undo ${undos.length - 1} more.` : ''
+  const more = undos.length > 1 ? ` You can undo ${undos.length} changes, one by one.` : ''
   closeUndo = toast(`${name} ${last.done}.${more}`, { tone: last.tone, action: { label: `Undo ${name}`, onClick } })
 }
 
@@ -306,7 +306,7 @@ for (const form of [$('new'), $('failed')]) {
   form.addEventListener('focusout', ({ target }) => {
     if (!errorOf(target) || target.value === target.defaultValue) return // nothing was written here
     left = target
-    const check = () => setTimeout(() => left === target && tell(target, problem(target)))
+    const check = () => setTimeout(() => left === target && target.isConnected && tell(target, problem(target)))
     if (isPressed) addEventListener('pointerup', check, { once: true })
     else check()
   })
@@ -428,17 +428,57 @@ $('failed').addEventListener('submit', (event) => {
   })
 })
 
+/* ---- the items of a new invoice ---- */
+
+const itemRows = () => [...$('items').children]
+let lastItem = 0 // only counts up, for the ids
+
+/** After a change in the items: their names, which can be removed, and the total. */
+function writeItems() {
+  for (const [index, row] of itemRows().entries()) {
+    row.ariaLabel = `Item ${index + 1}`
+    row.lastElementChild.ariaLabel = `Remove item ${index + 1}`
+    row.lastElementChild.hidden = itemRows().length === 1
+  }
+  const amounts = itemRows().map((row) => row.querySelector('[name="amount"]')).filter((field) => !problem(field))
+  $('sum').textContent = money(amounts.reduce((sum, { value }) => sum + amountOf(value), 0))
+}
+
+function addItem(what = '', amount = '') {
+  const row = copy('item-fields', {}).firstElementChild
+  lastItem++
+  row.innerHTML = row.innerHTML.replace(/(what|amount|unit)-0/g, `$1-${lastItem}`)
+  row.querySelector('[name="what"]').defaultValue = what
+  row.querySelector('[name="amount"]').defaultValue = amount
+  $('items').append(row)
+  writeItems()
+  return row
+}
+
+$('add-item').addEventListener('click', () => addItem().querySelector('input').focus())
+$('items').addEventListener('input', writeItems)
+$('items').addEventListener('click', ({ target }) => {
+  if (!target.closest('[data-remove]')) return
+  const row = target.closest('[role="group"]')
+  const next = row.nextElementSibling ?? row.previousElementSibling
+  row.remove()
+  writeItems()
+  next.querySelector('input').focus()
+})
+
 let cleared // what stood in the form, until people write in it again
-function keepCleared(fields) {
-  cleared = fields
+function keepCleared(before) {
+  cleared = before
   $('clear').textContent = cleared ? 'Bring my text back' : 'Clear the form'
-  $('new-text').textContent = cleared ? 'The form is empty. The button at its end brings your text back.' : 'Fill in everything but the note.'
+  $('new-text').textContent = cleared ? 'The form is empty. "Bring my text back" undoes that.' : 'Only the note can stay empty.'
 }
 
 function clearForm() {
   left = null
   keepCleared()
   for (const field of $('new').querySelectorAll('input[value]:not([type="radio"])')) field.defaultValue = ''
+  $('items').replaceChildren()
+  addItem()
   $('number').defaultValue = nameOf({ number: nextNumber })
   $('new').reset()
   for (const field of $('new').querySelectorAll('[aria-invalid]')) tell(field, '')
@@ -446,12 +486,15 @@ function clearForm() {
 
 $('clear').addEventListener('click', () => {
   if (cleared) {
-    for (const [field, value, checked] of cleared) Object.assign(field, { value, checked })
+    for (const [field, value, checked] of cleared.fields) Object.assign(field, { value, checked })
+    $('items').replaceChildren(...cleared.rows)
     keepCleared()
+    writeItems()
   } else {
-    const written = [...$('new').elements].filter(({ name }) => name).map((field) => [field, field.value, field.checked])
+    const fields = [...$('new').elements].filter(({ name }) => name).map((field) => [field, field.value, field.checked])
+    const rows = itemRows()
     clearForm()
-    keepCleared(written)
+    keepCleared({ fields, rows })
   }
   $('customer').focus()
 })
@@ -468,7 +511,11 @@ $('customer').addEventListener('input', ({ target }) => {
 $('new').addEventListener('submit', (event) => {
   event.preventDefault()
   if (!isRight(event.target)) return
-  const { customer, email, what, amount, payment, note, days, remind } = Object.fromEntries(new FormData(event.target))
+  const { customer, email, payment, note, days, remind } = Object.fromEntries(new FormData(event.target))
+  const items = itemRows().map((row) => {
+    const [what, amount] = row.querySelectorAll('input')
+    return [what.value.trim(), amountOf(amount.value)]
+  })
   work($('save'), 'Saving', () => {
     const invoice = {
       number: nextNumber++,
@@ -479,7 +526,7 @@ $('new').addEventListener('submit', (event) => {
       payment,
       note: note.trim(),
       remind: Boolean(remind),
-      items: [[what.trim(), amountOf(amount)]],
+      items,
     }
     invoices = [invoice, ...invoices]
     clearForm()
@@ -489,4 +536,5 @@ $('new').addEventListener('submit', (event) => {
 })
 
 $('number').defaultValue = nameOf({ number: nextNumber })
+addItem('Olive oil, 2 cases', '84.00')
 render()

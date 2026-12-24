@@ -45,10 +45,18 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await expect(field('Email')).toHaveAccessibleDescription('')
   await press(next)
   await keyboard.type('Olive oil')
+  await page.locator('#add-item').focus()
+  await press('Enter')
+  await keyboard.type('Bread')
+  await press(next)
+  await keyboard.type('4')
+  await page.locator('#add-item').click()
+  await page.getByRole('button', { name: 'Remove item 3' }).click()
+  await expect(page.locator('#sum')).toHaveText('$16.50') // the comma was read as a point
   await press('Enter', 'Enter') // the second one, while it is saving, does nothing
   await expect(toast).toContainText('INV-2048 saved and sent to orders@harbour.example.com.')
   await expect(row).toHaveAttribute('aria-selected', 'true')
-  await expect(row).toContainText('$12.50') // the comma was read as a point
+  await expect(row).toContainText('$16.50')
   await expect(page.locator('#new [aria-invalid]')).toHaveCount(0)
   await expect(page.locator('#shown')).toHaveText('8 invoices, page 1 of 2')
 
@@ -64,7 +72,7 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await expect(row).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Actions for INV-2047' })).toBeFocused() // the row that took its place
   await chooseLast()
-  await expect(toast).toContainText('INV-2047 deleted. After it you can undo 1 more.')
+  await expect(toast).toContainText('INV-2047 deleted. You can undo 2 changes, one by one.')
 
   const undo = toast.getByRole('button', { name: /^Undo INV-/ })
   for (let i = 0; i < 12 && !(await undo.evaluate((button) => button === document.activeElement)); i++) await press(next)
