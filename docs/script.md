@@ -10,7 +10,7 @@ An element takes part with one attribute. The script never needs or sets a class
 
 | Attribute | What it adds | Without the script |
 | --- | --- | --- |
-| `data-tp="tabs"` on the `tp-tabs` | Shows one panel at a time, arrow keys, Home, End, and all the roles. Each tab names its panel with `href="#id"`, and sends `tp:select` when people choose it. | All panels are visible and the tabs are links to them |
+| `data-tp="tabs"` on the `tp-tabs` | Shows one panel at a time, arrow keys, Home, End, and all the roles. Each tab names its panel with `href="#id"`, and sends `tp:select` when people choose it. To open one from code, call `click()` on the tab. | All panels are visible and the tabs are links to them |
 | `data-tp="menu"` on the element with `popover` | Arrow keys, Home, End and first letter. Closes after a choice and gives the focus back to the button. | Tab moves through it, Esc closes it |
 | `data-tp="tooltip"` on the `tp-tooltip` | Esc hides it until the pointer or the focus leaves | It shows, but Esc does not hide it |
 | `data-tp="slider"` on an `<input type="range">` | Keeps `--tp-value` up to date, also after a form reset and when code sets `value` | The slider works; you set `--tp-value` |

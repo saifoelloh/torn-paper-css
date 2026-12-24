@@ -23,6 +23,8 @@ One brand colour is enough, pale or dark. Set it on `:root`:
 
 What is written on it, links and the selected row follow from it, in light and dark mode. `--tp-color-danger` works the same way. This needs Chrome 119, Firefox 128 or Safari 18. In older versions the default colours are right, but with your own `action` you also have to set `on-action` and `action-ink`, per mode.
 
+With a red, orange or green brand the selected row gets the colour of a failed or a paid one. If your tables show such a status, give that row grey paper: `--tp-color-action-tint: var(--tp-color-tray)`.
+
 You can set all of these:
 
 | Variable | Used for | Default, light / dark |

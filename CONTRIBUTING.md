@@ -118,6 +118,8 @@ Done means:
 
 `consumer.spec.js` and most of `usability.spec.js` run in Chromium only, and `modes.spec.js` not in Safari. The others run in all three browsers.
 
+Text contrast is measured in the box around each line. Something in the colour of the text that reaches into that box, such as its own frame, counts as paper, and the box of rotated text is larger than the text. Give such text more room.
+
 For a fix, first make a test fail, usually by extending one that exists.
 
 ```sh
