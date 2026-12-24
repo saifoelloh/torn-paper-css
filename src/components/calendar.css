@@ -63,7 +63,7 @@
       &:first-child {
         --tp-week-l: var(--tp-image-scrap-tear-l);
 
-        @variant rtl {
+        @variant tp-rtl {
           --tp-week-l: var(--tp-none);
           --tp-week-r: var(--tp-image-scrap-tear-r);
         }
@@ -72,7 +72,7 @@
       &:last-child {
         --tp-week-r: var(--tp-image-scrap-tear-r);
 
-        @variant rtl {
+        @variant tp-rtl {
           --tp-week-l: var(--tp-image-scrap-tear-l);
           --tp-week-r: var(--tp-none);
         }

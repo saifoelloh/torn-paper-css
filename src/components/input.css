@@ -51,13 +51,8 @@
     mask-composite: subtract, add, add, add;
     clip-path: inset(calc(var(--tp-depth) * 0.12));
 
-    @variant rtl {
+    @variant tp-rtl {
       --tp-end: left;
-    }
-
-    /* A phone number stays left to right on an Arabic page. Not `:dir(ltr)`: Chrome can match it after a script has turned the page. */
-    &[dir="ltr"] {
-      --tp-end: right;
     }
 
     :nth-child(even) > & {

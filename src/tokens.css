@@ -1,3 +1,10 @@
+/* As the `rtl` variant of Tailwind, which also matches what lies in a dir="ltr" on a page from right to left. */
+@custom-variant tp-rtl {
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *):not(:where([dir="ltr"], [dir="rtl"] [dir="ltr"] *)) {
+    @slot;
+  }
+}
+
 /*
  * Runtime tokens live on :root as --tp-color-*, so dark mode and consumers can change them.
  * `@theme inline` only aliases them, which is what creates bg-tp-ink, text-tp-muted and so on.

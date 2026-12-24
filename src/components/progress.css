@@ -42,7 +42,7 @@
     mask-composite: subtract, add, add, add;
     clip-path: inset(1.7px);
 
-    @variant rtl {
+    @variant tp-rtl {
       --tp-front: 0%;
       --tp-front-clip: inset(0 0 0 2px);
       --tp-front-lip: var(--tp-image-lip-l);

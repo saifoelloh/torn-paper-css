@@ -87,7 +87,7 @@
         box-decoration-break: clone;
 
         /* only then, because Safari drops the padding after a line break in the code */
-        @variant rtl {
+        @variant tp-rtl {
           direction: ltr;
           unicode-bidi: isolate;
         }

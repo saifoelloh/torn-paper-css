@@ -23,7 +23,7 @@
       background: rgb(26 32 54 / 0.62);
     }
 
-    @variant rtl {
+    @variant tp-rtl {
       --tp-from: -100% 0;
     }
 
@@ -44,7 +44,7 @@
     --tp-from: -100% 0;
     margin-inline: 0 auto;
 
-    @variant rtl {
+    @variant tp-rtl {
       --tp-from: 100% 0;
     }
   }

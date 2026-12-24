@@ -31,7 +31,7 @@
       rotate: 14deg;
       background: linear-gradient(90deg, rgb(var(--tp-shadow) / 0.5) 60%, rgb(255 255 255 / var(--tp-crease-light)) 0);
 
-      @variant rtl {
+      @variant tp-rtl {
         rotate: -14deg;
       }
     }

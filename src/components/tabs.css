@@ -27,7 +27,7 @@
       animation-timeline: scroll(self inline);
       animation-range: calc(100% - 4.5rem) 100%;
 
-      @variant rtl {
+      @variant tp-rtl {
         mask-image: linear-gradient(to left, #000 calc(100% - 4.5rem), #0000);
         mask-position: 100% 0;
       }

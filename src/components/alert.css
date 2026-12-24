@@ -22,7 +22,7 @@
     padding-inline-start: calc(36px + 1.5rem);
     color: var(--tp-ink);
 
-    @variant rtl {
+    @variant tp-rtl {
       --tp-start: right;
     }
 

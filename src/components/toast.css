@@ -20,7 +20,7 @@
       background: none;
       border: 0;
 
-      @variant rtl {
+      @variant tp-rtl {
         inset: auto auto 0 0;
       }
 

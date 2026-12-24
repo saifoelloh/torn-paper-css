@@ -44,7 +44,7 @@
       --tp-tear-l: var(--tp-image-scrap-tear-l);
       --tp-lip-l: var(--tp-image-scrap-lip-l);
 
-      @variant rtl {
+      @variant tp-rtl {
         --tp-tear-l: var(--tp-image-punch-l);
         --tp-lip-l: var(--tp-none);
         --tp-tear-r: var(--tp-image-scrap-tear-r);
@@ -56,7 +56,7 @@
       --tp-tear-r: var(--tp-image-scrap-tear-r);
       --tp-lip-r: var(--tp-image-scrap-lip-r);
 
-      @variant rtl {
+      @variant tp-rtl {
         --tp-tear-r: var(--tp-image-punch-r);
         --tp-lip-r: var(--tp-none);
         --tp-tear-l: var(--tp-image-scrap-tear-l);

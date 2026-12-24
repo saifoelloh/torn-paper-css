@@ -36,7 +36,7 @@
     mask-size: auto, auto, auto 14px, auto 14px, 14px auto, 14px auto;
     mask-composite: add, subtract, add, add, add;
 
-    @variant rtl {
+    @variant tp-rtl {
       --tp-end: right;
     }
 
