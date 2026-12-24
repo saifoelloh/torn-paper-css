@@ -21,6 +21,13 @@
       text-decoration: none;
     }
 
+    /* not available yet: without the stroke that promises a page */
+    &[aria-disabled="true"] {
+      color: var(--tp-muted, var(--tp-color-muted));
+      text-decoration: none;
+      cursor: not-allowed;
+    }
+
     @media print {
       color: inherit; /* the paper is not printed, so white ink would be gone */
     }

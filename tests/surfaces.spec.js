@@ -26,7 +26,7 @@ const small = (where) => `<p class="tp-hint">hint ${where}</p><p class="tp-error
 const nested = (paper) => `<div class="${paper}" style="padding:24px">${small(`on ${paper}`)}
   <div class="tp-alert">${small(`in alert on ${paper}`)}</div>
   <details class="tp-fold" open><summary>fold on ${paper}</summary><div>${small(`in fold on ${paper}`)}</div></details>
-  <table class="tp-table"><tbody><tr aria-selected="true"><td>${small(`in row on ${paper}`)}</td><td><span class="tp-badge">badge on ${paper}</span></td></tr></tbody></table></div>`
+  <table class="tp-table"><thead><tr><th><a class="tp-link" href="#">link in a heading on ${paper}</a></th><th></th></tr></thead><tbody><tr aria-selected="true"><td>${small(`in row on ${paper}`)}</td><td><span class="tp-badge">badge on ${paper}</span></td></tr></tbody></table></div>`
 
 for (const theme of ['light', 'dark']) {
   test(`text on every paper, ${theme}`, async ({ page }) => {

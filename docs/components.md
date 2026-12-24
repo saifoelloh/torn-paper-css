@@ -129,6 +129,7 @@ A link in a text, in the ink that is readable on its paper. A link goes somewher
 ```html
 <!-- Links -->
 <p>This invoice has been waiting for <a class="tp-link" href="#links">approval by Rani Oktavia of the finance department</a> since yesterday.</p>
+<p>The receipt comes after the payment. <a class="tp-link" role="link" aria-disabled="true">Get the receipt</a></p>
 <div class="tp-alert tp-tone-warning">The address is not complete. <a class="tp-link" href="#fields">Complete the address</a></div>
 <div class="tp-paper tp-stock-pink tp-torn p-[28px]">Due tomorrow. <a class="tp-link" href="#toasts">Send a reminder</a></div>
 ```

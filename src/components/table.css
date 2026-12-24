@@ -23,6 +23,8 @@
     /* The first heading paints the strip under all of them, because Safari ignores masks on <thead> and <tr>. */
     thead tr > * {
       --tp-shift: 0px;
+      --tp-link: currentColor;
+      --tp-focus: currentColor;
 
       padding-block: var(--tp-cell-head);
       color: var(--tp-color-on-head);
