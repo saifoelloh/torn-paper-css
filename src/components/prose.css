@@ -143,7 +143,7 @@
       }
 
       /* it can be focused when it scrolls; a mask would cut the frame off */
-      :where(pre:focus-visible) {
+      :where(pre:focus-visible, table:not([class]):focus-visible) {
         outline: 3px solid var(--tp-focus, var(--tp-color-action-ink));
         mask-image: none;
         clip-path: none;
@@ -171,6 +171,29 @@
         height: auto;
       }
 
+      /* A plain table, as Markdown makes it: creases between the rows, and it scrolls where the page is too narrow. */
+      :where(table:not([class])) {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        font-variant-numeric: tabular-nums;
+
+        :where(th:not([align])) {
+          text-align: start;
+        }
+
+        :where(th, td) {
+          padding: 8px 24px 10px 0;
+          vertical-align: top;
+        }
+
+        :where(tr:not(tbody > :last-child) > *) {
+          box-shadow:
+            inset 0 -1px rgb(255 255 255 / var(--tp-crease-light)),
+            inset 0 -2px rgb(var(--tp-shadow) / 0.34);
+        }
+      }
+
       :where(figcaption) {
         margin-block-start: 0.375rem;
         font-size: 0.875rem;
@@ -187,6 +210,10 @@
 
         :where(code) {
           background-image: none;
+        }
+
+        :where(table:not([class]) :is(th, td)) {
+          border-bottom: 1px solid;
         }
 
         :where(hr) {

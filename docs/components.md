@@ -590,6 +590,13 @@ One class around HTML that you do not write yourself, such as Markdown. It style
     <li>Start with <code>INV-</code>, then four digits.</li>
     <li>Never use a number twice.</li>
   </ol>
+  <table>
+    <thead><tr><th>Goods</th><th>Quantity</th><th align="right">Price of one</th></tr></thead>
+    <tbody>
+      <tr><td>Rice, 25 kg</td><td>2 sacks</td><td align="right">Rp320.000</td></tr>
+      <tr><td>Olive oil, 1 l</td><td>12 bottles</td><td align="right">Rp145.000</td></tr>
+    </tbody>
+  </table>
   <pre tabindex="0" role="region" aria-label="Example command"><code>invoice new --customer CUS-0118 --amount 1250000 --days 14 --send --copy-to finance</code></pre>
   <hr />
   <p>Ready? <a class="tp-btn tp-btn-sm" href="#prose">New invoice</a></p>
