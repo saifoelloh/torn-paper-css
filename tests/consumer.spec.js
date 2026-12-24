@@ -74,13 +74,14 @@ test('docs/components.md is what the catalogue shows', async ({ page }) => {
   expect(readFileSync('docs/components.md', 'utf8'), 'npm run docs writes it again').toBe(await componentsMarkdown(page))
 })
 
-test('the README names every class, and no class that does not exist', () => {
+test('the documents name every class, and no class that does not exist', () => {
   const css = execFileSync('grep', ['-rhoE', '^@utility tp-[a-z-]+[*]?', 'src'], { encoding: 'utf8' })
   const classes = css.trim().split('\n').map((line) => line.replace('@utility ', ''))
   const exists = (name) => classes.some((known) => (known.endsWith('*') ? name.startsWith(known.slice(0, -1)) : name === known))
   const named = new Set()
   const wrong = []
-  for (const line of readFileSync('README.md', 'utf8').split('\n')) {
+  const documents = ['README.md', 'docs/accessibility.md', 'docs/classes.md', 'docs/script.md', 'docs/theming.md']
+  for (const line of documents.flatMap((name) => readFileSync(name, 'utf8').split('\n'))) {
     const full = [...line.matchAll(/(?<![\w-])tp-[a-z0-9-]*[a-z0-9](?![\w-])/g)].map(([name]) => name)
     // a short form: `-lg` in the row of `tp-btn-sm`, or `-primary` in the row of `tp-btn`
     const short = [...line.matchAll(/`(-[a-z]+)`/g)].map(([, end]) => full.flatMap((name) => [name + end, name.replace(/-[a-z]+$/, end)]).filter(exists))

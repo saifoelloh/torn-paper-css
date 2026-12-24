@@ -23,7 +23,7 @@ export async function componentsMarkdown(page) {
 
 # Components
 
-The HTML of every example in the catalogue. The [README](../README.md#components) says what each class goes on and what it needs.
+The HTML of every example in the catalogue. [Classes](classes.md) says what each class goes on and what it needs.
 
 ${parts.join('\n\n')}
 `

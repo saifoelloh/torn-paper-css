@@ -66,6 +66,10 @@ Comparing whole pages allowed thousands of wrong pixels, so a checkbox without i
 
 It used to be a test page in Indonesian, and the README held the examples. They were written twice, so they could differ. Now the catalogue explains every component, and `demo/components.js` reads the HTML of an example from the page and shows it below. That happens before the optional script starts, because the script adds attributes that nobody has to write. All code is folded away, or the page would be twice as long and the tests twice as slow.
 
+## The README is short
+
+It had grown to 420 lines, because every question of a reader was answered there. Now it says what this is, how to install it and what one form looks like. The answers are in `docs/`, one file for each thing people look up, and a test still compares the names of the classes in all of them with the styles.
+
 ## What opens lies open in the catalogue too
 
 A closed menu has no pixels, so no test sees it. The classes of a popover, a menu, a tooltip and a drawer therefore also work without `popover` or `<dialog>`: they then lie on the page, and the catalogue has them like that. `navigation.spec.js` opens the real ones and looks at their place.

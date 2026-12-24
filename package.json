@@ -27,7 +27,11 @@
     }
   },
   "files": [
+    "docs/accessibility.md",
+    "docs/classes.md",
     "docs/components.md",
+    "docs/script.md",
+    "docs/theming.md",
     "script",
     "src"
   ],

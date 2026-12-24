@@ -2,7 +2,7 @@
 
 # Components
 
-The HTML of every example in the catalogue. The [README](../README.md#components) says what each class goes on and what it needs.
+The HTML of every example in the catalogue. [Classes](classes.md) says what each class goes on and what it needs.
 
 ## Paper
 
@@ -235,7 +235,7 @@ An input and what belongs to it, in one hole. Name the unit in `aria-describedby
 
 ### A list to search in
 
-For more than about 15 choices; for fewer a `<select>` is quicker. `data-tp="combobox"` on the field opens the list under it and shows what fits while people type. Any other text is allowed too; the README shows the few lines that allow only what is in the list. Without the script it is a plain field.
+For more than about 15 choices; for fewer a `<select>` is quicker. `data-tp="combobox"` on the field opens the list under it and shows what fits while people type. Any other text is allowed too; `docs/script.md` shows the few lines that allow only what is in the list. Without the script it is a plain field.
 
 ```html
 <!-- Any text, with suggestions -->

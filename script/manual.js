@@ -1,5 +1,5 @@
 /*
- * What HTML and CSS cannot do. Elements opt in with `data-tp`; the README lists the values.
+ * What HTML and CSS cannot do. Elements opt in with `data-tp`; docs/script.md lists the values.
  * It listens on the document, so it does not matter when an element is added. It sets attributes, never a class, and
  * removes only its own toasts: a framework that finds one of its elements gone throws an error.
  */

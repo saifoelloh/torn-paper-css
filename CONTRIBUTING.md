@@ -53,6 +53,8 @@ npm run assets       # redraws src/assets.css after a change in scripts/build-as
 | `demo/index.html`, `demo/app.js` | The demo: a small invoice app that works, without a server |
 | `demo/components.html` | The catalogue: the documentation of every component and its states. The tests read it. |
 | `docs/components.md` | The same HTML, to read on GitHub. Do not edit: `npm run docs` makes it. |
+| `README.md` | What it is, how to install it and one example. Details go in the files below, or it gets too long to read. |
+| `docs/classes.md`, `docs/script.md`, `docs/theming.md`, `docs/accessibility.md` | What users look up. They are in the npm package too. |
 | `demo/components.js` | Shows the HTML of the examples in the catalogue, lists its sections and switches the theme. |
 
 ## How a component file is built
@@ -85,8 +87,8 @@ Done means:
 - [ ] Every state and variant is in the catalogue, in realistic use.
 - [ ] Looked at, not only tested: light, dark, on `tp-ground`, on one bright paper, at 320px, with text at 200%, right to left (`?dir=rtl`), forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
-- [ ] If it needs the script or the user's own JavaScript, the README says in one line what is missing without it.
-- [ ] One row in the README table. The example is in the catalogue, and `npm run docs` has copied it to `docs/components.md`. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
+- [ ] If it needs the script or the user's own JavaScript, `docs/script.md` says in one line what is missing without it.
+- [ ] One row in `docs/classes.md`. The example is in the catalogue, and `npm run docs` has copied it to `docs/components.md`. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
 - [ ] One commit for the component.
 
 ## Change the script
@@ -94,7 +96,7 @@ Done means:
 - Every part starts from a `data-tp` attribute, listens on the document and touches nothing at import.
 - Never set a class name: with a Tailwind prefix it is another one. Never remove an element that is not ours: React, Vue and Svelte fail on that.
 - Set attributes with `set()`, so that `stop()` can undo them.
-- Without the script nothing may be hidden or impossible. The README table says what is left.
+- Without the script nothing may be hidden or impossible. The table in `docs/script.md` says what is left.
 - If a new part adds more than a few hundred bytes, first ask whether HTML can do it.
 
 ## Tests
@@ -110,7 +112,7 @@ Done means:
 | `navigation.spec.js` | What opens above the page, and the contents and code of the catalogue |
 | `demo.spec.js` | The demo by keyboard, from a mistake in an invoice to undo |
 | `script.spec.js` | The optional script by keyboard: every part, elements added later, `stop()`, its size |
-| `consumer.spec.js` | A user's own Tailwind build: class order, prefix, unused components; every class is in the README |
+| `consumer.spec.js` | A user's own Tailwind build: class order, prefix, unused components; every class is in the documents |
 | `frameworks.spec.js` | React, Vue and Svelte look like plain HTML |
 
 For a fix, first make a test fail, usually by extending one that exists.
