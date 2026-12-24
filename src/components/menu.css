@@ -93,7 +93,7 @@
       width: 1.25rem;
       height: 1.25rem;
       margin-inline-start: auto;
-      background: currentColor;
+      background: var(--tp-mark-ink, currentColor);
       mask: var(--tp-image-tick) center / contain no-repeat;
     }
 

@@ -105,7 +105,7 @@
           right: 3px; /* from right to left too, as every folded corner */
           width: 10px;
           height: 10px;
-          background: currentColor;
+          background: var(--tp-mark-ink, currentColor);
           clip-path: polygon(0 0, 100% 100%, 0 100%);
           print-color-adjust: exact;
           forced-color-adjust: none;

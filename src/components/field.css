@@ -48,10 +48,10 @@
       top: 0;
       width: 1.27em;
       height: 1.4em;
-      background: currentColor;
+      background: var(--tp-mark-ink, currentColor);
       mask: var(--tp-image-sign-error) center / contain no-repeat;
       print-color-adjust: exact;
-      forced-color-adjust: none; /* keeps the colour of the words, which is a system colour there */
+      forced-color-adjust: none;
     }
   }
 }
@@ -72,10 +72,10 @@
       top: 0;
       width: 1.27em;
       height: 1.4em;
-      background: currentColor;
+      background: var(--tp-mark-ink, currentColor);
       mask: var(--tp-image-sign-warning) center / contain no-repeat;
       print-color-adjust: exact;
-      forced-color-adjust: none; /* keeps the colour of the words, which is a system colour there */
+      forced-color-adjust: none;
     }
   }
 }
@@ -95,10 +95,10 @@
       top: 0;
       width: 1.27em;
       height: 1.4em;
-      background: currentColor;
+      background: var(--tp-mark-ink, currentColor);
       mask: var(--tp-image-sign-success) center / contain no-repeat;
       print-color-adjust: exact;
-      forced-color-adjust: none; /* keeps the colour of the words, which is a system colour there */
+      forced-color-adjust: none;
     }
   }
 }

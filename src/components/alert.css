@@ -86,7 +86,7 @@
       &::before {
         inset: 0;
         z-index: 0;
-        background: currentColor;
+        background: var(--tp-mark-ink, currentColor);
         box-shadow: none;
         mask: var(--tp-sign) var(--tp-start) 24px top 19px / 1.5rem 1.65rem no-repeat;
         print-color-adjust: exact;

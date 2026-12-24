@@ -29,7 +29,7 @@
         flex: none;
         width: 1.125rem;
         height: 1.125rem;
-        background: currentColor;
+        background: var(--tp-mark-ink, currentColor);
         clip-path: polygon(0 0, 100% 0, 0 100%);
         print-color-adjust: exact;
         forced-color-adjust: none;

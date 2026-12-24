@@ -58,11 +58,11 @@
       /* done: the number is gone, the torn tick of tp-success is there */
       &:has(~ [aria-current="step"])::before {
         content: "";
-        background: currentColor;
+        background: var(--tp-mark-ink, currentColor);
         mask: var(--tp-image-sign-success) center / 55% no-repeat;
         clip-path: none;
         print-color-adjust: exact;
-        forced-color-adjust: none; /* keeps the colour of the words, which is a system colour there */
+        forced-color-adjust: none;
       }
 
       @media (forced-colors: active), (prefers-contrast: more), print {

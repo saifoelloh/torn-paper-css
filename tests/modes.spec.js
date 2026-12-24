@@ -58,8 +58,20 @@ test('paper turns plain when the reader asks for it', async ({ page }) => {
 })
 
 test('a wrong field differs from a right one with forced colours', async ({ page }) => {
-  await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+  await page.emulateMedia({ forcedColors: 'active', colorScheme: 'dark', reducedMotion: 'reduce' })
   await page.goto(`${catalogue}?theme=light`)
+  // The page is light and the contrast theme dark: a mark in the colour of the page would be black on black.
+  const marks = await page.$$eval('main *', (all) =>
+    all.flatMap((element) =>
+      ['::before', '::after']
+        .map((mark) => getComputedStyle(element, mark))
+        .filter(({ content, forcedColorAdjust }) => content !== 'none' && forcedColorAdjust === 'none')
+        .map(({ backgroundColor }) => [element.outerHTML.slice(0, 60), backgroundColor]),
+    ),
+  )
+  expect(marks.length).toBeGreaterThan(30)
+  const words = await page.evaluate(() => getComputedStyle(document.body).color)
+  expect(marks.filter(([, mark]) => mark !== words)).toEqual([])
   const unmarked = []
   for (const field of await controls(page, ':is(input, select, textarea):not([type=submit], :disabled, [readonly], [aria-invalid], :checked, :indeterminate)')) {
     const changed = await changedPixels(page, field, () => field.evaluate((element) => element.setAttribute('aria-invalid', 'true')), 2)

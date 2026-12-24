@@ -169,6 +169,13 @@
     }
   }
 
+  /* A mark is painted, so forced colours leave it alone. In the colour of a light page it is black on a black contrast theme. */
+  @media (forced-colors: active) {
+    :root {
+      --tp-mark-ink: CanvasText;
+    }
+  }
+
   /* holes are punched in the direction in which people read */
   [dir="rtl"] {
     --tp-punch-from: 270deg;
