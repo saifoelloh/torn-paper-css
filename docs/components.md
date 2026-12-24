@@ -309,14 +309,13 @@ The label around the control makes the whole row clickable and 44px high. Radio 
 </fieldset>
 
 <!-- Wrong -->
-<fieldset class="tp-field">
+<fieldset class="tp-field" role="radiogroup" aria-invalid="true" aria-describedby="send-error">
   <legend class="tp-label">Delivery</legend>
   <div class="flex flex-wrap gap-x-6">
-    <label class="tp-choice"><input class="tp-check" type="radio" name="send" aria-invalid="true" aria-describedby="send-error" /> Bring it</label>
-    <label class="tp-choice"><input class="tp-check" type="radio" name="send" checked aria-invalid="true" aria-describedby="send-error" /> They collect it</label>
-    <label class="tp-choice"><input class="tp-check" type="checkbox" checked aria-invalid="true" aria-describedby="send-error" /> Insured</label>
+    <label class="tp-choice"><input class="tp-check" type="radio" name="send" checked /> Bring it</label>
+    <label class="tp-choice"><input class="tp-check" type="radio" name="send" /> They collect it</label>
   </div>
-  <p class="tp-error" id="send-error">Only what you bring can be insured.</p>
+  <p class="tp-error" id="send-error">Nobody drives on a Sunday. Let them collect it.</p>
 </fieldset>
 ```
 

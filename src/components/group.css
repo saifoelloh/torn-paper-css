@@ -81,7 +81,7 @@
     }
 
     /* torn on down to red paper, like a field */
-    & > :has(> :is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *)))) {
+    & > :is(:has(> :is([aria-invalid="true"], :user-invalid:not(:where([novalidate] *)))), :where([role="radiogroup"][aria-invalid="true"]:not(:has(input:checked)) *, [role="radiogroup"][aria-invalid="true"] :has(> :checked))) {
       --tp-scrap-lips: var(--tp-image-scrap-lip-t), var(--tp-torn-edge), var(--tp-lip-l), var(--tp-lip-r);
 
       @media (forced-colors: active), (prefers-contrast: more), print {

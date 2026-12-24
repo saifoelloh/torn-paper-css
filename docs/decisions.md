@@ -42,6 +42,10 @@ Now nothing is added under the field. The edge that the field already has is tor
 
 Under focus the red tear lies in front of the blue frame. Without paper, with forced colours or in print, the lower border is 6px thick and a choice gets a double outline.
 
+## A wrong question has one wrong answer
+
+`aria-invalid` on every radio button of a question tore all of them, also the right one, and is not allowed on a radio button by ARIA 1.2. So it goes on the `radiogroup` around them, and only the chosen answer is torn. When nothing is chosen, all of them are, because any of them would do.
+
 ## Screens at 125%, 150% and 175%
 
 At fractional screen scales thin straight lines ran across the paper in Chrome. An element then starts between two pixels, and Chrome blends the first row of a repeated image into its last row. For a torn strip that is the outside edge, so what was drawn there came back at the inner side of the strip.

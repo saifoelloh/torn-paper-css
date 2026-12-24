@@ -173,12 +173,12 @@
                 <button class="tp-btn tp-btn-primary tp-btn-icon" aria-label="Other ways to save">▾</button>
               </div>
             </div>
-            <fieldset class="tp-field">
+            <fieldset class="tp-field" role="radiogroup" aria-invalid="true" aria-describedby="size-error">
               <legend class="tp-label">Paper size</legend>
               <div class="tp-group">
-                <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> A4</label>
-                <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> A5</label>
-                <label class="tp-btn"><input type="radio" name="size" aria-invalid="true" aria-describedby="size-error" /> Receipt</label>
+                <label class="tp-btn"><input type="radio" name="size" /> A4</label>
+                <label class="tp-btn"><input type="radio" name="size" /> A5</label>
+                <label class="tp-btn"><input type="radio" name="size" /> Receipt</label>
               </div>
               <p class="tp-error" id="size-error">Choose a size before you print.</p>
             </fieldset>
@@ -460,20 +460,20 @@
               </fieldset>
             </div>
             <div data-example="Wrong">
-              <fieldset class="tp-field">
+              <fieldset class="tp-field" role="radiogroup" aria-invalid="true" aria-describedby="send-error">
                 <legend class="tp-label">Delivery</legend>
                 <div class="flex flex-wrap gap-x-6">
-                  <label class="tp-choice"><input class="tp-check" type="radio" name="send" aria-invalid="true" aria-describedby="send-error" /> Bring it</label>
-                  <label class="tp-choice"><input class="tp-check" type="radio" name="send" checked aria-invalid="true" aria-describedby="send-error" /> They collect it</label>
-                  <label class="tp-choice"><input class="tp-check" type="checkbox" checked aria-invalid="true" aria-describedby="send-error" /> Insured</label>
+                  <label class="tp-choice"><input class="tp-check" type="radio" name="send" checked /> Bring it</label>
+                  <label class="tp-choice"><input class="tp-check" type="radio" name="send" /> They collect it</label>
                 </div>
-                <p class="tp-error" id="send-error">Only what you bring can be insured.</p>
+                <p class="tp-error" id="send-error">Nobody drives on a Sunday. Let them collect it.</p>
               </fieldset>
             </div>
             <div class="flex flex-wrap gap-x-6">
               <label class="tp-choice"><input class="tp-check" type="checkbox" /> Not chosen</label>
               <label class="tp-choice"><input class="tp-check" type="checkbox" id="mixed" /> Some of them</label>
               <label class="tp-choice"><input class="tp-check" type="checkbox" aria-invalid="true" /> Must be ticked</label>
+              <label class="tp-choice"><input class="tp-check" type="checkbox" checked aria-invalid="true" /> Must be empty</label>
               <label class="tp-choice"><input class="tp-check" type="checkbox" disabled /> Off</label>
               <label class="tp-choice"><input class="tp-check" type="checkbox" checked disabled /> Chosen and off</label>
             </div>
