@@ -33,6 +33,7 @@ test('utilities beat modifiers, and modifiers beat bases, in any class order', a
     <ol class="tp-list" type="a"><li id="lettered">a</li></ol>
     <select id="select" class="tp-input" aria-invalid="true"></select>
     <div dir="rtl" lang="en"><select id="rtl" class="tp-input"></select><span id="spinner" class="tp-spinner"></span><div dir="ltr"><select id="back" class="tp-input"></select></div></div>
+    <textarea id="long" class="tp-input"></textarea>
     <h2 id="arabic" class="tp-heading text-5xl" lang="ar">a</h2><h2 id="loose" class="tp-heading text-5xl leading-loose" lang="ar">a</h2>
     <fieldset role="radiogroup" aria-invalid="true"><input id="answer" class="tp-check" type="radio"></fieldset>`
   await page.setContent(`<style>${build(html)}</style>${html}`)
@@ -56,6 +57,7 @@ test('utilities beat modifiers, and modifiers beat bases, in any class order', a
   expect(await style(page, '#select', '--tp-arrow')).toBe(await style(page, '#rtl', '--tp-arrow')) // an invalid select keeps its arrow
   expect(await style(page, '#rtl', '--tp-end')).toBe('left')
   expect(await style(page, '#back', '--tp-end')).toBe('right')
+  expect(await style(page, '#long', 'border-top-width')).toBe('11px') // the rim: scrolled text is cut off there
   expect(await style(page, '#spinner', 'animation-direction')).toBe('reverse')
   expect(await style(page, '#arabic', 'line-height')).toBe('67.2px') // text-5xl alone would set it to 48px, the size of the letters
   expect(await style(page, '#loose', 'line-height')).toBe('96px')

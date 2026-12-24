@@ -16,6 +16,7 @@
     --tp-pad-y: 12px;
     --tp-depth: 16px;
     --tp-frame: calc(var(--tp-depth) * 0.6875); /* under focus */
+    --tp-frame-y: var(--tp-frame);
     --tp-shift: 0px;
     --tp-band: 0px; /* blue behind the red tear, under focus */
 
@@ -67,7 +68,9 @@
     /* Safari does not match :focus-visible on a date */
     &:is(:focus-visible, :is([type="date"], [type="time"], [type="month"], [type="week"], [type="datetime-local"]):focus, :has(> :is(input, select, textarea):focus)) {
       outline: 3px solid transparent; /* forced colours turn this into a real outline and drop the shadow */
-      box-shadow: inset 0 0 0 var(--tp-frame) var(--tp-color-action-ink);
+      box-shadow:
+        inset var(--tp-frame) 0 var(--tp-color-action-ink), inset calc(var(--tp-frame) * -1) 0 var(--tp-color-action-ink),
+        inset 0 var(--tp-frame-y) var(--tp-color-action-ink), inset 0 calc(var(--tp-frame-y) * -1) var(--tp-color-action-ink);
       --tp-hole-lips: var(--tp-none), var(--tp-none), var(--tp-none), var(--tp-none); /* or the rim shows past the frame */
     }
 
@@ -80,7 +83,28 @@
         --tp-band: calc(var(--tp-depth) * 0.875);
         box-shadow:
           inset var(--tp-frame) 0 var(--tp-color-action-ink), inset calc(var(--tp-frame) * -1) 0 var(--tp-color-action-ink),
-          inset 0 var(--tp-frame) var(--tp-color-action-ink);
+          inset 0 var(--tp-frame-y) var(--tp-color-action-ink);
+      }
+    }
+
+    /* Scrolled text is cut off at the border. So here the rim is one, or the lines of a long note would run through the tear. */
+    @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+      &:is(textarea:not([readonly])) {
+        --tp-rim: min(var(--tp-frame), var(--tp-pad-y));
+        --tp-frame-y: 0px;
+
+        padding-block: calc(var(--tp-pad-y) - var(--tp-rim)) 0;
+        border-block: var(--tp-rim) solid transparent;
+        border-block-end-width: calc(var(--tp-depth) * 0.875); /* the lower tear is deeper, the red one most of all */
+        background-origin: border-box;
+
+        &:focus-visible {
+          border-block-start-color: var(--tp-color-action-ink);
+        }
+
+        &:focus-visible:not([aria-invalid="true"], :user-invalid:not(:where([novalidate] *))) {
+          border-block-end-color: var(--tp-color-action-ink);
+        }
       }
     }
 
