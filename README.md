@@ -164,7 +164,7 @@ What each class goes on, and what it needs. The HTML is in [docs/components.md](
 
 | Navigation | |
 | --- | --- |
-| `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. |
+| `tp-nav` | On the `<nav>` in the strip across the top. The same list is a row from `md` and a popover below it. With `data-tp="menu"` on the popover it also closes when a link changes the page without loading it, as in Next.js. |
 | `tp-tabs`, `tp-tab` | Right above a sheet with `tp-torn-x tp-torn-b`. For another paper, give both the same `tp-stock-*` or `tp-paper-*`. As links to other pages, or as filters with `aria-pressed`, they need no script. |
 | `tp-breadcrumb` | On the `<ol>`, with a `tp-link` in every step and `aria-current="page"` on the last. |
 | `tp-pagination` | On the `<ul>`, with a plain `tp-btn` in every `<li>`. It makes them small. Six fit next to each other on a phone, more only if you hide some, with `max-sm:hidden` on the `<li>`. |
