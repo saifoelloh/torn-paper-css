@@ -101,12 +101,15 @@
           <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
             <nav id="paging" aria-label="Pages of the list"><ul class="tp-pagination" id="pages"></ul></nav>
             <p id="shown" role="status"></p>
+            <div role="status"><p class="flex flex-wrap items-center gap-x-4 gap-y-2" data-undo="list" hidden><span class="wrap-anywhere"></span> <button class="tp-btn tp-btn-sm" type="button"></button></p></div>
           </div>
         </section>
 
-        <form class="tp-paper tp-torn scroll-mt-6 px-[28px] pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-14 lg:col-span-3" id="new" aria-labelledby="new-title" autocomplete="off" novalidate>
+        <form class="tp-paper tp-torn tp-crumple-20 dark:tp-crumple-50 scroll-mt-6 px-[28px] pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-14 lg:col-span-3" id="new" aria-labelledby="new-title" autocomplete="off" novalidate>
           <h2 class="tp-heading text-2xl" id="new-title">New invoice</h2>
           <p class="mt-1 text-tp-muted max-sm:min-h-[2lh]" id="new-text">Here is an example. Save it, or clear the form and write your own.</p>
+          <!-- app.js writes in each `data-undo` what was done there last, and the name of the button that undoes it. -->
+          <div role="status"><p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2" data-undo="form" hidden><span class="wrap-anywhere"></span> <button class="tp-btn tp-btn-sm" type="button"></button></p></div>
 
           <!-- No `required` and no type="email": the browser would mark those fields as well, at another moment than app.js. -->
           <div class="mt-6 grid gap-5 sm:grid-cols-2">
@@ -127,9 +130,12 @@
               <p class="tp-error" id="email-error" hidden></p>
             </div>
             <div class="grid grid-cols-1 gap-5 sm:col-span-2" id="items"></div>
-            <div class="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
-              <button class="tp-btn tp-btn-sm" id="add-item" type="button">Add an item</button>
-              <p>Total <strong class="tabular-nums" id="sum"></strong></p>
+            <div class="sm:col-span-2">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <button class="tp-btn tp-btn-sm" id="add-item" type="button">Add an item</button>
+                <p>Total <strong class="tabular-nums" id="sum"></strong></p>
+              </div>
+              <div role="status"><p class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2" data-undo="items" hidden><span class="wrap-anywhere"></span> <button class="tp-btn tp-btn-sm" type="button"></button></p></div>
             </div>
             <div class="tp-field">
               <label class="tp-label" for="payment">Payment</label>

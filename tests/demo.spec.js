@@ -16,8 +16,10 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await press('Enter')
   await expect(field('Customer')).toBeFocused()
   await expect(field('Customer')).toHaveValue('') // not the example again
-  await page.locator('#clear').click() // it says "Bring my text back" now
+  await keyboard.type('Station')
+  await page.getByRole('button', { name: 'Bring my text back' }).click() // still there after people wrote something
   await expect(field('Customer')).toHaveValue('Riverside Hostel')
+  await expect(field('Amount')).toHaveValue('84.00')
   await page.locator('#clear').click()
 
   await keyboard.type('mill')
@@ -33,7 +35,6 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await field('Customer').fill('')
 
   await keyboard.type('Harbour Cafe')
-  await expect(page.locator('#clear')).toHaveText('Clear the form') // the example cannot come back over it
   await press(next)
   await keyboard.type('orders@harbour')
   await press(next)
@@ -54,8 +55,10 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await press('Enter')
   await keyboard.type('Bread')
   await press(next)
-  await keyboard.type('1.250,50')
+  await keyboard.type('1.250')
   await page.locator('#add-item').click()
+  await expect(field('Amount').nth(1)).toHaveValue('1,250.00') // people see how it was read
+  await field('Amount').nth(1).fill('1.250,50')
   await page.getByRole('button', { name: 'Remove item 3' }).click()
   await expect(page.locator('#sum')).toHaveText('$1,263.00') // the commas were read as points
   await press('Enter')
@@ -79,15 +82,15 @@ test('by keyboard: an invoice with a mistake, corrected, saved, deleted and brou
   await expect(row).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Actions for INV-2047' })).toBeFocused() // the row that took its place
   await chooseLast()
-  await expect(toast).toContainText('INV-2047 deleted. You can undo 2 changes, one by one.')
+  await expect(toast).toContainText('INV-2047 deleted.')
 
   const undo = toast.getByRole('button', { name: /^Undo INV-/ })
   for (let i = 0; i < 12 && !(await undo.evaluate((button) => button === document.activeElement)); i++) await press(next)
   await expect(undo).toBeFocused()
   await press('Enter')
   await expect(page.locator('#shown')).toHaveText('7 invoices, page 1 of 2')
-  await expect(toast).toContainText('INV-2048 deleted.')
-  await undo.click()
+  await expect(toast.locator('.tp-toast:visible')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Undo INV-2048' }).click() // the one before it, below the list
   await expect(row).toContainText('Harbour Cafe')
   await expect(row.getByRole('button', { name: 'INV-2048', exact: true })).toBeFocused()
 

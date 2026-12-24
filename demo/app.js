@@ -221,22 +221,39 @@ function say(text) {
   closeNews = toast(text, { tone: 'success' })
 }
 
+const undos = [] // what can be undone, the last one at the end: { where, done, label, restore }
 let closeUndo
-const undos = [] // what can be undone, the last one at the end
-/** One note at a time, or they cover the list on a phone. After an undo it is about what was done before that. */
-function offerUndo(...undo) {
-  undos.push(...undo)
-  closeUndo?.()
-  const last = undos.at(-1)
-  if (!last) return
-  const onClick = () => {
-    undos.pop()
-    last.restore()
-    offerUndo()
+
+/** Below the list, on top of the form and at its items: what was done there last, and a button that undoes it. */
+function writeUndos() {
+  for (const place of document.querySelectorAll('[data-undo]')) {
+    const last = undos.findLast(({ where }) => where === place.dataset.undo)
+    place.hidden = !last
+    place.firstElementChild.textContent = last?.done
+    place.lastElementChild.textContent = last?.label
   }
-  const more = undos.length > 1 ? ` You can undo ${undos.length} changes, one by one.` : ''
-  closeUndo = toast(`${last.name} ${last.done}.${more}`, { tone: last.tone, action: { label: `Undo ${last.name}`, onClick } })
 }
+
+function offerUndo(undo) {
+  undos.push(undo)
+  writeUndos()
+  if (undo.where !== 'list') return
+  // The place below the list can be out of sight, so there is a note as well. It goes soon, or it would cover the page on a phone.
+  closeUndo?.()
+  closeUndo = toast(undo.done, { tone: undo.tone, time: 10_000, action: { label: undo.label, onClick: () => takeBack(undo) } })
+}
+
+function takeBack(undo) {
+  closeUndo?.()
+  undos.splice(undos.indexOf(undo), 1)
+  writeUndos()
+  undo.restore()
+}
+
+document.addEventListener('click', ({ target }) => {
+  const place = target.closest('[data-undo] button')?.parentElement
+  if (place) takeBack(undos.findLast(({ where }) => where === place.dataset.undo))
+})
 
 /**
  * Stands for a call to a server. A second press while it runs does nothing, and nobody can write in the form: that text
@@ -262,8 +279,8 @@ function work(button, label, done) {
 
 /* ---- what is wrong with a field ---- */
 
-/** 12,50 is 12.50, and 1.250,50 is 1250.50. `amountOf` also reads 1,250 and 1 250. */
-const pointed = (text) => text.replace(/^([^.,]*|\$?\s*\d{1,3}(?:\.\d{3})+),(\d{1,2})$/, (_, whole, cents) => `${whole.replaceAll('.', '')}.${cents}`)
+/** 12,50 is 12.50, 1.250,50 is 1250.50 and 1.250 is 1250. `amountOf` also reads 1,250 and 1 250. */
+const pointed = (text) => (/^([^.,]*|\$?\s*\d{1,3}(\.\d{3})+)(,\d{1,2})?$/.test(text) ? text.replaceAll('.', '').replace(',', '.') : text)
 const noteLength = 200 // not as `maxlength`, which silently cuts what people paste
 const amountOf = (text) => Number(pointed(text.trim()).replace(/[$,\s]/g, ''))
 
@@ -278,7 +295,6 @@ function problem({ name, value }) {
   }
   if (name === 'amount') {
     if (!text) return 'Write the amount, for example: 120.50.'
-    if (/^\$?\s*\d{1,3}(\.\d{3})+$/.test(text)) return 'Write it like this: 1250.50.' // 1.250 can be more than one amount
     if (!/^\$?\s*(\d+|\d{1,3}([,\s]\d{3})+)(\.\d{1,2})?$/.test(pointed(text))) return 'Use digits, and a point before the cents: 120.50.'
     if (!amountOf(text)) return 'The amount has to be more than 0.'
     if (amountOf(text) >= 1_000_000) return 'The amount has to be less than 1,000,000.'
@@ -357,7 +373,7 @@ const actions = {
       invoices = [...invoices, invoice].sort((a, b) => b.number - a.number)
       show(invoice)
     }
-    offerUndo({ name: nameOf(invoice), done: 'deleted', restore })
+    offerUndo({ where: 'list', done: `${nameOf(invoice)} deleted.`, label: `Undo ${nameOf(invoice)}`, restore })
   },
 }
 
@@ -368,18 +384,13 @@ function markPaid(invoice, paid) {
     invoice.paid = !paid
     show(invoice)
   }
-  offerUndo({ name: nameOf(invoice), done: `marked as ${paid ? 'paid' : 'unpaid'}`, tone: paid ? 'success' : 'info', restore })
+  offerUndo({ where: 'list', done: `${nameOf(invoice)} marked as ${paid ? 'paid' : 'unpaid'}.`, label: `Undo ${nameOf(invoice)}`, tone: paid ? 'success' : 'info', restore })
 }
 
 // The menu marks the part of the page that people went to.
 addEventListener('hashchange', () => {
   const links = [...$('main-menu').querySelectorAll('a')]
   if (links.some(({ hash }) => hash === location.hash)) for (const link of links) link.ariaCurrent = link.hash === location.hash ? 'true' : null
-})
-
-// Whoever closes the note with "Undo" by its ✕ is done with everything in it.
-document.addEventListener('click', ({ target }) => {
-  if (target.closest('[data-tp="dismiss"]')?.parentElement.querySelector('[data-tp="action"]')) undos.length = 0
 })
 
 // In the menu of a row and in the dialog.
@@ -409,6 +420,7 @@ $('pages').addEventListener('click', ({ target }) => {
 $('tabs').addEventListener('tp:select', () => {
   page = 0
   render()
+  $(chosenTab()).scrollIntoView({ block: 'nearest', inline: 'nearest' }) // not all fit on a phone with large text
 })
 
 $('show-overdue').addEventListener('click', () => $(listOf('tab-overdue').length ? 'tab-overdue' : 'tab-all').click())
@@ -472,6 +484,10 @@ function addItem(what = '', amount = '') {
 
 $('add-item').addEventListener('click', () => addItem().querySelector('input').focus())
 $('items').addEventListener('input', writeItems)
+// People see at once how their 1.250 was read.
+$('items').addEventListener('change', ({ target }) => {
+  if (target.name === 'amount' && !problem(target)) target.value = money(amountOf(target.value)).slice(1)
+})
 $('items').addEventListener('click', ({ target }) => {
   if (!target.closest('[data-remove]')) return
   const row = target.closest('[role="group"]')
@@ -486,43 +502,39 @@ $('items').addEventListener('click', ({ target }) => {
     writeItems()
     what.focus()
   }
-  offerUndo({ name: what.value.trim() || 'The item', done: 'removed', isItem: true, restore })
+  const name = what.value.trim()
+  offerUndo({ where: 'items', done: `${name || 'The item'} removed.`, label: `Undo ${name || 'the item'}`, restore })
 })
 
-let cleared // what stood in the form, until people write in it again
-function keepCleared(before) {
-  cleared = before
-  $('clear').textContent = cleared ? 'Bring my text back' : 'Clear the form'
-  $('new-text').textContent = cleared ? 'To get your text back, press "Bring my text back" before you write.' : 'Only the note can stay empty.'
-}
+const onlyTheNote = () => ($('new-text').textContent = 'Only the note can stay empty.')
 
 function clearForm() {
   left = null
-  keepCleared()
+  onlyTheNote()
   for (const field of $('new').querySelectorAll('input[value]:not([type="radio"])')) field.defaultValue = ''
   $('items').replaceChildren()
   addItem()
-  if (undos.some(({ isItem }) => isItem)) offerUndo(...undos.splice(0).filter(({ isItem }) => !isItem)) // that form is gone
+  undos.splice(0, Infinity, ...undos.filter(({ where }) => where === 'list')) // the form of the others is gone
+  writeUndos()
   $('number').defaultValue = nameOf({ number: nextNumber })
   $('new').reset()
   for (const field of $('new').querySelectorAll('[aria-invalid]')) tell(field, '')
 }
 
 $('clear').addEventListener('click', () => {
-  if (cleared) {
-    for (const [field, value, checked] of cleared.fields) Object.assign(field, { value, checked })
-    $('items').replaceChildren(...cleared.rows)
-    keepCleared()
+  const fields = [...$('new').elements].filter(({ name }) => name).map((field) => [field, field.value, field.checked])
+  const rows = itemRows()
+  const restore = () => {
+    for (const [field, value, checked] of fields) Object.assign(field, { value, checked })
+    $('items').replaceChildren(...rows)
     writeItems()
-  } else {
-    const fields = [...$('new').elements].filter(({ name }) => name).map((field) => [field, field.value, field.checked])
-    const rows = itemRows()
-    clearForm()
-    keepCleared({ fields, rows })
+    $('customer').focus()
   }
+  clearForm()
+  offerUndo({ where: 'form', done: 'You cleared the form.', label: 'Bring my text back', restore })
   $('customer').focus()
 })
-$('new').addEventListener('input', () => keepCleared())
+$('new').addEventListener('input', onlyTheNote)
 // A customer brings the address along. Another name does not keep it, or the invoice would go to somebody else.
 $('customer').addEventListener('input', ({ target }) => {
   const [, email = ''] = known(target.value)
