@@ -62,6 +62,14 @@
         inset 0 -2px rgb(var(--tp-shadow) / 0.34);
     }
 
+    /* a total: the crease lies above it */
+    :where(tfoot tr > *) {
+      font-weight: 700;
+      box-shadow:
+        inset 0 1px rgb(var(--tp-shadow) / 0.34),
+        inset 0 2px rgb(255 255 255 / var(--tp-crease-light));
+    }
+
     /*
      * What lies under a whole row is painted once, by its first cell: browsers paint the background of a row per cell,
      * which shows seams at a screen scale of 125 to 175%.
@@ -222,14 +230,19 @@
   @layer tp {
     &,
     tbody,
+    tfoot,
     caption {
       display: block;
+    }
+
+    tfoot {
+      margin-block-start: 1rem;
     }
 
     tr {
       display: flex;
       flex-wrap: wrap;
-      column-gap: 0.5rem;
+      column-gap: 0.5rem; /* so a checkbox, a number, a badge and a menu fit on one line of a phone */
     }
 
     thead tr {
@@ -261,7 +274,7 @@
       clip-path: inset(50%);
     }
 
-    tbody tr {
+    :is(tbody, tfoot) tr {
       --tp-paper: var(--tp-color-sheet);
       --tp-link: var(--tp-color-action-ink);
       --tp-focus: var(--tp-color-action-ink);
@@ -275,7 +288,6 @@
       --tp-ear-cut: var(--tp-none);
       --tp-veil-row: 65%;
 
-      column-gap: 1rem;
       padding: 14px 20px 18px;
       color: var(--tp-color-ink);
 
@@ -321,7 +333,7 @@
       }
     }
 
-    tbody tr > * {
+    :is(tbody, tfoot) tr > * {
       display: flex;
       align-items: center;
       order: -1;
@@ -370,13 +382,17 @@
       }
     }
 
+    tfoot tr > [colspan] {
+      text-align: start; /* "Total", and not a message that there is nothing */
+    }
+
     @media (forced-colors: active), (prefers-contrast: more), print {
       thead tr > *,
-      tbody tr > :is(:last-child, :not([data-label])) {
+      :is(tbody, tfoot) tr > :is(:last-child, :not([data-label])) {
         border-bottom: 0;
       }
 
-      tbody tr {
+      :is(tbody, tfoot) tr {
         border: 1px solid;
 
         &::before,

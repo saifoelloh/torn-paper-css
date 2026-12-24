@@ -62,11 +62,13 @@ for (const [name, selector, property, some, none] of [
 test('receipts on a phone keep every heading that can be pressed, no higher than its button', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(catalogue)
-  const headings = page.locator('#stacked-tables table').first().locator('th')
+  const headings = page.locator('#stacked-tables table').first().locator('thead th')
   const sizes = () => headings.evaluateAll((all) => all.map((heading) => [heading.offsetWidth > 1, heading.offsetHeight - heading.querySelector('button')?.offsetHeight]))
   expect(await sizes()).toEqual([[true, 0], [true, 0], [false, NaN], [true, 0]])
   await headings.nth(2).evaluate((heading) => (heading.innerHTML = '<label class="tp-choice"><input class="tp-check" type="checkbox"> All</label>'))
   expect(await sizes()).toEqual([[true, 0], [true, 0], [true, NaN], [true, 0]]) // also beside a higher one
+  const widths = await page.$$eval('#stacked-tables table:has(tfoot) :is(tbody, tfoot) tr', (rows) => rows.map((row) => row.offsetWidth))
+  expect(new Set(widths).size, 'a total is a receipt too').toBe(1)
 })
 
 test('a long number in a list grows away from the text', async ({ page }) => {
