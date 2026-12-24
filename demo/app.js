@@ -266,6 +266,7 @@ function problem({ name, value }) {
   }
   if (name === 'amount') {
     if (!text) return 'Write the amount, for example: 120.50.'
+    if (/^\$?\s*\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(text)) return 'Leave out the point for thousands, and write one only before the cents: 1234.50.'
     if (!/^\$?\s*(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(pointed(text))) return 'Use digits, and a point before the cents: 120.50.'
     if (!amountOf(text)) return 'The amount has to be more than 0.'
     if (amountOf(text) >= 1_000_000) return 'The amount has to be less than 1,000,000.'
@@ -470,7 +471,7 @@ let cleared // what stood in the form, until people write in it again
 function keepCleared(before) {
   cleared = before
   $('clear').textContent = cleared ? 'Bring my text back' : 'Clear the form'
-  $('new-text').textContent = cleared ? 'The form is empty. "Bring my text back" undoes that.' : 'Only the note can stay empty.'
+  $('new-text').textContent = cleared ? 'The form is empty. "Bring my text back", at its end, undoes that.' : 'Only the note can stay empty.'
 }
 
 function clearForm() {
