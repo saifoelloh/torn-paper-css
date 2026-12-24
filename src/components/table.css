@@ -98,12 +98,12 @@
           linear-gradient(color-mix(in srgb, var(--tp-color-action-tint) 82%, transparent) 0 0), var(--tp-image-crumple);
         background-repeat: no-repeat, var(--tp-edge-repeat), repeat, repeat;
         background-position: 100% 0, 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0;
-        background-size: 16px 16px, auto, auto, auto, auto, auto, auto;
+        background-size: 18px 18px, auto, auto, auto, auto, auto, auto;
         background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
         mask-image: var(--tp-scrap-mask), linear-gradient(to top right, #0000 50%, #000 0);
         mask-repeat: repeat, var(--tp-edge-repeat), no-repeat;
         mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, 100% 0;
-        mask-size: auto, auto, auto, auto, auto, 16px 16px;
+        mask-size: auto, auto, auto, auto, auto, 18px 18px;
         mask-composite: subtract, add, add, add, add;
         clip-path: inset(1.9px);
       }
@@ -308,12 +308,12 @@
           var(--tp-image-crumple);
         background-repeat: no-repeat, var(--tp-edge-repeat), repeat, repeat;
         background-position: 100% 0, 0 0, 0 100%, 0 0, 100% 0, 0 0, 0 0;
-        background-size: 16px 16px, auto, auto, auto, auto, auto, auto;
+        background-size: 18px 18px, auto, auto, auto, auto, auto, auto;
         background-blend-mode: normal, normal, normal, normal, normal, normal, multiply;
         mask-image: var(--tp-scrap-mask), var(--tp-ear-cut);
         mask-repeat: repeat, var(--tp-edge-repeat), no-repeat;
         mask-position: 0 0, 0 0, 0 100%, 0 0, 100% 0, 100% 0;
-        mask-size: auto, auto, auto, auto, auto, 16px 16px;
+        mask-size: auto, auto, auto, auto, auto, 18px 18px;
         mask-composite: subtract, add, add, add, add;
         clip-path: inset(1.9px);
       }
