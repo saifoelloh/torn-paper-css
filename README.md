@@ -18,14 +18,15 @@ Two rules explain every component:
 
 ## Install
 
-You need a project with Tailwind CSS 4. Clone this repository next to it, then:
+You need a project with Tailwind CSS 4. Clone this repository next to it, then pack it and install the copy:
 
 ```sh
 cd your-project
-npm install ../thorn-paper-css
+npm pack ../thorn-paper-css
+npm install ./thorn-paper-css-0.0.0.tgz
 ```
 
-This only links to the checkout, so to update you pull there.
+To update, pull in the checkout and run both again. Keep the `.tgz` in your repository, or your server cannot install it. Do not install the folder itself: npm only links to it, and Next.js does not follow a link out of your project.
 
 ```css
 /* your main CSS file */
@@ -65,7 +66,7 @@ The fonts are Archivo, with its width axis, and Atkinson Hyperlegible Next. They
 
 In React, write `className` and `htmlFor`. Nothing else changes.
 
-**To see every component in every state, and to copy its HTML,** run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`, the catalogue. On GitHub, [docs/components.md](docs/components.md) has the same HTML. `/demo/` is the invoice app from the picture above.
+**To see every component in every state, and to copy its HTML,** run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`, the catalogue. [docs/components.md](docs/components.md) has the same HTML, on GitHub and in the installed package, where a coding agent finds it too. `/demo/` is the invoice app from the picture above.
 
 ## How the names work
 

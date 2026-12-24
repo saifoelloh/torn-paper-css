@@ -193,3 +193,7 @@ It differs from the pattern of the ARIA Authoring Practices in three ways:
 Two calendars beside one field would confuse. Chrome and Safari have a name for their button, Firefox has none: there it is cut off, and Tab still stops at it. Safari has no button and opens its calendar on every click, so the script stops that click, but only for a mouse. The styles look for `aria-haspopup`, which the script sets, so without the script the button of the browser stays. Space in the field opens ours.
 
 `step` was dropped: a closed day is a list of dates more often than a rhythm. Two months side by side and choosing a year from a list were left out; for a birthday people type.
+
+## The README installs a packed copy
+
+`npm install ../thorn-paper-css` makes a link. Next.js finds the styles through it, but not the script, because Turbopack does not follow a link out of the project. Its `turbopack.root` helps, and then it builds in a second folder. `npm install --install-links` copies, but the next `npm install` makes a link of it again. A `.tgz` stays what it is, in every bundler.
