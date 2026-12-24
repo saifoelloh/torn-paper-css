@@ -1,7 +1,8 @@
 /* Put it inside a tp-paper. The headings lie on one dark strip; the rows are creases in the sheet. */
 @utility tp-table {
   @layer tp.base {
-    --tp-cell: 14px 20px;
+    --tp-cell: 14px;
+    --tp-cell-side: 20px;
     --tp-cell-head: 18px;
 
     width: 100%;
@@ -11,8 +12,13 @@
     font-variant-numeric: tabular-nums;
 
     :where(th, td) {
-      padding: var(--tp-cell);
+      padding: var(--tp-cell) var(--tp-cell-side);
       text-align: start;
+    }
+
+    /* 44px high for fingers, but it reaches into the air of its cell and counts as a line of text. */
+    :where(td > :is(button, label), th > label) {
+      margin-block: max(-0.625rem, -1 * var(--tp-cell));
     }
 
     :where(tr) {
@@ -131,8 +137,8 @@
       justify-content: inherit;
       width: 100%;
       min-height: 2.75rem;
-      padding: var(--tp-cell);
       padding-block: var(--tp-cell-head);
+      padding-inline: var(--tp-cell-side);
       font-weight: inherit;
       text-align: inherit;
       cursor: pointer;
@@ -202,7 +208,8 @@
 /* Less air, for a table that people compare more than they read. */
 @utility tp-table-sm {
   @layer tp {
-    --tp-cell: 6px 18px;
+    --tp-cell: 6px;
+    --tp-cell-side: 18px;
     --tp-cell-head: 10px 13px; /* the torn edge below is the thicker one */
     font-size: 0.9375rem;
   }
@@ -334,11 +341,13 @@
     }
 
     :is(tbody, tfoot) tr > * {
+      --tp-cell: 8px;
+
       display: flex;
       align-items: center;
       order: -1;
       min-width: 0;
-      padding: 8px 0;
+      padding: var(--tp-cell) 0;
       box-shadow: none;
 
       &:last-child {
