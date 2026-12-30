@@ -4,6 +4,24 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from '@playwright/test'
 import { build, preview } from 'vite'
 
+/** What a section does not show until something is pressed: what to press, and what to take a picture of then. */
+export const opened = {
+  combobox: { press: '#buyer', show: '.tp-popover:has(#buyers)' },
+  menus: { press: '[popovertarget="menu"]', show: '#menu' },
+  popovers: { press: '[popovertarget="several"]', show: '#several' },
+  dialogs: { press: '[commandfor="dialog"]', show: '#dialog > .tp-paper' },
+}
+
+const picture = (name, title) => `<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/${name}-dark.webp">
+  <img src="images/components/${name}.webp" alt="${title}">
+</picture>`
+
+const classes = (html) => {
+  const names = [...html.matchAll(/class="([^"]*)"/g)].flatMap(([, list]) => list.match(/(?<![\w-])tp-[a-z0-9-]*[a-z0-9]/g) ?? [])
+  return [...new Set(names)].map((name) => `\`${name}\``).join(' ')
+}
+
 /** The catalogue as Markdown. A test compares the file with it. */
 export async function componentsMarkdown(page) {
   const sections = await page.$$eval('main > section[id]', (all) =>
@@ -11,6 +29,7 @@ export async function componentsMarkdown(page) {
       const text = section.querySelector('h2 + p').cloneNode(true)
       for (const code of text.querySelectorAll('code')) code.replaceWith(`\`${code.textContent}\``)
       return {
+        id: section.id,
         group: section.dataset.group,
         title: section.querySelector('h2').textContent,
         text: text.textContent.trim().replace(/\s+/g, ' '),
@@ -18,12 +37,24 @@ export async function componentsMarkdown(page) {
       }
     }),
   )
-  const parts = sections.map(({ group, title, text, html }) => `${group ? `## ${group}\n\n` : ''}### ${title}\n\n${text}\n\n\`\`\`html\n${html}\n\`\`\``)
+  const parts = sections.map(({ id, group, title, text, html }) =>
+    [
+      group && `## ${group}`,
+      `### ${title}`,
+      text,
+      picture(id, title),
+      opened[id] && picture(`${id}-open`, `${title}, opened`),
+      `\`\`\`html\n${html}\n\`\`\``,
+      `[Classes](classes.md): ${classes(html)}`,
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
+  )
   return `<!-- Made by \`npm run docs\` from demo/components.html. Change it there. -->
 
 # Components
 
-The HTML of every example in the catalogue. [Classes](classes.md) says what each class goes on and what it needs.
+A picture and the HTML of every example in the catalogue. [Classes](classes.md) says what each class goes on and what it needs.
 
 ${parts.join('\n\n')}
 `

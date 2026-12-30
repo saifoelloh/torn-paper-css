@@ -58,14 +58,15 @@ The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
 
 | | |
 | --- | --- |
-| Actions | Button, button group, link |
-| Forms | Field with hint and message, input, input group, one-time code, checkbox, radio button, switch, slider, list to search in |
-| Messages | Badge, alert, toast, progress bar, spinner, skeleton |
-| Content | Heading, table, list, accordion, divider, avatar, keyboard key, text from an editor, calendar, carousel |
-| Navigation | Navigation bar, tabs, breadcrumb, pagination, steps |
-| Above the page | Popover, menu, tooltip, dialog, drawer |
+| Paper | [Sheets](docs/components.md#sheets), [coloured sheets](docs/components.md#coloured-sheets), [dividers](docs/components.md#dividers) |
+| Actions | [Button](docs/components.md#buttons), [button group](docs/components.md#button-groups), [link](docs/components.md#links) |
+| Forms | [Field with hint and message](docs/components.md#fields), [input and input group](docs/components.md#input-groups-and-sizes), [list to search in](docs/components.md#a-list-to-search-in), [one-time code](docs/components.md#one-time-code), [checkbox and radio button](docs/components.md#checkboxes-and-radio-buttons), [switch](docs/components.md#switches), [slider](docs/components.md#sliders) |
+| Messages | [Badge](docs/components.md#badges), [alert](docs/components.md#alerts), [toast](docs/components.md#toasts), [progress bar and spinner](docs/components.md#progress), [skeleton](docs/components.md#skeletons) |
+| Content | [Table](docs/components.md#tables), [sorted and stacked table](docs/components.md#sorted-and-stacked-tables), [list](docs/components.md#lists), [accordion](docs/components.md#accordion), [avatar](docs/components.md#avatars), [keyboard key](docs/components.md#keyboard-keys), [text from an editor](docs/components.md#text-from-an-editor), [calendar](docs/components.md#calendar), [carousel](docs/components.md#carousel) |
+| Navigation | [Navigation bar](docs/components.md#navigation-bar), [tabs](docs/components.md#tabs), [breadcrumb and pagination](docs/components.md#breadcrumbs-and-pagination), [steps](docs/components.md#steps) |
+| Above the page | [Menu](docs/components.md#menus), [popover and tooltip](docs/components.md#popovers-and-tooltips), [dialog and drawer](docs/components.md#dialogs-and-drawers) |
 
-To see them all in every state, run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`.
+[docs/components.md](docs/components.md) has a picture and the HTML of each. To try them in every state, run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`.
 
 They work without JavaScript, except the toasts. An [optional script](docs/script.md) of about 6 KB adds what HTML cannot do, such as arrow keys in a menu.
 

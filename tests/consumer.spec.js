@@ -1,6 +1,6 @@
 // What a consumer's own Tailwind build does with the package.
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
 import { componentsMarkdown } from '../scripts/build-docs.mjs'
@@ -81,7 +81,10 @@ test('works with a Tailwind prefix and leaves unused components out', async ({ p
 
 test('docs/components.md is what the catalogue shows', async ({ page }) => {
   await page.goto(catalogue)
-  expect(readFileSync('docs/components.md', 'utf8'), 'npm run docs writes it again').toBe(await componentsMarkdown(page))
+  const markdown = readFileSync('docs/components.md', 'utf8')
+  expect(markdown, 'npm run docs writes it again').toBe(await componentsMarkdown(page))
+  const missing = [...markdown.matchAll(/(?:src|srcset)="(images\/[^"]+)"/g)].map(([, path]) => path).filter((path) => !existsSync(`docs/${path}`))
+  expect(missing, 'npm run pictures -- <id> takes them').toEqual([])
 })
 
 test('the documents name every class, and no class that does not exist', () => {

@@ -2,13 +2,18 @@
 
 # Components
 
-The HTML of every example in the catalogue. [Classes](classes.md) says what each class goes on and what it needs.
+A picture and the HTML of every example in the catalogue. [Classes](classes.md) says what each class goes on and what it needs.
 
 ## Paper
 
 ### Sheets
 
 Put `tp-ground` on the body and everything else on sheets. Tear the sides where a sheet ends. A sheet has no padding: give it at least as much as the tear is deep (18px), on phones in px, because rem grows with the text.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/sheets-dark.webp">
+  <img src="images/components/sheets.webp" alt="Sheets">
+</picture>
 
 ```html
 <!-- Sheets -->
@@ -26,9 +31,16 @@ Put `tp-ground` on the body and everything else on sheets. Tear the sides where 
 </div>
 ```
 
+[Classes](classes.md): `tp-paper` `tp-torn` `tp-heading` `tp-torn-b` `tp-crumple-70`
+
 ### Coloured sheets
 
 For the one thing on a page that must be seen. On pink, blue and yellow, text, links and buttons stay readable. For any other colour use `tp-paper-*`: text, links and hints on it turn black or white, whichever is readable. Black text also needs `tp-crumple-45`, because dark mode makes folds stronger. `bg-*` is wrong here: it shows as a rectangle behind the torn edge.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/colours-dark.webp">
+  <img src="images/components/colours.webp" alt="Coloured sheets">
+</picture>
 
 ```html
 <!-- Coloured sheets -->
@@ -53,9 +65,16 @@ For the one thing on a page that must be seen. On pink, blue and yellow, text, l
 </div>
 ```
 
+[Classes](classes.md): `tp-paper` `tp-stock-pink` `tp-torn` `tp-heading` `tp-hint` `tp-btn` `tp-btn-ghost` `tp-stock-blue` `tp-choice` `tp-check` `tp-stock-yellow` `tp-paper-emerald-200` `tp-crumple-45`
+
 ### Dividers
 
 A crease separates. A perforation comes before a part that can be torn off, such as a total.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/dividers-dark.webp">
+  <img src="images/components/dividers.webp" alt="Dividers">
+</picture>
 
 ```html
 <!-- Dividers -->
@@ -66,11 +85,18 @@ A crease separates. A perforation comes before a part that can be torn off, such
 <p class="flex flex-wrap items-baseline justify-between"><strong>Total</strong><span class="tp-heading text-2xl sm:text-3xl">Rp1.070.000</span></p>
 ```
 
+[Classes](classes.md): `tp-crease` `tp-perforation` `tp-heading`
+
 ## Actions
 
 ### Buttons
 
 One `tp-btn-primary` in a view, and `tp-btn-danger` only for what cannot be undone. A busy button can still be pressed: ignore the second press in your code.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/buttons-dark.webp">
+  <img src="images/components/buttons.webp" alt="Buttons">
+</picture>
 
 ```html
 <!-- Looks -->
@@ -94,9 +120,16 @@ One `tp-btn-primary` in a view, and `tp-btn-danger` only for what cannot be undo
 <a class="tp-btn" role="link" aria-disabled="true">Next page</a>
 ```
 
+[Classes](classes.md): `tp-btn` `tp-btn-primary` `tp-btn-danger` `tp-btn-ghost` `tp-btn-icon` `tp-btn-sm` `tp-btn-lg`
+
 ### Button groups
 
 Buttons that belong together, as one strip. To choose one of them, use radio buttons inside the labels. Buttons that switch on and off get `aria-pressed`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/button-groups-dark.webp">
+  <img src="images/components/button-groups.webp" alt="Button groups">
+</picture>
 
 ```html
 <!-- Choose one -->
@@ -122,9 +155,16 @@ Buttons that belong together, as one strip. To choose one of them, use radio but
 </div>
 ```
 
+[Classes](classes.md): `tp-field` `tp-label` `tp-group` `tp-btn-sm` `tp-btn` `tp-btn-primary` `tp-btn-icon`
+
 ### Links
 
 A link in a text, in the ink that is readable on its paper. A link goes somewhere; for something that happens use a button, if need be a `tp-btn-ghost`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/links-dark.webp">
+  <img src="images/components/links.webp" alt="Links">
+</picture>
 
 ```html
 <!-- Links -->
@@ -134,11 +174,18 @@ A link in a text, in the ink that is readable on its paper. A link goes somewher
 <div class="tp-paper tp-stock-pink tp-torn p-[28px]">Due tomorrow. <a class="tp-link" href="#toasts">Send a reminder</a></div>
 ```
 
+[Classes](classes.md): `tp-link` `tp-alert` `tp-tone-warning` `tp-paper` `tp-stock-pink` `tp-torn`
+
 ## Forms
 
 ### Fields
 
 A control with its label, a hint and what is wrong with it. Name the hint and the message in `aria-describedby`, or a screen reader does not read them. A placeholder is an example, never the label.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/fields-dark.webp">
+  <img src="images/components/fields.webp" alt="Fields">
+</picture>
 
 ```html
 <!-- Hint, error, warning, success -->
@@ -192,9 +239,16 @@ A control with its label, a hint and what is wrong with it. Name the hint and th
 </div>
 ```
 
+[Classes](classes.md): `tp-field` `tp-label` `tp-input` `tp-hint` `tp-error` `tp-warning` `tp-success`
+
 ### Input groups and sizes
 
 An input and what belongs to it, in one hole. A phone number keeps `dir="ltr"` on an Arabic page. Name the unit in `aria-describedby` too, so that a screen reader says “Price, 1.250.000, Rp”. The small and the large size are as high as the buttons of that size.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/input-groups-dark.webp">
+  <img src="images/components/input-groups.webp" alt="Input groups and sizes">
+</picture>
 
 ```html
 <!-- Units and buttons -->
@@ -243,9 +297,21 @@ An input and what belongs to it, in one hole. A phone number keeps `dir="ltr"` o
 <button class="tp-btn tp-btn-sm">Find</button>
 ```
 
+[Classes](classes.md): `tp-field` `tp-label` `tp-input` `tp-input-group` `tp-btn` `tp-btn-sm` `tp-error` `tp-input-sm`
+
 ### A list to search in
 
 For more than about 15 choices; for fewer a `<select>` is quicker. `data-tp="combobox"` on the field opens the list under it and shows what fits while people type. Any other text is allowed too; `docs/script.md` shows the few lines that allow only what is in the list. Without the script it is a plain field.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/combobox-dark.webp">
+  <img src="images/components/combobox.webp" alt="A list to search in">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/combobox-open-dark.webp">
+  <img src="images/components/combobox-open.webp" alt="A list to search in, opened">
+</picture>
 
 ```html
 <!-- Any text, with suggestions -->
@@ -286,9 +352,16 @@ For more than about 15 choices; for fewer a `<select>` is quicker. `data-tp="com
 </div>
 ```
 
+[Classes](classes.md): `tp-field` `tp-label` `tp-input` `tp-paper` `tp-torn` `tp-popover` `tp-menu` `tp-menu-item` `tp-error`
+
 ### One-time code
 
 A code from an SMS, in one input, so that pasting and the suggestion of the phone work. For another length change both `maxlength` and `--tp-length`. The cells get smaller on a phone, but not in a narrow column: there six digits need 295px.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/codes-dark.webp">
+  <img src="images/components/codes.webp" alt="One-time code">
+</picture>
 
 ```html
 <!-- Codes -->
@@ -302,9 +375,16 @@ A code from an SMS, in one input, so that pasting and the suggestion of the phon
 </div>
 ```
 
+[Classes](classes.md): `tp-field` `tp-label` `tp-input` `tp-otp`
+
 ### Checkboxes and radio buttons
 
 The label around the control makes the whole row clickable and 44px high. Radio buttons need a `<fieldset>` with a `<legend>`, or a screen reader reads the answers without the question.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/choices-dark.webp">
+  <img src="images/components/choices.webp" alt="Checkboxes and radio buttons">
+</picture>
 
 ```html
 <!-- Checkbox, radio buttons -->
@@ -329,9 +409,16 @@ The label around the control makes the whole row clickable and 44px high. Radio 
 </fieldset>
 ```
 
+[Classes](classes.md): `tp-choice` `tp-check` `tp-field` `tp-label` `tp-error`
+
 ### Switches
 
 For what takes effect at once, such as a setting. In a form with a save button use a checkbox.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/switches-dark.webp">
+  <img src="images/components/switches.webp" alt="Switches">
+</picture>
 
 ```html
 <!-- Switches -->
@@ -340,9 +427,16 @@ For what takes effect at once, such as a setting. In a form with a save button u
 <label class="tp-choice"><input class="tp-switch" type="checkbox" role="switch" disabled /> Work offline</label>
 ```
 
+[Classes](classes.md): `tp-choice` `tp-switch`
+
 ### Sliders
 
 For a rough amount; for an exact one use a number input. `data-tp="slider"` lets the script fill the slot up to the scrap. Without the script, set `--tp-value` yourself.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/sliders-dark.webp">
+  <img src="images/components/sliders.webp" alt="Sliders">
+</picture>
 
 ```html
 <!-- Slider -->
@@ -352,11 +446,18 @@ For a rough amount; for an exact one use a number input. `data-tp="slider"` lets
 </div>
 ```
 
+[Classes](classes.md): `tp-field` `tp-label` `tp-slider`
+
 ## Messages
 
 ### Badges
 
 The status of one thing in a word or two. The word has to say it: not everyone sees the colour.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/badges-dark.webp">
+  <img src="images/components/badges.webp" alt="Badges">
+</picture>
 
 ```html
 <!-- Badges -->
@@ -367,9 +468,16 @@ The status of one thing in a word or two. The word has to say it: not everyone s
 <span class="tp-badge tp-tone-danger">Failed</span>
 ```
 
+[Classes](classes.md): `tp-badge` `tp-tone-info` `tp-tone-success` `tp-tone-warning` `tp-tone-danger`
+
 ### Alerts
 
 A message that stays in the page. Say what happened and what to do now. `role="alert"` is only for one that appears later, because it interrupts a screen reader. A button with an `aria-label` right inside the alert goes to the corner; the script closes the alert.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/alerts-dark.webp">
+  <img src="images/components/alerts.webp" alt="Alerts">
+</picture>
 
 ```html
 <!-- Alerts -->
@@ -385,9 +493,16 @@ A message that stays in the page. Say what happened and what to do now. `role="a
 </div>
 ```
 
+[Classes](classes.md): `tp-alert` `tp-tone-danger` `tp-link` `tp-tone-warning` `tp-btn` `tp-btn-sm` `tp-btn-ghost` `tp-btn-icon`
+
 ### Toasts
 
 A short note about what just happened, at the edge of the screen. It goes after 8 seconds, or stays until it is closed if it has a button. Never put something in it that people have to read. It needs the script: the page holds one hidden note, and `toast()` from `torn-paper-css/script` copies it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/toasts-dark.webp">
+  <img src="images/components/toasts.webp" alt="Toasts">
+</picture>
 
 ```html
 <!-- Try it -->
@@ -404,9 +519,16 @@ A short note about what just happened, at the edge of the screen. It goes after 
 </div>
 ```
 
+[Classes](classes.md): `tp-btn` `tp-toasts` `tp-alert` `tp-toast` `tp-btn-sm` `tp-btn-ghost` `tp-btn-icon`
+
 ### Progress
 
 How far something is, also in words. Without a `value` holes run along the strip: it is busy, and nobody knows for how long. The small scrap, `tp-spinner`, goes in a line of text.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/progress-dark.webp">
+  <img src="images/components/progress.webp" alt="Progress">
+</picture>
 
 ```html
 <!-- Progress -->
@@ -421,9 +543,16 @@ How far something is, also in words. Without a `value` holes run along the strip
 <p role="status"><span class="tp-spinner"></span> Loading invoices</p>
 ```
 
+[Classes](classes.md): `tp-progress` `tp-spinner`
+
 ### Skeletons
 
 Blank strips where something is still loading. Give them the size of what comes, or the page jumps, and `aria-busy="true"` to the region around them.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/skeletons-dark.webp">
+  <img src="images/components/skeletons.webp" alt="Skeletons">
+</picture>
 
 ```html
 <!-- Skeletons -->
@@ -437,11 +566,18 @@ Blank strips where something is still loading. Give them the size of what comes,
 </div>
 ```
 
+[Classes](classes.md): `tp-skeleton`
+
 ## Content
 
 ### Tables
 
 On a sheet, never on the ground. On a small screen it scrolls inside `tp-table-scroll`, which needs `tabindex="0"`, a role and a name, or people cannot scroll it with the keyboard.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/tables-dark.webp">
+  <img src="images/components/tables.webp" alt="Tables">
+</picture>
 
 ```html
 <!-- Table that scrolls -->
@@ -459,9 +595,16 @@ On a sheet, never on the ground. On a small screen it scrolls inside `tp-table-s
 </div>
 ```
 
+[Classes](classes.md): `tp-table-scroll` `tp-table` `tp-choice` `tp-check` `tp-badge` `tp-tone-success` `tp-tone-warning` `tp-tone-danger`
+
 ### Sorted and stacked tables
 
 With `max-sm:tp-table-stack` every row is a small receipt on a phone. A cell with a `data-label` gets a line with that name; cells without one share the first line, such as a checkbox, a number and a menu. Only headings that people can press stay. The sorting is your code: put `aria-sort` on the column that you sorted by.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/stacked-tables-dark.webp">
+  <img src="images/components/stacked-tables.webp" alt="Sorted and stacked tables">
+</picture>
 
 ```html
 <!-- Dense, sorted, receipts on a phone -->
@@ -502,9 +645,16 @@ With `max-sm:tp-table-stack` every row is a small receipt on a phone. A cell wit
 </table>
 ```
 
+[Classes](classes.md): `tp-table` `tp-table-sm` `tp-table-stack` `tp-badge` `tp-tone-danger` `tp-tone-warning` `tp-tone-success` `tp-table-empty` `tp-btn` `tp-btn-sm`
+
 ### Lists
 
 Rows with a crease between them. A `<dl>` is a receipt, the word on the left and the value on the right; put a `<div>` around every pair.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/lists-dark.webp">
+  <img src="images/components/lists.webp" alt="Lists">
+</picture>
 
 ```html
 <!-- Lists -->
@@ -525,9 +675,16 @@ Rows with a crease between them. A `<dl>` is a receipt, the word on the left and
 </div>
 ```
 
+[Classes](classes.md): `tp-list` `tp-avatar`
+
 ### Accordion
 
 A `tp-fold` hides what not everyone needs to read. Put exactly one element after the `<summary>`. Folds with the same `name` close each other.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/accordion-dark.webp">
+  <img src="images/components/accordion.webp" alt="Accordion">
+</picture>
 
 ```html
 <!-- One open at a time -->
@@ -544,9 +701,16 @@ A `tp-fold` hides what not everyone needs to read. Put exactly one element after
 </details>
 ```
 
+[Classes](classes.md): `tp-fold`
+
 ### Avatars
 
 A photo, or two letters. Set the size with `size-*`. If the name is written next to it, use `alt=""` or `aria-hidden="true"`, or it is read twice.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/avatars-dark.webp">
+  <img src="images/components/avatars.webp" alt="Avatars">
+</picture>
 
 ```html
 <!-- Avatars -->
@@ -556,18 +720,32 @@ A photo, or two letters. Set the size with `size-*`. If the name is written next
 <span class="tp-avatar tp-stock-pink size-20 text-2xl" role="img" aria-label="Agus Wibowo">AW</span>
 ```
 
+[Classes](classes.md): `tp-avatar` `tp-tone-warning` `tp-stock-pink`
+
 ### Keyboard keys
 
 One `<kbd>` for every key.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/keys-dark.webp">
+  <img src="images/components/keys.webp" alt="Keyboard keys">
+</picture>
 
 ```html
 <!-- Keys -->
 Press <kbd class="tp-kbd">Ctrl</kbd> <kbd class="tp-kbd">K</kbd> to find an invoice and <kbd class="tp-kbd">Esc</kbd> to close.
 ```
 
+[Classes](classes.md): `tp-kbd`
+
 ### Text from an editor
 
 One class around HTML that you do not write yourself, such as Markdown. It styles plain elements only, so a button in the text stays a button. Give the sheet `tp-crumple-15`: strong folds make long text tiring.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/prose-dark.webp">
+  <img src="images/components/prose.webp" alt="Text from an editor">
+</picture>
 
 ```html
 <!-- Text from an editor -->
@@ -603,9 +781,16 @@ One class around HTML that you do not write yourself, such as Markdown. It style
 </div>
 ```
 
+[Classes](classes.md): `tp-prose` `tp-btn` `tp-btn-sm`
+
 ### Calendar
 
 With the script, a month that writes the chosen day in a date field. The field stays the real one: people can type in it, it checks `min` and `max`, and the form sends it. Take it where people compare days: which weekday, which week, which period. For a date they know by heart, such as a birthday, a plain `<input type="date">` is better, and on a phone the picker of the system is: add `pointer-coarse:hidden` to the button to leave only that one there.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/calendar-dark.webp">
+  <img src="images/components/calendar.webp" alt="Calendar">
+</picture>
 
 ```html
 <!-- A day, from a field -->
@@ -672,9 +857,16 @@ With the script, a month that writes the chosen day in a date field. The field s
 </table>
 ```
 
+[Classes](classes.md): `tp-field` `tp-label` `tp-input` `tp-input-group` `tp-btn` `tp-btn-sm` `tp-btn-icon` `tp-hint` `tp-paper` `tp-torn` `tp-popover` `tp-calendar`
+
 ### Carousel
 
 Sheets side by side; one snaps into place. People swipe, scroll or use the arrow keys, so the list needs `tabindex="0"` and a name. The two buttons need the script, which also takes away their `hidden`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/carousel-dark.webp">
+  <img src="images/components/carousel.webp" alt="Carousel">
+</picture>
 
 ```html
 <!-- Carousel -->
@@ -706,11 +898,18 @@ Sheets side by side; one snaps into place. People swipe, scroll or use the arrow
 </ul>
 ```
 
+[Classes](classes.md): `tp-btn` `tp-btn-sm` `tp-btn-icon` `tp-carousel` `tp-paper` `tp-torn` `tp-heading` `tp-stock-yellow` `tp-stock-blue`
+
 ## Navigation
 
 ### Navigation bar
 
 The strip across the top of a page. Write the list once: from `md` it is a row on the strip, on a smaller screen it opens from the button. On another paper add a colour to the strip, not to the list.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/navigation-bar-dark.webp">
+  <img src="images/components/navigation-bar.webp" alt="Navigation bar">
+</picture>
 
 ```html
 <!-- Navigation bar -->
@@ -730,9 +929,16 @@ The strip across the top of a page. Write the list once: from `md` it is a row o
 </header>
 ```
 
+[Classes](classes.md): `tp-paper` `tp-torn-b` `tp-nav` `tp-heading` `tp-btn` `tp-btn-sm` `tp-torn` `tp-popover` `tp-menu` `tp-menu-item`
+
 ### Tabs
 
 Parts of one thing, of which people see one at a time. The sheet follows right after the tabs and is not torn at the top. Links to other pages need no script. For panels on this page add `data-tp="tabs"`; without the script all panels stay visible.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/tabs-dark.webp">
+  <img src="images/components/tabs.webp" alt="Tabs">
+</picture>
 
 ```html
 <!-- Panels on this page -->
@@ -768,9 +974,16 @@ Parts of one thing, of which people see one at a time. The sheet follows right a
 </div>
 ```
 
+[Classes](classes.md): `tp-tabs` `tp-tab` `tp-paper` `tp-torn-x` `tp-torn-b` `tp-heading` `tp-stock-yellow` `tp-link`
+
 ### Breadcrumbs and pagination
 
 The last step of a breadcrumb is the page itself, with `aria-current="page"`. Say in an `aria-label` what the number of a page means. On the first and the last page the button stays, with `aria-disabled="true"` and without `href`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/pagination-dark.webp">
+  <img src="images/components/pagination.webp" alt="Breadcrumbs and pagination">
+</picture>
 
 ```html
 <!-- Breadcrumbs -->
@@ -806,9 +1019,16 @@ The last step of a breadcrumb is the page itself, with `aria-current="page"`. Sa
 </nav>
 ```
 
+[Classes](classes.md): `tp-breadcrumb` `tp-link` `tp-pagination` `tp-btn`
+
 ### Steps
 
 Where people are in a task of several steps. Put `aria-current="step"` on one of them; those before it get a tick. The last one is the result, such as “Delivered”, and people are there when all is done. It only shows the place: the buttons to go on or back are yours.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/steps-dark.webp">
+  <img src="images/components/steps.webp" alt="Steps">
+</picture>
 
 ```html
 <!-- Steps -->
@@ -819,11 +1039,23 @@ Where people are in a task of several steps. Put `aria-current="step"` on one of
 </ol>
 ```
 
+[Classes](classes.md): `tp-steps`
+
 ## Above the page
 
 ### Menus
 
 Actions for one thing, behind a button. To choose a value use a `<select>`. Tab and Esc always work; `data-tp="menu"` adds the arrow keys and closes the menu after a choice.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/menus-dark.webp">
+  <img src="images/components/menus.webp" alt="Menus">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/menus-open-dark.webp">
+  <img src="images/components/menus-open.webp" alt="Menus, opened">
+</picture>
 
 ```html
 <!-- Menu -->
@@ -848,9 +1080,21 @@ Actions for one thing, behind a button. To choose a value use a `<select>`. Tab 
 </nav>
 ```
 
+[Classes](classes.md): `tp-btn` `tp-paper` `tp-torn` `tp-popover` `tp-menu` `tp-menu-item` `tp-crease` `tp-menu-item-danger`
+
 ### Popovers and tooltips
 
 A popover opens when people press its button, so it can hold anything they need. A tooltip only repeats or adds a detail: a touch screen never shows it. Put the tooltip right after its control and name it in `aria-describedby`; `data-tp="tooltip"` lets Esc close it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/popovers-dark.webp">
+  <img src="images/components/popovers.webp" alt="Popovers and tooltips">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/popovers-open-dark.webp">
+  <img src="images/components/popovers-open.webp" alt="Popovers and tooltips, opened">
+</picture>
 
 ```html
 <!-- Popover -->
@@ -877,9 +1121,21 @@ A popover opens when people press its button, so it can hold anything they need.
 <span class="tp-badge tp-tooltip" data-tp="tooltip" role="tooltip" id="tip">PDF, 240 KB</span>
 ```
 
+[Classes](classes.md): `tp-btn` `tp-paper` `tp-torn` `tp-popover` `tp-btn-sm` `tp-choice` `tp-check` `tp-btn-icon` `tp-badge` `tp-tooltip`
+
 ### Dialogs and drawers
 
 A dialog asks what has to be answered first. Name the button after what it does, not “Yes”. Put the safe choice first, with `autofocus`: React does not pass that on to the page, and then the order keeps Enter away from “Delete”. A drawer is a dialog at the side, for filters or details; tear only its inner edge.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/dialogs-dark.webp">
+  <img src="images/components/dialogs.webp" alt="Dialogs and drawers">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/components/dialogs-open-dark.webp">
+  <img src="images/components/dialogs-open.webp" alt="Dialogs and drawers, opened">
+</picture>
 
 ```html
 <!-- Dialog -->
@@ -924,3 +1180,5 @@ A dialog asks what has to be answered first. Name the button after what it does,
   </div>
 </dialog>
 ```
+
+[Classes](classes.md): `tp-btn` `tp-dialog` `tp-dialog-sm` `tp-paper` `tp-torn` `tp-dialog-close` `tp-btn-sm` `tp-btn-icon` `tp-dialog-body` `tp-heading` `tp-btn-danger` `tp-drawer` `tp-torn-l` `tp-torn-r` `tp-choice` `tp-check` `tp-btn-primary` `tp-drawer-bottom` `tp-torn-t`

@@ -32,7 +32,7 @@ On Linux, `npx playwright install --with-deps chromium firefox webkit` also inst
 
 ```sh
 npm run dev          # the demo; /demo/components.html is the catalogue; add ?theme=dark or ?theme=light
-npm run pictures     # makes the pictures in the README again, after the demo or the look has changed
+npm run pictures     # makes the pictures in the documents again, after the look has changed; `-- <section ids>` for some
 npm run docs         # writes docs/components.md again, after a change in the catalogue
 npm run check        # the tests that your uncommitted files can break, Chromium only, without pictures if you have none; `-- --plan` only lists them
 npm run test:quick   # Chromium only, no picture comparison, no search for lines at 125 to 175%
@@ -90,7 +90,7 @@ Done means:
 - [ ] Looked at, not only tested: light, dark, on `tp-ground` and on one bright paper (in the developer tools, change the class of its section to `tp-ground`, or add `tp-stock-yellow`), at 320px, with text at 200%, right to left (`?dir=rtl`), forced colours in Firefox, more contrast, print. The developer tools of Chrome can show the last three (Rendering).
 - [ ] Targets are at least 44px high, or use the text exception of WCAG 2.5.8, and you say why.
 - [ ] If it needs the script or the user's own JavaScript, `docs/script.md` says in one line what is missing without it.
-- [ ] One row in `docs/classes.md`, and its name in the table of the README. The example is in the catalogue, and `npm run docs` has copied it to `docs/components.md`. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
+- [ ] One row in `docs/classes.md`, and its name in the table of the README. The example is in the catalogue, and `npm run docs` has copied it to `docs/components.md`; `npm run pictures -- <id of the section>` takes its picture. One line in `CHANGELOG.md`; before the first release only for something new, later also for a fix that people notice.
 - [ ] One commit for the component.
 
 ## Change the script
