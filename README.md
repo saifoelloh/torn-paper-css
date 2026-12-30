@@ -1,4 +1,9 @@
-# torn-paper-css
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg" />
+    <img src="docs/images/logo-light.svg" alt="torn-paper-css" width="400" />
+  </picture>
+</h1>
 
 A design system for Tailwind CSS 4 made of crumpled, torn paper. It is plain CSS, so the same classes work in HTML, React, Vue and Svelte.
 
