@@ -34,6 +34,7 @@ On Linux, `npx playwright install --with-deps chromium firefox webkit` also inst
 npm run dev          # the demo; /demo/components.html is the catalogue; add ?theme=dark or ?theme=light
 npm run pictures     # makes the pictures in the README again, after the demo or the look has changed
 npm run docs         # writes docs/components.md again, after a change in the catalogue
+npm run check        # the tests that your uncommitted files can break, Chromium only, without pictures if you have none; `-- --plan` only lists them
 npm run test:quick   # Chromium only, no picture comparison, no search for lines at 125 to 175%
 npm run assets       # redraws src/assets.css after a change in scripts/build-assets.mjs
 ```

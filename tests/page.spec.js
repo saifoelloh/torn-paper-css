@@ -6,6 +6,10 @@ import { measureText, tooFaint } from './contrast.js'
 const pages = { page: '/demo/', components: catalogue }
 // Small enough that a missing tick or another tint fails. `threshold` is the colour difference that still counts as equal.
 const exact = { threshold: 0.05, maxDiffPixels: 5 }
+// `CLASSES=tp-badge` compares only the sections that use one of these classes; if none does, all of them.
+const classes = process.env.CLASSES?.split(',').filter(Boolean)
+const uses = (section, classes) =>
+  [section, ...section.querySelectorAll('[class]')].some((element) => [...element.classList].some((name) => classes.includes(name.split(':').pop())))
 
 for (const [name, path] of Object.entries(pages)) {
   for (const theme of ['light', 'dark']) {
@@ -17,10 +21,20 @@ for (const [name, path] of Object.entries(pages)) {
       expect(await tooWide(page)).toEqual([])
       if (name === 'components') {
         expect(await page.locator('main > :not(h1, section)').count(), 'outside a <section>, so not in any picture').toBe(0)
-        for (const section of await page.locator('main > section').all()) {
+        const sections = await page.locator('main > section').all()
+        const used = []
+        if (classes?.length) for (const section of sections) if (await section.evaluate(uses, classes)) used.push(section)
+        const wanted = used.length ? used : sections
+        if (classes?.length) console.log(`comparing ${wanted.length} of ${sections.length} sections`)
+        for (const section of sections) {
           // Alone under the heading, so its picture stays the same when another section comes or goes. Without the heading
           // it would stand beside the button for the contents, and be narrower than on a phone.
           await section.evaluate((shown) => shown.parentElement.querySelectorAll(':scope > section').forEach((other) => (other.hidden = other !== shown)))
+          // The scroll position stays from one section to the next, and moves a line of pixels: pass the others too.
+          if (!wanted.includes(section)) {
+            await section.scrollIntoViewIfNeeded()
+            continue
+          }
           const title = await section.evaluate((element) => element.ariaLabel ?? element.querySelector('h2').textContent)
           await expect.soft(section).toHaveScreenshot(`${title}-${theme}.png`, exact)
         }
