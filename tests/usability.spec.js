@@ -69,8 +69,23 @@ test('receipts on a phone keep every heading that can be pressed, no higher than
   expect(await sizes()).toEqual([[true, 0], [true, 0], [false, NaN], [true, 0]])
   await headings.nth(2).evaluate((heading) => (heading.innerHTML = '<label class="tp-choice"><input class="tp-check" type="checkbox"> All</label>'))
   expect(await sizes()).toEqual([[true, 0], [true, 0], [true, NaN], [true, 0]]) // also beside a higher one
+  await headings.nth(2).evaluate((heading) => (heading.style.width = '3.5rem')) // a column width from the large screen
+  expect(await headings.nth(2).evaluate((heading) => heading.scrollWidth - heading.clientWidth), 'its word is cut off').toBeLessThanOrEqual(0)
   const widths = await page.$$eval('#stacked-tables table:has(tfoot) :is(tbody, tfoot) tr', (rows) => rows.map((row) => row.offsetWidth))
   expect(new Set(widths).size, 'a total is a receipt too').toBe(1)
+  await page.setViewportSize({ width: 320, height: 800 })
+  await headings.first().evaluate((heading) => {
+    heading.style.width = '16rem'
+    heading.querySelector('button').firstChild.textContent = 'Verantwoordelijkheidsverklaring'
+  })
+  expect(await walk.tooWide(page), 'a long word in a heading that has a width').toEqual([])
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.addStyleTag({ content: 'html { font-size: 200% }' })
+  const cell = page.locator('#stacked-tables td[data-label]').first()
+  for (const [label, value] of [['Verantwoordelijkheidsverklaring', 'x'], ['x', 'keuangan.pusat@tokosinarabadisejahterabersama.co.id']]) {
+    await cell.evaluate((cell, [label, value]) => ((cell.dataset.label = label), (cell.textContent = value)), [label, value])
+    expect(await cell.evaluate((cell) => cell.scrollWidth - cell.clientWidth), `a long ${value === 'x' ? 'label' : 'value'} runs off its receipt`).toBeLessThanOrEqual(0)
+  }
 })
 
 test('a long number in a list grows away from the text', async ({ page }) => {

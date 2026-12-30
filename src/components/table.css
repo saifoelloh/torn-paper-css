@@ -236,6 +236,7 @@
 @utility tp-table-stack {
   @layer tp {
     &,
+    thead,
     tbody,
     tfoot,
     caption {
@@ -262,6 +263,16 @@
       isolation: isolate;
       display: flex; /* the button is as high as its scrap, also beside a higher one */
       gap: 0.5rem;
+
+      &:has(a, button, input, select) {
+        flex-basis: max-content; /* not the width that the column has on a large screen */
+        min-width: 0;
+        overflow-wrap: anywhere; /* for a word that is wider than the whole row */
+
+        > * {
+          min-width: 0;
+        }
+      }
 
       &:nth-child(even) {
         --tp-shift: 137px;
@@ -367,6 +378,7 @@
         align-items: baseline;
         justify-content: space-between;
         order: 0;
+        overflow-wrap: anywhere; /* a label or a value that is wider than the receipt */
 
         &:has(> input) {
           align-items: center; /* a checkbox has no line of text to stand on */
