@@ -137,8 +137,6 @@ The pictures that the tests compare with are in `tests/screenshots/`. They are n
 
 When a picture differs, look at the `-expected`, `-actual` and `-diff` images in `test-results/`. If the difference is what you wanted, update only that part, for example `npm test -- page.spec.js --project=firefox --update-snapshots`. Without a filter, every difference is accepted, also the ones you did not mean. Reviewers do not have your pictures, so put before and after pictures in the pull request.
 
-A push or pull request also runs the tests on Linux, without comparing pictures.
-
 ## Decisions
 
 Talk about a change in an issue or in the pull request. When it settles how something works, add a short part to [docs/decisions.md](docs/decisions.md): what was chosen, what was tried first and why it was dropped.

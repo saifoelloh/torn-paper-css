@@ -1,15 +1,33 @@
 name: test
 
 on:
-  push:
-  pull_request:
+  workflow_dispatch: # by hand only: gh workflow run test --ref <branch>
 
 permissions:
   contents: read
 
 jobs:
   test:
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false # one red job must not hide what the others find
+      matrix:
+        # Together these are all projects of playwright.config.js: a new one must be added here.
+        include:
+          - name: pages
+            browser: chromium
+            projects: --project=mobile --project=tablet --project=desktop --project=right-to-left --project=wide
+          - name: chromium
+            browser: chromium
+            projects: --project=chromium
+          - name: firefox
+            browser: firefox
+            projects: --project=firefox
+          - name: webkit
+            browser: webkit
+            projects: --project=webkit --project=webkit-lines
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -17,6 +35,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       # The reference pictures are not in git, so there is nothing to compare with.
-      - run: npm test -- --ignore-snapshots
+      - run: npm test -- --ignore-snapshots ${{ matrix.projects }}
