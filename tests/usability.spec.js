@@ -12,7 +12,10 @@ test('nothing widens the page: text at 200%, or a word that cannot be broken', a
     await page.goto(path)
     await page.addStyleTag({ content: 'html { font-size: 200% }' })
     await unfold(page)
-    expect(await walk.tooWide(page), `text at 200% on ${path}`).toEqual([])
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 800 })
+      expect.soft(await walk.tooWide(page), `text at 200% on ${path} at ${width}px`).toEqual([])
+    }
   }
   const tab = page.getByRole('link', { name: 'Payments' })
   await tab.evaluate((tab) => tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }))

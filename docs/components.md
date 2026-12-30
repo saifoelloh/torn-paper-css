@@ -63,7 +63,7 @@ A crease separates. A perforation comes before a part that can be torn off, such
 <hr class="tp-crease my-4" />
 <p class="flex flex-wrap justify-between"><span>Cooking oil, 1 box</span><span>Rp310.000</span></p>
 <hr class="tp-perforation my-6" />
-<p class="flex flex-wrap items-baseline justify-between"><strong>Total</strong><span class="tp-heading text-3xl">Rp1.070.000</span></p>
+<p class="flex flex-wrap items-baseline justify-between"><strong>Total</strong><span class="tp-heading text-2xl sm:text-3xl">Rp1.070.000</span></p>
 ```
 
 ## Actions
