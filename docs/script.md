@@ -3,7 +3,7 @@
 Every component works without JavaScript, except the toasts. For what HTML cannot do there is one script, about 6 KB after gzip and without dependencies:
 
 ```js
-import 'thorn-paper-css/script'
+import 'torn-paper-css/script'
 ```
 
 An element takes part with one attribute. The script never needs or sets a class name, so it works with a Tailwind prefix. What you or a framework add to the page later works as well.
@@ -102,7 +102,7 @@ For a toast the page holds one hidden note that the script copies, so the words 
 Then:
 
 ```js
-import { toast } from 'thorn-paper-css/script'
+import { toast } from 'torn-paper-css/script'
 
 toast('Invoice saved', { tone: 'success' }) // or 'info', 'warning', 'danger'
 const close = toast('Invoice deleted', { action: { label: 'Undo', onClick: restore } })
@@ -114,10 +114,10 @@ const close = toast('Invoice deleted', { action: { label: 'Undo', onClick: resto
 
 ## When a server renders the page
 
-`thorn-paper-css/script/manual` has the same `start()` and `toast()`, but does not start by itself. Use it when a server renders your React, Vue or Svelte page, and start after hydration, because the script adds attributes that the framework does not expect:
+`torn-paper-css/script/manual` has the same `start()` and `toast()`, but does not start by itself. Use it when a server renders your React, Vue or Svelte page, and start after hydration, because the script adds attributes that the framework does not expect:
 
 ```js
-import { start } from 'thorn-paper-css/script/manual'
+import { start } from 'torn-paper-css/script/manual'
 
 useEffect(() => start(), []) // start() returns stop(), which undoes everything
 ```

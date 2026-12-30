@@ -1,6 +1,6 @@
 // A small invoice app for one shop. `invoices` is all it knows, and `render()` writes that to the page.
 // Nothing is stored or sent: where a real app would call its server, `work()` waits a moment.
-import { toast } from 'thorn-paper-css/script'
+import { toast } from 'torn-paper-css/script'
 
 const $ = (id) => document.getElementById(id)
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format

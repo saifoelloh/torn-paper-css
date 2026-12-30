@@ -62,6 +62,6 @@ buyer.addEventListener('tp:select', () => buyer.setCustomValidity(''))
 document.getElementById('mixed').indeterminate = true // only possible in JavaScript
 window.toast = toast // for the `onclick` of the examples
 
-// After the HTML was read, because it adds attributes. A page of your own imports 'thorn-paper-css/script', which starts by itself.
+// After the HTML was read, because it adds attributes. A page of your own imports 'torn-paper-css/script', which starts by itself.
 start()
 if (location.hash) document.querySelector(location.hash)?.scrollIntoView() // the page has grown since the browser went there

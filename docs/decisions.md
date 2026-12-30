@@ -214,4 +214,4 @@ On a small screen the sheet of a dialog ended in its torn edge while buttons wer
 
 ## The README installs a packed copy
 
-`npm install ../thorn-paper-css` makes a link. Next.js finds the styles through it, but not the script, because Turbopack does not follow a link out of the project. Its `turbopack.root` helps, and then it builds in a second folder. `npm install --install-links` copies, but the next `npm install` makes a link of it again. A `.tgz` stays what it is, in every bundler.
+`npm install ../torn-paper-css` makes a link. Next.js finds the styles through it, but not the script, because Turbopack does not follow a link out of the project. Its `turbopack.root` helps, and then it builds in a second folder. `npm install --install-links` copies, but the next `npm install` makes a link of it again. A `.tgz` stays what it is, in every bundler.

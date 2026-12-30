@@ -1,4 +1,4 @@
-# thorn-paper-css
+# torn-paper-css
 
 A design system for Tailwind CSS 4 made of crumpled, torn paper. It is plain CSS, so the same classes work in HTML, React, Vue and Svelte.
 
@@ -20,14 +20,14 @@ Clone this repository next to your project, which needs Tailwind CSS 4. Then pac
 
 ```sh
 cd your-project
-npm pack ../thorn-paper-css
-npm install ./thorn-paper-css-0.0.0.tgz
+npm pack ../torn-paper-css
+npm install ./torn-paper-css-0.0.0.tgz
 ```
 
 ```css
 /* your main CSS file */
 @import "tailwindcss";
-@import "thorn-paper-css"; /* after Tailwind, and without layer(...) */
+@import "torn-paper-css"; /* after Tailwind, and without layer(...) */
 ```
 
 To update, pull in the checkout and run both commands again. Keep the `.tgz` in your repository, or your server cannot install it. Do not install the folder itself: npm only links to it, and Next.js does not follow the link.

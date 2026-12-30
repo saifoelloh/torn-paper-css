@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports, fixes and new components are welcome. For a new component or a new look, open an [issue](https://github.com/saifoelloh/thorn-paper-css/issues) and wait for a yes before you build it, so that no work is lost if it does not fit. The maintainer decides, and says why.
+Bug reports, fixes and new components are welcome. For a new component or a new look, open an [issue](https://github.com/saifoelloh/torn-paper-css/issues) and wait for a yes before you build it, so that no work is lost if it does not fit. The maintainer decides, and says why.
 
 ## What fits
 
@@ -18,7 +18,7 @@ Out of scope:
 
 ## Set up
 
-You need Node 20.19 or newer in the 20 line, or 22.12 or newer. In a clone of https://github.com/saifoelloh/thorn-paper-css, or of your fork:
+You need Node 20.19 or newer in the 20 line, or 22.12 or newer. In a clone of https://github.com/saifoelloh/torn-paper-css, or of your fork:
 
 ```sh
 npm ci

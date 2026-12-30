@@ -1,14 +1,14 @@
 {
-  "name": "thorn-paper-css",
+  "name": "torn-paper-css",
   "version": "0.0.0",
   "private": true,
   "description": "Crumpled and torn paper design system for Tailwind CSS v4",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/saifoelloh/thorn-paper-css.git"
+    "url": "git+https://github.com/saifoelloh/torn-paper-css.git"
   },
-  "bugs": "https://github.com/saifoelloh/thorn-paper-css/issues",
+  "bugs": "https://github.com/saifoelloh/torn-paper-css/issues",
   "type": "module",
   "keywords": [
     "tailwindcss",

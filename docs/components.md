@@ -387,7 +387,7 @@ A message that stays in the page. Say what happened and what to do now. `role="a
 
 ### Toasts
 
-A short note about what just happened, at the edge of the screen. It goes after 8 seconds, or stays until it is closed if it has a button. Never put something in it that people have to read. It needs the script: the page holds one hidden note, and `toast()` from `thorn-paper-css/script` copies it.
+A short note about what just happened, at the edge of the screen. It goes after 8 seconds, or stays until it is closed if it has a button. Never put something in it that people have to read. It needs the script: the page holds one hidden note, and `toast()` from `torn-paper-css/script` copies it.
 
 ```html
 <!-- Try it -->
