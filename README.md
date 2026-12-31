@@ -50,6 +50,7 @@ npm install torn-paper-css
 
 - Names may still change before version 1.0, so read the [changelog](CHANGELOG.md) when you update.
 - The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
+- The paper textures are inside the CSS: importing the library adds about 40 kB gzipped, however few classes you use.
 
 ## How it works
 
