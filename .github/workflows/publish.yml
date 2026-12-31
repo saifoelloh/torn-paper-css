@@ -1,0 +1,23 @@
+name: publish
+
+on:
+  workflow_dispatch: # by hand only: gh workflow run publish --ref <branch>
+
+permissions:
+  contents: read
+  id-token: write # npm trusted publishing (OIDC) exchanges this for a short-lived publish token
+
+jobs:
+  publish:
+    name: publish to npm
+    if: github.ref == 'refs/heads/master' # npm does not restrict the branch, so this does
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24 # bundles npm 11.x; trusted publishing needs npm >= 11.5.1
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false # no caching in release builds
+      - run: npm publish --provenance --access public # nothing is built, so nothing is installed beside the token
