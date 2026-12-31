@@ -19,7 +19,7 @@ States are not classes. They come from HTML, so what people see and what a scree
 
 | State | Write |
 | --- | --- |
-| Invalid | `aria-invalid="true"` on the control, for radio buttons on a `<fieldset role="radiogroup">` around them, and then only the chosen one is torn. Or let the browser's own validation set it, which does not happen in a form with `novalidate`. Then `peer` on the control and `peer-not-user-invalid:hidden` on the `tp-error` show your message at the same moment. |
+| Invalid | `aria-invalid="true"` on the control, for radio buttons on a `<fieldset role="radiogroup">` around them, and then only the chosen one is torn. Or let the browser's own validation set it, which does not happen in a form with `novalidate`. Then `peer` on the control and `peer-not-user-invalid:hidden` on the `tp-error` show your message at the same moment (that variant needs Tailwind 4.1). |
 | Disabled | `disabled`; on a link `aria-disabled="true"`, without `href` |
 | Busy | `aria-busy="true"` on the button. Change its word as well, such as "Saving", and give it a `min-w-*` for the longer of the two, or what stands beside it moves. |
 | Chosen button | `aria-pressed="true"` on a toggle, `aria-current="page"` on a link, `checked` on the radio button inside a label |
