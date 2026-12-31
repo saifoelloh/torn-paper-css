@@ -63,6 +63,23 @@ Dark mode follows your Tailwind `dark` variant: the system setting by default, o
 
 The thin red layer in a wrong field is an image, so it does not follow `danger`. Replace `--tp-torn-edge`, `--tp-torn-check` and `--tp-torn-radio` with your own.
 
+## The official Tailwind plugins
+
+`@tailwindcss/forms` and `@tailwindcss/typography` can stay installed.
+
+- **Forms** restyles the text fields, checkboxes, radio buttons, file inputs, selects and textareas of the page. The controls of this library keep their look. To leave your other controls alone too, load it with `@plugin "@tailwindcss/forms" { strategy: class; }`.
+- **Typography** styles what is inside `prose` by its tag: the lists, links and tables of a component too, and a `tp-prose` inside it. Around what should keep the look of this library, put `<div class="not-prose text-tp-ink">`; the colour is needed because it is inherited from `prose`.
+
+If you empty Tailwind's colours with `--color-*: initial`, do it between the two imports. After this library it also removes `text-tp-ink` and its other colour utilities:
+
+```css
+@import "tailwindcss";
+@theme {
+  --color-*: initial;
+}
+@import "torn-paper-css";
+```
+
 ## Languages
 
 `dir="rtl"` on `<html>` mirrors every component, with its torn edges. Only the folded corner of a chosen one stays at the top right. The browser mirrors `‹` and `›` as well: write them as you would from left to right.
