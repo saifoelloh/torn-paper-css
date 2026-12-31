@@ -2,33 +2,31 @@
 
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg" />
-    <img src="docs/images/logo-light.svg" alt="torn-paper-css" width="400" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/logo-dark.svg" />
+    <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/logo-light.svg" alt="torn-paper-css" width="400" />
   </picture>
 </h1>
 
 **Components for Tailwind CSS 4 made of crumpled, torn paper.**<br />
 What you press is a scrap. What you fill in is a hole.
 
-![Licence: MIT](https://img.shields.io/badge/licence-MIT-1a2036) ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-1a2036) ![Status: not released](https://img.shields.io/badge/status-not_released-ffd02e)
+![npm](https://img.shields.io/npm/v/torn-paper-css?color=1a2036) ![Licence: MIT](https://img.shields.io/badge/licence-MIT-1a2036) ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-1a2036)
 
 [Components](docs/components.md) · [Classes](docs/classes.md) · [Theming](docs/theming.md) · [Script](docs/script.md) · [Accessibility](docs/accessibility.md) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/components-dark.webp" />
-  <img src="docs/images/components-light.webp" alt="Buttons, fields, alerts, a menu, tabs, a calendar and a receipt, all made of torn paper" width="1200" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components-dark.webp" />
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components-light.webp" alt="Buttons, fields, alerts, a menu, tabs, a calendar and a receipt, all made of torn paper" width="1200" />
 </picture>
 
 ## Quick start
 
-It is not on npm yet, and names may still change. Clone this repository next to your project, which needs Tailwind CSS 4, then pack it and install the copy:
+Your project needs Tailwind CSS 4.
 
 ```sh
-cd your-project
-npm pack ../torn-paper-css
-npm install ./torn-paper-css-0.0.0.tgz
+npm install torn-paper-css
 ```
 
 ```css
@@ -50,8 +48,7 @@ npm install ./torn-paper-css-0.0.0.tgz
 </body>
 ```
 
-- Keep the `.tgz` in your repository, or your server cannot install it. To update, pull in the checkout and run both `npm` commands again.
-- Do not install the folder itself: npm only links to it, and Next.js does not follow the link.
+- Names may still change before version 1.0, so read the [changelog](CHANGELOG.md) when you update.
 - The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
 
 ## How it works
@@ -63,7 +60,7 @@ npm install ./torn-paper-css-0.0.0.tgz
 - **Paper takes its colour from `tp-paper-*`,** not from `bg-*`. The text on it turns black or white.
 - **Readable on the folds.** Text contrast of at least 4.5:1, controls at least 44px high, right to left, and plain paper with forced colours or print. [Details](docs/accessibility.md).
 
-![The demo, a small invoice app, in light and in dark mode](docs/images/demo.webp)
+![The demo, a small invoice app, in light and in dark mode](https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/demo.webp)
 
 ## Components
 

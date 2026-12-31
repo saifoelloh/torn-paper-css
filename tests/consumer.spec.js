@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
-import { componentsMarkdown } from '../scripts/build-docs.mjs'
+import { componentsMarkdown, rawRoot } from '../scripts/build-docs.mjs'
 import { catalogue } from './catalogue.js'
 
 function build(html, tailwind = '"tailwindcss"') {
@@ -120,7 +120,9 @@ test('docs/components.md is what the catalogue shows', async ({ page }) => {
   await page.goto(catalogue)
   const markdown = readFileSync('docs/components.md', 'utf8')
   expect(markdown, 'npm run docs writes it again').toBe(await componentsMarkdown(page))
-  const missing = [...markdown.matchAll(/(?:src|srcset)="(images\/[^"]+)"/g)].map(([, path]) => path).filter((path) => !existsSync(`docs/${path}`))
+  const pictures = [readFileSync('README.md', 'utf8'), markdown].flatMap((text) => [...text.matchAll(/(?:src|srcset)="([^"]+\.(?:webp|svg))"|\]\(([^)\s]+\.(?:webp|svg))\)/g)].map(([, html, md]) => html ?? md))
+  expect(pictures.length, 'the pictures are found').toBeGreaterThan(0)
+  const missing = pictures.filter((url) => !url.startsWith(rawRoot) || !existsSync(url.slice(rawRoot.length)))
   expect(missing, 'npm run pictures -- <id> takes them').toEqual([])
 })
 

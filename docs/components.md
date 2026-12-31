@@ -11,8 +11,8 @@ A picture and the HTML of every example in the catalogue. [Classes](classes.md) 
 Put `tp-ground` on the body and everything else on sheets. Tear the sides where a sheet ends. A sheet has no padding: give it at least as much as the tear is deep (18px), on phones in px, because rem grows with the text.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/sheets-dark.webp">
-  <img src="images/components/sheets.webp" alt="Sheets">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/sheets-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/sheets.webp" alt="Sheets">
 </picture>
 
 ```html
@@ -38,8 +38,8 @@ Put `tp-ground` on the body and everything else on sheets. Tear the sides where 
 For the one thing on a page that must be seen. On pink, blue and yellow, text, links and buttons stay readable. For any other colour use `tp-paper-*`: text, links and hints on it turn black or white, whichever is readable. Black text also needs `tp-crumple-45`, because dark mode makes folds stronger. `bg-*` is wrong here: it shows as a rectangle behind the torn edge.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/colours-dark.webp">
-  <img src="images/components/colours.webp" alt="Coloured sheets">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/colours-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/colours.webp" alt="Coloured sheets">
 </picture>
 
 ```html
@@ -72,8 +72,8 @@ For the one thing on a page that must be seen. On pink, blue and yellow, text, l
 A crease separates. A perforation comes before a part that can be torn off, such as a total.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/dividers-dark.webp">
-  <img src="images/components/dividers.webp" alt="Dividers">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/dividers-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/dividers.webp" alt="Dividers">
 </picture>
 
 ```html
@@ -94,8 +94,8 @@ A crease separates. A perforation comes before a part that can be torn off, such
 One `tp-btn-primary` in a view, and `tp-btn-danger` only for what cannot be undone. A busy button can still be pressed: ignore the second press in your code.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/buttons-dark.webp">
-  <img src="images/components/buttons.webp" alt="Buttons">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/buttons-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/buttons.webp" alt="Buttons">
 </picture>
 
 ```html
@@ -127,8 +127,8 @@ One `tp-btn-primary` in a view, and `tp-btn-danger` only for what cannot be undo
 Buttons that belong together, as one strip. To choose one of them, use radio buttons inside the labels. Buttons that switch on and off get `aria-pressed`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/button-groups-dark.webp">
-  <img src="images/components/button-groups.webp" alt="Button groups">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/button-groups-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/button-groups.webp" alt="Button groups">
 </picture>
 
 ```html
@@ -162,8 +162,8 @@ Buttons that belong together, as one strip. To choose one of them, use radio but
 A link in a text, in the ink that is readable on its paper. A link goes somewhere; for something that happens use a button, if need be a `tp-btn-ghost`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/links-dark.webp">
-  <img src="images/components/links.webp" alt="Links">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/links-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/links.webp" alt="Links">
 </picture>
 
 ```html
@@ -183,8 +183,8 @@ A link in a text, in the ink that is readable on its paper. A link goes somewher
 A control with its label, a hint and what is wrong with it. Name the hint and the message in `aria-describedby`, or a screen reader does not read them. A placeholder is an example, never the label.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/fields-dark.webp">
-  <img src="images/components/fields.webp" alt="Fields">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/fields-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/fields.webp" alt="Fields">
 </picture>
 
 ```html
@@ -246,8 +246,8 @@ A control with its label, a hint and what is wrong with it. Name the hint and th
 An input and what belongs to it, in one hole. A phone number keeps `dir="ltr"` on an Arabic page. Name the unit in `aria-describedby` too, so that a screen reader says “Price, 1.250.000, Rp”. The small and the large size are as high as the buttons of that size.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/input-groups-dark.webp">
-  <img src="images/components/input-groups.webp" alt="Input groups and sizes">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/input-groups-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/input-groups.webp" alt="Input groups and sizes">
 </picture>
 
 ```html
@@ -304,13 +304,13 @@ An input and what belongs to it, in one hole. A phone number keeps `dir="ltr"` o
 For more than about 15 choices; for fewer a `<select>` is quicker. `data-tp="combobox"` on the field opens the list under it and shows what fits while people type. Any other text is allowed too; `docs/script.md` shows the few lines that allow only what is in the list. Without the script it is a plain field.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/combobox-dark.webp">
-  <img src="images/components/combobox.webp" alt="A list to search in">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/combobox-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/combobox.webp" alt="A list to search in">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/combobox-open-dark.webp">
-  <img src="images/components/combobox-open.webp" alt="A list to search in, opened">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/combobox-open-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/combobox-open.webp" alt="A list to search in, opened">
 </picture>
 
 ```html
@@ -359,8 +359,8 @@ For more than about 15 choices; for fewer a `<select>` is quicker. `data-tp="com
 A code from an SMS, in one input, so that pasting and the suggestion of the phone work. For another length change both `maxlength` and `--tp-length`. The cells get smaller on a phone, but not in a narrow column: there six digits need 295px.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/codes-dark.webp">
-  <img src="images/components/codes.webp" alt="One-time code">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/codes-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/codes.webp" alt="One-time code">
 </picture>
 
 ```html
@@ -382,8 +382,8 @@ A code from an SMS, in one input, so that pasting and the suggestion of the phon
 The label around the control makes the whole row clickable and 44px high. Radio buttons need a `<fieldset>` with a `<legend>`, or a screen reader reads the answers without the question.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/choices-dark.webp">
-  <img src="images/components/choices.webp" alt="Checkboxes and radio buttons">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/choices-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/choices.webp" alt="Checkboxes and radio buttons">
 </picture>
 
 ```html
@@ -416,8 +416,8 @@ The label around the control makes the whole row clickable and 44px high. Radio 
 For what takes effect at once, such as a setting. In a form with a save button use a checkbox.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/switches-dark.webp">
-  <img src="images/components/switches.webp" alt="Switches">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/switches-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/switches.webp" alt="Switches">
 </picture>
 
 ```html
@@ -434,8 +434,8 @@ For what takes effect at once, such as a setting. In a form with a save button u
 For a rough amount; for an exact one use a number input. `data-tp="slider"` lets the script fill the slot up to the scrap. Without the script, set `--tp-value` yourself.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/sliders-dark.webp">
-  <img src="images/components/sliders.webp" alt="Sliders">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/sliders-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/sliders.webp" alt="Sliders">
 </picture>
 
 ```html
@@ -455,8 +455,8 @@ For a rough amount; for an exact one use a number input. `data-tp="slider"` lets
 The status of one thing in a word or two. The word has to say it: not everyone sees the colour.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/badges-dark.webp">
-  <img src="images/components/badges.webp" alt="Badges">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/badges-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/badges.webp" alt="Badges">
 </picture>
 
 ```html
@@ -475,8 +475,8 @@ The status of one thing in a word or two. The word has to say it: not everyone s
 A message that stays in the page. Say what happened and what to do now. `role="alert"` is only for one that appears later, because it interrupts a screen reader. A button with an `aria-label` right inside the alert goes to the corner; the script closes the alert.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/alerts-dark.webp">
-  <img src="images/components/alerts.webp" alt="Alerts">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/alerts-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/alerts.webp" alt="Alerts">
 </picture>
 
 ```html
@@ -500,8 +500,8 @@ A message that stays in the page. Say what happened and what to do now. `role="a
 A short note about what just happened, at the edge of the screen. It goes after 8 seconds, or stays until it is closed if it has a button. Never put something in it that people have to read. It needs the script: the page holds one hidden note, and `toast()` from `torn-paper-css/script` copies it.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/toasts-dark.webp">
-  <img src="images/components/toasts.webp" alt="Toasts">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/toasts-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/toasts.webp" alt="Toasts">
 </picture>
 
 ```html
@@ -526,8 +526,8 @@ A short note about what just happened, at the edge of the screen. It goes after 
 How far something is, also in words. Without a `value` holes run along the strip: it is busy, and nobody knows for how long. The small scrap, `tp-spinner`, goes in a line of text.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/progress-dark.webp">
-  <img src="images/components/progress.webp" alt="Progress">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/progress-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/progress.webp" alt="Progress">
 </picture>
 
 ```html
@@ -550,8 +550,8 @@ How far something is, also in words. Without a `value` holes run along the strip
 Blank strips where something is still loading. Give them the size of what comes, or the page jumps, and `aria-busy="true"` to the region around them.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/skeletons-dark.webp">
-  <img src="images/components/skeletons.webp" alt="Skeletons">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/skeletons-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/skeletons.webp" alt="Skeletons">
 </picture>
 
 ```html
@@ -575,8 +575,8 @@ Blank strips where something is still loading. Give them the size of what comes,
 On a sheet, never on the ground. On a small screen it scrolls inside `tp-table-scroll`, which needs `tabindex="0"`, a role and a name, or people cannot scroll it with the keyboard.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/tables-dark.webp">
-  <img src="images/components/tables.webp" alt="Tables">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/tables-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/tables.webp" alt="Tables">
 </picture>
 
 ```html
@@ -602,8 +602,8 @@ On a sheet, never on the ground. On a small screen it scrolls inside `tp-table-s
 With `max-sm:tp-table-stack` every row is a small receipt on a phone. A cell with a `data-label` gets a line with that name; cells without one share the first line, such as a checkbox, a number and a menu. Only headings that people can press stay. The sorting is your code: put `aria-sort` on the column that you sorted by.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/stacked-tables-dark.webp">
-  <img src="images/components/stacked-tables.webp" alt="Sorted and stacked tables">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/stacked-tables-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/stacked-tables.webp" alt="Sorted and stacked tables">
 </picture>
 
 ```html
@@ -652,8 +652,8 @@ With `max-sm:tp-table-stack` every row is a small receipt on a phone. A cell wit
 Rows with a crease between them. A `<dl>` is a receipt, the word on the left and the value on the right; put a `<div>` around every pair.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/lists-dark.webp">
-  <img src="images/components/lists.webp" alt="Lists">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/lists-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/lists.webp" alt="Lists">
 </picture>
 
 ```html
@@ -682,8 +682,8 @@ Rows with a crease between them. A `<dl>` is a receipt, the word on the left and
 A `tp-fold` hides what not everyone needs to read. Put exactly one element after the `<summary>`. Folds with the same `name` close each other.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/accordion-dark.webp">
-  <img src="images/components/accordion.webp" alt="Accordion">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/accordion-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/accordion.webp" alt="Accordion">
 </picture>
 
 ```html
@@ -708,8 +708,8 @@ A `tp-fold` hides what not everyone needs to read. Put exactly one element after
 A photo, or two letters. Set the size with `size-*`. If the name is written next to it, use `alt=""` or `aria-hidden="true"`, or it is read twice.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/avatars-dark.webp">
-  <img src="images/components/avatars.webp" alt="Avatars">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/avatars-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/avatars.webp" alt="Avatars">
 </picture>
 
 ```html
@@ -727,8 +727,8 @@ A photo, or two letters. Set the size with `size-*`. If the name is written next
 One `<kbd>` for every key.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/keys-dark.webp">
-  <img src="images/components/keys.webp" alt="Keyboard keys">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/keys-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/keys.webp" alt="Keyboard keys">
 </picture>
 
 ```html
@@ -743,8 +743,8 @@ Press <kbd class="tp-kbd">Ctrl</kbd> <kbd class="tp-kbd">K</kbd> to find an invo
 One class around HTML that you do not write yourself, such as Markdown. It styles plain elements only, so a button in the text stays a button. Give the sheet `tp-crumple-15`: strong folds make long text tiring.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/prose-dark.webp">
-  <img src="images/components/prose.webp" alt="Text from an editor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/prose-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/prose.webp" alt="Text from an editor">
 </picture>
 
 ```html
@@ -788,8 +788,8 @@ One class around HTML that you do not write yourself, such as Markdown. It style
 With the script, a month that writes the chosen day in a date field. The field stays the real one: people can type in it, it checks `min` and `max`, and the form sends it. Take it where people compare days: which weekday, which week, which period. For a date they know by heart, such as a birthday, a plain `<input type="date">` is better, and on a phone the picker of the system is: add `pointer-coarse:hidden` to the button to leave only that one there.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/calendar-dark.webp">
-  <img src="images/components/calendar.webp" alt="Calendar">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/calendar-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/calendar.webp" alt="Calendar">
 </picture>
 
 ```html
@@ -864,8 +864,8 @@ With the script, a month that writes the chosen day in a date field. The field s
 Sheets side by side; one snaps into place. People swipe, scroll or use the arrow keys, so the list needs `tabindex="0"` and a name. The two buttons need the script, which also takes away their `hidden`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/carousel-dark.webp">
-  <img src="images/components/carousel.webp" alt="Carousel">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/carousel-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/carousel.webp" alt="Carousel">
 </picture>
 
 ```html
@@ -907,8 +907,8 @@ Sheets side by side; one snaps into place. People swipe, scroll or use the arrow
 The strip across the top of a page. Write the list once: from `md` it is a row on the strip, on a smaller screen it opens from the button. On another paper add a colour to the strip, not to the list.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/navigation-bar-dark.webp">
-  <img src="images/components/navigation-bar.webp" alt="Navigation bar">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/navigation-bar-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/navigation-bar.webp" alt="Navigation bar">
 </picture>
 
 ```html
@@ -936,8 +936,8 @@ The strip across the top of a page. Write the list once: from `md` it is a row o
 Parts of one thing, of which people see one at a time. The sheet follows right after the tabs and is not torn at the top. Links to other pages need no script. For panels on this page add `data-tp="tabs"`; without the script all panels stay visible.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/tabs-dark.webp">
-  <img src="images/components/tabs.webp" alt="Tabs">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/tabs-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/tabs.webp" alt="Tabs">
 </picture>
 
 ```html
@@ -981,8 +981,8 @@ Parts of one thing, of which people see one at a time. The sheet follows right a
 The last step of a breadcrumb is the page itself, with `aria-current="page"`. Say in an `aria-label` what the number of a page means. On the first and the last page the button stays, with `aria-disabled="true"` and without `href`.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/pagination-dark.webp">
-  <img src="images/components/pagination.webp" alt="Breadcrumbs and pagination">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/pagination-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/pagination.webp" alt="Breadcrumbs and pagination">
 </picture>
 
 ```html
@@ -1026,8 +1026,8 @@ The last step of a breadcrumb is the page itself, with `aria-current="page"`. Sa
 Where people are in a task of several steps. Put `aria-current="step"` on one of them; those before it get a tick. The last one is the result, such as “Delivered”, and people are there when all is done. It only shows the place: the buttons to go on or back are yours.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/steps-dark.webp">
-  <img src="images/components/steps.webp" alt="Steps">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/steps-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/steps.webp" alt="Steps">
 </picture>
 
 ```html
@@ -1048,13 +1048,13 @@ Where people are in a task of several steps. Put `aria-current="step"` on one of
 Actions for one thing, behind a button. To choose a value use a `<select>`. Tab and Esc always work; `data-tp="menu"` adds the arrow keys and closes the menu after a choice.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/menus-dark.webp">
-  <img src="images/components/menus.webp" alt="Menus">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/menus-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/menus.webp" alt="Menus">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/menus-open-dark.webp">
-  <img src="images/components/menus-open.webp" alt="Menus, opened">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/menus-open-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/menus-open.webp" alt="Menus, opened">
 </picture>
 
 ```html
@@ -1087,13 +1087,13 @@ Actions for one thing, behind a button. To choose a value use a `<select>`. Tab 
 A popover opens when people press its button, so it can hold anything they need. A tooltip only repeats or adds a detail: a touch screen never shows it. Put the tooltip right after its control and name it in `aria-describedby`; `data-tp="tooltip"` lets Esc close it.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/popovers-dark.webp">
-  <img src="images/components/popovers.webp" alt="Popovers and tooltips">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/popovers-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/popovers.webp" alt="Popovers and tooltips">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/popovers-open-dark.webp">
-  <img src="images/components/popovers-open.webp" alt="Popovers and tooltips, opened">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/popovers-open-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/popovers-open.webp" alt="Popovers and tooltips, opened">
 </picture>
 
 ```html
@@ -1128,13 +1128,13 @@ A popover opens when people press its button, so it can hold anything they need.
 A dialog asks what has to be answered first. Name the button after what it does, not “Yes”. Put the safe choice first, with `autofocus`: React does not pass that on to the page, and then the order keeps Enter away from “Delete”. A drawer is a dialog at the side, for filters or details; tear only its inner edge.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/dialogs-dark.webp">
-  <img src="images/components/dialogs.webp" alt="Dialogs and drawers">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/dialogs-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/dialogs.webp" alt="Dialogs and drawers">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/dialogs-open-dark.webp">
-  <img src="images/components/dialogs-open.webp" alt="Dialogs and drawers, opened">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/dialogs-open-dark.webp">
+  <img src="https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/docs/images/components/dialogs-open.webp" alt="Dialogs and drawers, opened">
 </picture>
 
 ```html

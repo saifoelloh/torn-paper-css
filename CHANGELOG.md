@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
 
-Nothing has been released yet. This is what the first version will have.
+The first release. Needs Tailwind CSS 4, and works beside `@tailwindcss/forms`.
 
 **Paper**
 

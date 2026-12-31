@@ -1,9 +1,10 @@
 {
   "name": "torn-paper-css",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "Crumpled and torn paper design system for Tailwind CSS v4",
   "license": "MIT",
+  "author": "saifoelloh (https://github.com/saifoelloh)",
+  "homepage": "https://github.com/saifoelloh/torn-paper-css#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/saifoelloh/torn-paper-css.git"
@@ -15,7 +16,11 @@
     "design-system",
     "css",
     "paper",
-    "torn-paper"
+    "torn-paper",
+    "tailwind",
+    "tailwindcss-v4",
+    "components",
+    "ui"
   ],
   "exports": {
     ".": {
@@ -32,6 +37,7 @@
     }
   },
   "files": [
+    "CHANGELOG.md",
     "docs/accessibility.md",
     "docs/classes.md",
     "docs/components.md",
@@ -68,5 +74,8 @@
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.5",
     "vue": "^3.5.48"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

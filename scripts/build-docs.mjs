@@ -12,9 +12,12 @@ export const opened = {
   dialogs: { press: '[commandfor="dialog"]', show: '#dialog > .tp-paper' },
 }
 
+/** Pictures come from the repository, because the npm package does not contain them. */
+export const rawRoot = 'https://raw.githubusercontent.com/saifoelloh/torn-paper-css/master/'
+
 const picture = (name, title) => `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/components/${name}-dark.webp">
-  <img src="images/components/${name}.webp" alt="${title}">
+  <source media="(prefers-color-scheme: dark)" srcset="${rawRoot}docs/images/components/${name}-dark.webp">
+  <img src="${rawRoot}docs/images/components/${name}.webp" alt="${title}">
 </picture>`
 
 const classes = (html) => {
