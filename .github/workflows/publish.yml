@@ -1,7 +1,7 @@
 name: publish
 
 on:
-  workflow_dispatch: # by hand only: gh workflow run publish --ref <branch>
+  workflow_dispatch: # by hand only, after the first release: gh workflow run publish --ref master
 
 permissions:
   contents: read

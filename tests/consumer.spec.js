@@ -95,8 +95,8 @@ test('a plugin that resets forms does not show through', async ({ page }) => {
     <input id="on" class="tp-switch" type="checkbox" role="switch" checked>
     <input id="off" class="tp-switch" type="checkbox" role="switch">
     <input id="box" class="tp-check" type="checkbox">
-    <div class="tp-input tp-input-group"><span>Rp</span><input id="grouped" value="1"></div>
-    <input id="field" class="tp-input" value="a">`
+    <div class="tp-input tp-input-group"><span>Rp</span><input id="grouped" placeholder="1"></div>
+    <input id="field" class="tp-input" placeholder="a">`
   await page.setContent(`<style>${build(html)}</style>${html}`)
   const read = () =>
     Promise.all(

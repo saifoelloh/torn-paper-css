@@ -50,11 +50,11 @@ npm install torn-paper-css
 
 - Names may still change before version 1.0, so read the [changelog](CHANGELOG.md) when you update.
 - The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
-- The paper textures are inside the CSS: importing the library adds about 40 kB gzipped, however few classes you use.
+- The paper textures are inside the CSS: importing the library adds at least 40 kB gzipped, however few classes you use.
 
 ## How it works
 
-- **Plain CSS.** The same classes work in HTML, React, Vue and Svelte. Only the toasts need JavaScript; an [optional script](docs/script.md) of about 6 KB adds what HTML cannot do, such as arrow keys in a menu.
+- **Plain CSS.** The same classes work in HTML, React, Vue and Svelte. Only the toasts need JavaScript; an [optional script](docs/script.md) of about 6 KB (bundled and gzipped) adds what HTML cannot do, such as arrow keys in a menu.
 - **A variant goes next to its component:** `tp-btn tp-btn-primary`. Your own utilities always win: `tp-btn px-10`.
 - **States come from HTML, not from classes:** `disabled`, `aria-invalid="true"`, `aria-busy="true"`.
 - **One brand colour is enough,** for light and dark mode: `:root { --tp-color-action: #7a1fa2; }`.
@@ -89,7 +89,7 @@ Chrome 119, Firefox 128 and Safari 18, or newer. In older ones the default colou
 
 ## Contribute
 
-Bug reports, fixes and new components are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [how to report a security problem](SECURITY.md). The documents above are in the installed package too, where a coding agent finds them.
+Bug reports, fixes and new components are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [how to report a security problem](SECURITY.md). The documents in `docs/` are in the installed package too, where a coding agent finds them.
 
 ## Licence
 

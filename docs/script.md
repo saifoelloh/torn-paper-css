@@ -1,9 +1,15 @@
 # The optional script
 
-Every component works without JavaScript, except the toasts. For what HTML cannot do there is one script, about 6 KB after gzip and without dependencies:
+Every component works without JavaScript, except the toasts. For what HTML cannot do there is one script, about 6 KB after a bundler and gzip, and without dependencies:
 
 ```js
 import 'torn-paper-css/script'
+```
+
+Without a bundler the browser does not know that name. Load the file itself, and serve the page over http, not from `file://`:
+
+```html
+<script type="module" src="node_modules/torn-paper-css/script/index.js"></script>
 ```
 
 An element takes part with one attribute. The script never needs or sets a class name, so it works with a Tailwind prefix. What you or a framework add to the page later works as well.

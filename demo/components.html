@@ -587,6 +587,7 @@
             <p class="tp-prose mt-2">A short note about what just happened, at the edge of the screen. It goes after 8 seconds, or stays until it is closed if it has a button. Never put something in it that people have to read. It needs the script: the page holds one hidden note, and <code>toast()</code> from <code>torn-paper-css/script</code> copies it.</p>
           </div>
           <div class="flex flex-wrap gap-4" data-example="Try it">
+            <!-- For an onclick in HTML, in a module script: import { toast } from 'torn-paper-css/script', then window.toast = toast. Without a bundler, import from the path of the file: see script.md -->
             <button class="tp-btn" onclick="toast('Invoice INV-2043 is saved', { tone: 'success' })">Save the invoice</button>
             <button class="tp-btn" onclick="toast('Invoice INV-2043 is deleted', { action: { label: 'Undo', onClick() { toast('INV-2043 is back') } } })">Delete it</button>
           </div>

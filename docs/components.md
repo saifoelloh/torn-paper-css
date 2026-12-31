@@ -506,6 +506,7 @@ A short note about what just happened, at the edge of the screen. It goes after 
 
 ```html
 <!-- Try it -->
+<!-- For an onclick in HTML, in a module script: import { toast } from 'torn-paper-css/script', then window.toast = toast. Without a bundler, import from the path of the file: see script.md -->
 <button class="tp-btn" onclick="toast('Invoice INV-2043 is saved', { tone: 'success' })">Save the invoice</button>
 <button class="tp-btn" onclick="toast('Invoice INV-2043 is deleted', { action: { label: 'Undo', onClick() { toast('INV-2043 is back') } } })">Delete it</button>
 
