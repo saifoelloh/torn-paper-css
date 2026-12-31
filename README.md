@@ -1,3 +1,5 @@
+<div align="center">
+
 <h1>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg" />
@@ -5,23 +7,23 @@
   </picture>
 </h1>
 
-A design system for Tailwind CSS 4 made of crumpled, torn paper. It is plain CSS, so the same classes work in HTML, React, Vue and Svelte.
+**Components for Tailwind CSS 4 made of crumpled, torn paper.**<br />
+What you press is a scrap. What you fill in is a hole.
+
+![Licence: MIT](https://img.shields.io/badge/licence-MIT-1a2036) ![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-1a2036) ![Status: not released](https://img.shields.io/badge/status-not_released-ffd02e)
+
+[Components](docs/components.md) · [Classes](docs/classes.md) · [Theming](docs/theming.md) · [Script](docs/script.md) · [Accessibility](docs/accessibility.md) · [Contribute](CONTRIBUTING.md)
+
+</div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/components-dark.webp" />
   <img src="docs/images/components-light.webp" alt="Buttons, fields, alerts, a menu, tabs, a calendar and a receipt, all made of torn paper" width="1200" />
 </picture>
 
-![The demo, a small invoice app, in light and in dark mode](docs/images/demo.webp)
+## Quick start
 
-- **What you press is a scrap.** Buttons are torn on every side and lie on top of the sheet.
-- **What you fill in is a hole.** Inputs and checkboxes are torn into the sheet.
-
-**Not released yet.** The package is not on npm, and names may still change.
-
-## Install
-
-Clone this repository next to your project, which needs Tailwind CSS 4. Then pack it and install the copy:
+It is not on npm yet, and names may still change. Clone this repository next to your project, which needs Tailwind CSS 4, then pack it and install the copy:
 
 ```sh
 cd your-project
@@ -34,12 +36,6 @@ npm install ./torn-paper-css-0.0.0.tgz
 @import "tailwindcss";
 @import "torn-paper-css"; /* after Tailwind, and without layer(...) */
 ```
-
-To update, pull in the checkout and run both commands again. Keep the `.tgz` in your repository, or your server cannot install it. Do not install the folder itself: npm only links to it, and Next.js does not follow the link.
-
-The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
-
-## Use
 
 ```html
 <body class="tp-ground">
@@ -54,12 +50,24 @@ The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
 </body>
 ```
 
-- A variant goes next to its component: `tp-btn tp-btn-primary`. Your own utilities always win: `tp-btn px-10`.
-- States come from HTML, not from classes: `disabled`, `aria-invalid="true"`, `aria-busy="true"`.
-- Paper takes its colour from `tp-paper-*`, not from `bg-*`: `tp-btn tp-paper-emerald-200`. The text on it turns black or white.
-- One brand colour is enough, for light and dark mode: `:root { --tp-color-action: #7a1fa2; }`.
+- Keep the `.tgz` in your repository, or your server cannot install it. To update, pull in the checkout and run both `npm` commands again.
+- Do not install the folder itself: npm only links to it, and Next.js does not follow the link.
+- The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
+
+## How it works
+
+- **Plain CSS.** The same classes work in HTML, React, Vue and Svelte. Only the toasts need JavaScript; an [optional script](docs/script.md) of about 6 KB adds what HTML cannot do, such as arrow keys in a menu.
+- **A variant goes next to its component:** `tp-btn tp-btn-primary`. Your own utilities always win: `tp-btn px-10`.
+- **States come from HTML, not from classes:** `disabled`, `aria-invalid="true"`, `aria-busy="true"`.
+- **One brand colour is enough,** for light and dark mode: `:root { --tp-color-action: #7a1fa2; }`.
+- **Paper takes its colour from `tp-paper-*`,** not from `bg-*`. The text on it turns black or white.
+- **Readable on the folds.** Text contrast of at least 4.5:1, controls at least 44px high, right to left, and plain paper with forced colours or print. [Details](docs/accessibility.md).
+
+![The demo, a small invoice app, in light and in dark mode](docs/images/demo.webp)
 
 ## Components
+
+Each link has a picture and the HTML to copy.
 
 | | |
 | --- | --- |
@@ -71,25 +79,19 @@ The page uses Arial until you [load the two fonts](docs/theming.md#fonts).
 | Navigation | [Navigation bar](docs/components.md#navigation-bar), [tabs](docs/components.md#tabs), [breadcrumb and pagination](docs/components.md#breadcrumbs-and-pagination), [steps](docs/components.md#steps) |
 | Above the page | [Menu](docs/components.md#menus), [popover and tooltip](docs/components.md#popovers-and-tooltips), [dialog and drawer](docs/components.md#dialogs-and-drawers) |
 
-[docs/components.md](docs/components.md) has a picture and the HTML of each. To try them in every state, run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`.
+To try them in every state, run `npm ci` and `npm run dev` in the checkout and open `/demo/components.html`.
 
-They work without JavaScript, except the toasts. An [optional script](docs/script.md) of about 6 KB adds what HTML cannot do, such as arrow keys in a menu.
+## What it is not
 
-## Documentation
+No charts, maps, data tables with filters or editors. No React or Vue packages, no icon set and no layout classes: Tailwind has those. The calendar and the list to search in add to a native field and do not replace it.
 
-| | |
-| --- | --- |
-| [Components](docs/components.md) | The HTML of every component, to copy |
-| [Classes](docs/classes.md) | What each class goes on, what it needs, and how to write a state |
-| [Script](docs/script.md) | Tabs, menus, a list to search in, a calendar, toasts, and pages that a server renders |
-| [Fonts, colours and languages](docs/theming.md) | Every variable, dark mode, and Arabic from right to left |
-| [Accessibility](docs/accessibility.md) | What the library takes care of, and what is up to you |
+## Browsers
 
-These files are in the installed package too, where a coding agent finds them.
+Chrome 119, Firefox 128 and Safari 18, or newer. In older ones the default colours are right, but a brand colour of your own needs [two more variables](docs/theming.md#colours-and-dark-mode).
 
 ## Contribute
 
-Bug reports, fixes and new components are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [how to report a security problem](SECURITY.md).
+Bug reports, fixes and new components are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md) and [how to report a security problem](SECURITY.md). The documents above are in the installed package too, where a coding agent finds them.
 
 ## Licence
 
