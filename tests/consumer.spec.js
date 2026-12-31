@@ -79,6 +79,43 @@ test('works with a Tailwind prefix and leaves unused components out', async ({ p
   expect(css).not.toContain('tp-table')
 })
 
+// The base rules of @tailwindcss/forms, which lie on every control, cut down to what they set.
+const formsPlugin = `@layer base {
+  input:not([type=checkbox], [type=radio]), select, textarea { appearance: none; background-color: #fff; border-width: 1px; padding: 8px 12px; font-size: 14px; line-height: 20px }
+  [type=checkbox], [type=radio] { appearance: none; background-color: #fff; border-width: 1px; padding: 0 }
+  input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 2px blue }
+  input:checked { background-color: currentColor; background-image: linear-gradient(red, red) }
+  input::placeholder { color: red }
+  [type=checkbox], [type=radio] { color: blue }
+  input:focus { outline: 2px solid transparent; outline-offset: 2px }
+}`
+
+test('a plugin that resets forms does not show through', async ({ page }) => {
+  const html = `
+    <input id="on" class="tp-switch" type="checkbox" role="switch" checked>
+    <input id="off" class="tp-switch" type="checkbox" role="switch">
+    <input id="box" class="tp-check" type="checkbox">
+    <div class="tp-input tp-input-group"><span>Rp</span><input id="grouped" value="1"></div>
+    <input id="field" class="tp-input" value="a">`
+  await page.setContent(`<style>${build(html)}</style>${html}`)
+  const read = () =>
+    Promise.all(
+      ['#on', '#off', '#box', '#grouped', '#field'].map(async (selector) => {
+        await page.focus(selector)
+        return page.$eval(selector, (element) => {
+          const properties = ['color', 'background-color', 'background-image', 'border-top-width', 'padding-left', 'font-size', 'line-height', 'box-shadow', 'outline-offset']
+          return [element.id, ...properties.map((property) => getComputedStyle(element).getPropertyValue(property))]
+        })
+      }),
+    )
+  const plain = await read()
+  const hint = (selector) => style(page, selector, 'color', '::placeholder')
+  expect(await hint('#grouped')).toBe(await hint('#field')) // or it is too faint to read
+  await page.addStyleTag({ content: formsPlugin })
+  expect(await read()).toEqual(plain)
+  expect(await hint('#grouped')).toBe(await hint('#field'))
+})
+
 test('docs/components.md is what the catalogue shows', async ({ page }) => {
   await page.goto(catalogue)
   const markdown = readFileSync('docs/components.md', 'utf8')

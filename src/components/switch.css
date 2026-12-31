@@ -12,6 +12,9 @@
     margin-block: -0.375rem; /* sits on a 1.5rem line of text */
     vertical-align: middle; /* without a tp-choice around it */
     border: 0;
+    background: none; /* a plugin that resets forms paints a box and a tick here */
+    color: inherit;
+    box-shadow: none;
     cursor: pointer;
 
     &::before,

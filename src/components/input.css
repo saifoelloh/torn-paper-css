@@ -25,11 +25,14 @@
     min-height: var(--tp-height);
     padding: var(--tp-pad-y) calc(var(--tp-pad) - 6px);
     font-size: 1rem; /* anything smaller makes iOS zoom in on focus */
+    line-height: inherit;
     text-overflow: ellipsis;
     color: var(--tp-color-ink);
     color-scheme: var(--tp-color-scheme);
     border: 0;
     border-radius: 0;
+    box-shadow: none; /* the frame of focus is set below */
+    outline-offset: 0;
     background-color: var(--tp-paper);
     background-image:
       var(--tp-hole-lips), var(--tp-arrow),

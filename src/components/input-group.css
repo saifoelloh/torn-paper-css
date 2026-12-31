@@ -15,6 +15,17 @@
       min-width: 0;
       background: oklch(from var(--tp-paper) l c h / 0); /* no colour, but Safari only makes an empty date pale on a light one */
       outline: none;
+      /* what a plugin that resets forms puts on every input */
+      border: 0;
+      padding: 0;
+      font-size: inherit;
+      line-height: inherit;
+      box-shadow: none;
+
+      &::placeholder {
+        color: var(--tp-color-placeholder); /* as in a plain field */
+        opacity: 1;
+      }
     }
 
     /* Beside our own button for a calendar, the one of the browser goes. The script sets aria-haspopup, so without it this one stays. */
