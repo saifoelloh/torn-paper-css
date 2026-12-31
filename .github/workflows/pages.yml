@@ -1,0 +1,36 @@
+name: pages
+
+on:
+  workflow_dispatch: # by hand only: gh workflow run pages --ref master
+
+permissions:
+  contents: read
+  pages: write # upload the site
+  id-token: write # deploy-pages proves with OIDC that the deploy comes from this workflow
+
+concurrency:
+  group: pages
+  cancel-in-progress: false # let a running deploy finish
+
+jobs:
+  deploy:
+    name: deploy the demo to GitHub Pages
+    if: github.ref == 'refs/heads/master' # the environment may allow other branches, so this does not
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run pages # only demo/index.html and demo/components.html, in pages/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: pages
+      - id: deployment
+        uses: actions/deploy-pages@v5

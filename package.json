@@ -48,6 +48,7 @@
   ],
   "scripts": {
     "dev": "vite --open /demo/",
+    "pages": "vite build --config vite.pages.config.js",
     "assets": "node scripts/build-assets.mjs",
     "pictures": "node scripts/build-pictures.mjs",
     "docs": "node scripts/build-docs.mjs",
